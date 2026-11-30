@@ -1,5 +1,7 @@
 # Reproducing the MPK scheduler study
 
+See the [full documentation index](docs/README.md), [step-by-step setup](docs/SETUP_PERLMUTTER.md), and [run/analysis guide](docs/RUN_AND_ANALYZE.md) for the expanded instructions.
+
 This repository preserves Team 24's dense-model MPK study. It does not submit
 GPU jobs automatically. Run GPU commands inside your own allocation.
 

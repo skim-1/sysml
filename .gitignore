@@ -116,3 +116,5 @@ benchmark/microbench/*.json
 /team24/generated/
 
 !/team24/figures/*.png
+
+!/team24/docs/history-images/*.png

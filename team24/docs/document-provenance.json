@@ -1,0 +1,25 @@
+{
+  "historical_report_date": "2026-11-27",
+  "publication_date": "2026-11-30",
+  "docx_sha256": "ef82284b59e82225d2699c27b4da707a4d87dcff83628bfffe17f4d1601922ed",
+  "pdf_sha256": "867ab17bcbf5600570871570f26e353d29eaf94548377f549f5b018cff82d274",
+  "tables_in_markdown": 12,
+  "embedded_images": {
+    "image1.png": "f0aefc29720bf2dfda6d138dda3db277fdd0a666a1a8755cfd962e1c7f9f73be",
+    "image2.png": "ed283327ed44ba489f7e4f4036573e2330afc96bd73035e410963798aa8ce9b9",
+    "image3.png": "78f51409401e0bcfd7275db87bc430d47e4266925a7771245398243e5df8b518",
+    "image4.png": "8d98571237cd34181e4fd2a0953ec22f23e6bc99b1b5ba3f109c3be1cf30bd8b",
+    "image5.png": "af1d6a63487f25d32c20165969d16ec216a4df9a3534fe48982b8f113aa5da5e",
+    "image6.png": "440c16e3020e43caa843799352e50c340b9eda9fad0c701c9019d751a978cfff",
+    "image7.png": "0b16dad30801bfec0fa860b38de7ddef94be640e28e7f67fc0f14d708f6c1e9a"
+  },
+  "report_numbers_changed": false,
+  "new_gpu_runs": false,
+  "publication_checks": {
+    "tracked_link_targets_checked": 102,
+    "bash_examples_syntax_checked": 17,
+    "confirmation_statistics_recomputed": "matches saved values",
+    "runtime_overlay_hashes_unchanged": 15,
+    "new_gpu_runs": false
+  }
+}

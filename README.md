@@ -20,6 +20,12 @@ FIFO. The full two-model/batch-size evaluation matrix remains incomplete.
 
 ## Start here
 
+- [Documentation index](team24/docs/README.md)
+- [Full project history with charts](team24/docs/PROJECT_HISTORY.md) — [Word](team24/docs/project-history.docx) or [PDF](team24/docs/project-history.pdf)
+- [Perlmutter setup step by step](team24/docs/SETUP_PERLMUTTER.md)
+- [Run, profile and analyze the experiments](team24/docs/RUN_AND_ANALYZE.md)
+- [Every changed implementation/test file](team24/docs/CODE_MAP.md)
+
 - [Findings and limitations](team24/FINDINGS.md)
 - [Source versions, CPU checks and GPU reproduction](team24/REPRODUCING.md)
 - [Experiment archive](team24/experiments/)
