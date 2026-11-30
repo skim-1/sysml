@@ -106,12 +106,14 @@ struct ProfilerEntry {
 
 #define PROFILER_CLOSURE_PARAMS_DECL                                           \
   volatile tb::ProfilerEntry entry;                                            \
+  uint64_t *profiler_write_limit;                                              \
   uint64_t *profiler_write_ptr;                                                \
   uint32_t profiler_write_stride;                                              \
   uint32_t profiler_entry_tag_base;                                            \
   bool profiler_write_thread_predicate;
 
 // #define PROFILER_PARAMS_DECL uint64_t *profiler_buffer;
+
 
 #define PROFILER_INIT(                                                         \
     profiler_buffer, group_idx, num_groups, write_thread_predicate)            \
@@ -120,6 +122,7 @@ struct ProfilerEntry {
     entry.ngroups = num_groups;                                                \
     profiler_buffer[0] = entry.raw;                                            \
   }                                                                            \
+  profiler_write_limit = nullptr;                                              \
   profiler_write_ptr =                                                         \
       profiler_buffer + 1 + tb::get_block_idx() * num_groups + group_idx;      \
   profiler_write_stride = tb::get_num_blocks() * num_groups;                   \
@@ -127,12 +130,32 @@ struct ProfilerEntry {
       tb::encode_tag(tb::get_block_idx() * num_groups + group_idx, 0, 0);      \
   profiler_write_thread_predicate = write_thread_predicate;
 
+// Logical lanes span both grids when workers and schedulers launch separately.
+#define PROFILER_INIT_LAYOUT(buffer, lane, lanes, writer)                     \
+  if ((lane) == 0 && tb::get_thread_idx() == 0) {                              \
+    entry.nblocks = (lanes);                                                   \
+    entry.ngroups = 1;                                                        \
+    (buffer)[0] = entry.raw;                                                   \
+  }                                                                           \
+  /* Team 24 demo allocates exactly 2M uint64 entries; last is overflow. */   \
+  profiler_write_limit = (buffer) + 2 * 1024 * 1024 - 1;                       \
+  profiler_write_ptr = (buffer) + 1 + (lane);                                  \
+  profiler_write_stride = (lanes);                                            \
+  profiler_entry_tag_base = tb::encode_tag((lane), 0, 0);                      \
+  profiler_write_thread_predicate = (writer);
+
 #define PROFILER_EVENT_START(event, event_no)                                  \
   if (profiler_write_thread_predicate) {                                       \
     entry.tag =                                                                \
         tb::make_event_tag_start(profiler_entry_tag_base, event, event_no);    \
     entry.delta_time = tb::get_timestamp();                                    \
-    *profiler_write_ptr = entry.raw;                                           \
+    if (profiler_write_limit == nullptr ||                                   \
+        profiler_write_ptr < profiler_write_limit) {                         \
+      *profiler_write_ptr = entry.raw;                                       \
+    } else {                                                                \
+      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
+                 1ULL);                                                     \
+    }                                           \
     profiler_write_ptr += profiler_write_stride;                               \
   }                                                                            \
   __threadfence_block();
@@ -143,7 +166,13 @@ struct ProfilerEntry {
     entry.tag =                                                                \
         tb::make_event_tag_end(profiler_entry_tag_base, event, event_no);      \
     entry.delta_time = tb::get_timestamp();                                    \
-    *profiler_write_ptr = entry.raw;                                           \
+    if (profiler_write_limit == nullptr ||                                   \
+        profiler_write_ptr < profiler_write_limit) {                         \
+      *profiler_write_ptr = entry.raw;                                       \
+    } else {                                                                \
+      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
+                 1ULL);                                                     \
+    }                                           \
     profiler_write_ptr += profiler_write_stride;                               \
   }
 
@@ -153,8 +182,29 @@ struct ProfilerEntry {
     entry.tag =                                                                \
         tb::make_event_tag_instant(profiler_entry_tag_base, event, event_no);  \
     entry.delta_time = tb::get_timestamp();                                    \
-    *profiler_write_ptr = entry.raw;                                           \
+    if (profiler_write_limit == nullptr ||                                   \
+        profiler_write_ptr < profiler_write_limit) {                         \
+      *profiler_write_ptr = entry.raw;                                       \
+    } else {                                                                \
+      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
+                 1ULL);                                                     \
+    }                                           \
+    profiler_write_ptr += profiler_write_stride;                              \
   }                                                                            \
   __threadfence_block();
+
+// Metadata records use event IDs 490..492; their payload is not a timestamp.
+#define PROFILER_TASK_METADATA(kind, value)                                    \
+  if (profiler_write_thread_predicate) {                                       \
+    entry.tag = tb::make_event_tag_instant(profiler_entry_tag_base, kind, 0);   \
+    entry.delta_time = static_cast<uint32_t>(value);                           \
+    if (profiler_write_ptr < profiler_write_limit) {                           \
+      *profiler_write_ptr = entry.raw;                                         \
+    } else {                                                                  \
+      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
+                 1ULL);                                                       \
+    }                                                                         \
+    profiler_write_ptr += profiler_write_stride;                               \
+  }
 
 } // namespace tb

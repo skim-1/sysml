@@ -1,0 +1,11 @@
+{
+  "scanned_source_files": 424,
+  "patterns": [
+    "&task_desc->variant_id",
+    "&task_desc.variant_id",
+    "offsetof(TaskDesc, variant_id)",
+    "offsetof(TaskDesc,variant_id)"
+  ],
+  "matches": [],
+  "limitation": "Literal address-taking/offsetof source search only; CUDA compilation and numerical comparisons remain required."
+}

@@ -1,0 +1,728 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-arguments-retry-20261125-52/profile-reference",
+  "reports": [
+    {
+      "rank": 0,
+      "epochs": 17,
+      "weights_identical_across_observed_fifo_rotations": true,
+      "weights_match_static_row_slot_partition": true,
+      "epoch_rows": [
+        {
+          "epoch": 1,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 2,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 3,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 4,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 5,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 6,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 7,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 8,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 9,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 10,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 11,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 12,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 13,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 14,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 15,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 16,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 17,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        }
+      ],
+      "changed_examples": []
+    },
+    {
+      "rank": 1,
+      "epochs": 17,
+      "weights_identical_across_observed_fifo_rotations": true,
+      "weights_match_static_row_slot_partition": true,
+      "epoch_rows": [
+        {
+          "epoch": 1,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 2,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 3,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 4,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 5,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 6,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 7,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 8,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 9,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 10,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 11,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 12,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 13,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 14,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 15,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 16,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 17,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        }
+      ],
+      "changed_examples": []
+    },
+    {
+      "rank": 2,
+      "epochs": 17,
+      "weights_identical_across_observed_fifo_rotations": true,
+      "weights_match_static_row_slot_partition": true,
+      "epoch_rows": [
+        {
+          "epoch": 1,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 2,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 3,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 4,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 5,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 6,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 7,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 8,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 9,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 10,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 11,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 12,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 13,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 14,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 15,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 16,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 17,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        }
+      ],
+      "changed_examples": []
+    },
+    {
+      "rank": 3,
+      "epochs": 17,
+      "weights_identical_across_observed_fifo_rotations": true,
+      "weights_match_static_row_slot_partition": true,
+      "epoch_rows": [
+        {
+          "epoch": 1,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 2,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 3,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 4,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 5,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 6,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 7,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 8,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 9,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 10,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 11,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 12,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 13,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 14,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 15,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 16,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        },
+        {
+          "epoch": 17,
+          "eligible_local_completions": 16121,
+          "group_publications": 16121,
+          "potential_avoided_atomic_updates": 0,
+          "maximum_weight": 1,
+          "groups_by_weight": {
+            "1": 16121
+          }
+        }
+      ],
+      "changed_examples": []
+    }
+  ],
+  "limits": [
+    "Grouping opportunity only,not an implemented or timed scheduler.",
+    "Deferring local release requires a memory-order/liveness proof;remoteNVSHMEM signaling is not covered.",
+    "All dependency polls must use full event thresholds;partial-progress consumers would invalidate grouping.",
+    "A descriptor weight table or packed field has its own overhead.",
+    "Observed17epoch rotor invariance is supporting evidence;general validity needs a compiler partition proof or runtime guard."
+  ]
+}

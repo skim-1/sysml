@@ -14,6 +14,7 @@
  */
 
 #include "profiler.h"
+#include "assigned_sm_hooks.cuh"
 #include "tasks/common/copy_sm80.cuh"
 #ifdef MPK_ENABLE_TMA
 #include "tma.cuh"
@@ -227,6 +228,37 @@ __global__ void prepare_kernel(RuntimeConfig config,
        i += blockDim.x * gridDim.x) {
     config.all_event_counters[i] = 0;
   }
+#if MPK_QUEUE_POLICY == 3
+  // Clear once per invocation, before either persistent stream is released.
+  size_t bit_words = config.ready_words_per_epoch * config.ready_epochs;
+  for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < bit_words;
+       i += blockDim.x * gridDim.x) config.ready_event_bits[i] = 0;
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+  for (size_t i = blockIdx.x * blockDim.x + threadIdx.x;
+       i < config.dynamic_epochs * config.num_workers; i += blockDim.x * gridDim.x)
+    config.dynamic_epoch_ends[i] = 0;
+#ifdef MPK_LEND_CHUNK_ROWS
+  for (size_t i=blockIdx.x*blockDim.x+threadIdx.x;
+       i<static_cast<size_t>(config.dynamic_epochs)*config.dynamic_chunks_per_epoch*config.num_workers;
+       i+=blockDim.x*gridDim.x)
+    config.dynamic_chunk_ends[i]=0;
+#endif
+  for (int i = blockIdx.x * blockDim.x + threadIdx.x;
+       i < config.num_workers; i += blockDim.x * gridDim.x) {
+    config.dynamic_worker_read_pos[i] = 0;
+    config.dynamic_role_stats[2*i] = 0;
+    config.dynamic_role_stats[2*i+1] = 0;
+  }
+#endif
+#ifdef MPK_HIERARCHICAL
+  for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < config.num_gpus;
+       i += blockDim.x * gridDim.x) config.hierarchy_arrivals[i] = 0;
+  if (blockIdx.x == 0 && threadIdx.x == 0) {
+    *config.hierarchy_release = 0;
+    config.hierarchy_stats[0] = config.hierarchy_stats[1] = 0;
+  }
+#endif
   // Send event to scheduler[0]
   if (blockIdx.x == 0 && threadIdx.x == 0) {
     assert(config.all_events[end_of_task_graph_event_pos].event_type ==
@@ -329,7 +361,8 @@ __device__ __forceinline__ bool
       config.step[request_id] = step + num_tokens;
       int step_advance = num_tokens;
 #endif
-#if defined(MPK_ENABLE_PROFILING) || defined(MPK_TEST_MODE)
+// Offline profiling follows the same request completion rule as baseline.
+#if defined(MPK_TEST_MODE)
       if (true)
 #else
       if ((step + step_advance + 1 >= config.max_seq_length) ||
@@ -950,7 +983,11 @@ __device__ __forceinline__ void persistent_checker(RuntimeConfig config) {
   int const num_schedulers_per_sm = SCHEDULERS_PER_BLOCK;
   assert(num_schedulers % num_schedulers_per_sm == 0);
   assert(gridDim.x ==
-         config.num_workers + num_schedulers / num_schedulers_per_sm);
+         config.num_workers + num_schedulers / num_schedulers_per_sm
+#ifdef MPK_DYNAMIC_ROLES
+         - MPK_LENDING_BLOCKS
+#endif
+         );
   assert(config.num_workers <= MAX_NUM_WORKERS);
   // We will reinterpret TaskDesc as an array of integers to
   // collectively load it from device to shared memory
@@ -958,7 +995,32 @@ __device__ __forceinline__ void persistent_checker(RuntimeConfig config) {
   // assert(blockDim.x >= 128);
 }
 
-__device__ __forceinline__ void execute_worker(RuntimeConfig config) {
+#ifdef MPK_EXPLICIT_WORKER_STATE
+constexpr int MPK_STATE_SLOTS = std::min(
+    (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56) /
+        static_cast<int>(sizeof(TaskDesc) + sizeof(TaskId)), 16);
+struct alignas(16) DynamicWorkerShared {
+  alignas(16) unsigned char descriptors[MPK_STATE_SLOTS * sizeof(TaskDesc)];
+  TaskId task_ids[MPK_STATE_SLOTS];
+  TaskId *queues[2];
+  int queue_ids[2];
+  size_t next_pos[2], last_pos[2];
+};
+static_assert(sizeof(DynamicWorkerShared) <= mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE);
+#endif
+#if defined(MPK_DYNAMIC_ROLES) && !defined(MPK_EXPLICIT_WORKER_STATE)
+__device__ __noinline__
+#else
+__device__ __forceinline__
+#endif
+void execute_worker(RuntimeConfig config
+#ifdef MPK_EXPLICIT_WORKER_STATE
+    , DynamicWorkerShared &worker_state
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+    , int borrowed_worker = -1, unsigned long long stop_at = ~0ull
+#endif
+    ) {
   // Make sure overall smem usage here do not exceed 3KB
   // last_task_pos: 2 * 8 = 16 B
   // next_task_pos: 2 * 8 = 16 B
@@ -966,26 +1028,52 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
   // worker_queues: 2 * 8 = 16 B
   // remaining: 3016 B
 
+  constexpr int POLICY_SHARED_BYTES = MPK_QUEUE_POLICY == 0 ? 0 : 16;
   constexpr int TASK_DESCS_BUFFER_LENGTH = std::min(
-      (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56) /
+      (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56 -
+       POLICY_SHARED_BYTES) /
           (int)(sizeof(TaskDesc) + sizeof(TaskId)),
       16);
+#ifdef MPK_EXPLICIT_WORKER_STATE
+  static_assert(TASK_DESCS_BUFFER_LENGTH == MPK_STATE_SLOTS);
+  TaskDesc *task_descs = reinterpret_cast<TaskDesc *>(worker_state.descriptors);
+  auto &task_ids = worker_state.task_ids;
+#else
   __shared__ TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
   __shared__ TaskId task_ids[TASK_DESCS_BUFFER_LENGTH];
+#endif
+#if MPK_QUEUE_POLICY != 0
+  static_assert(TASK_DESCS_BUFFER_LENGTH > 0 && TASK_DESCS_BUFFER_LENGTH <= 16);
+  __shared__ uint32_t pending_mask, ready_mask;
+  __shared__ int selected_slot;
+#endif
+#ifdef MPK_EXPLICIT_WORKER_STATE
+  auto &worker_queues = worker_state.queues;
+  auto &worker_queue_ids = worker_state.queue_ids;
+  auto &next_task_pos = worker_state.next_pos;
+  auto &last_task_pos = worker_state.last_pos;
+#else
   __shared__ TaskId *worker_queues[2];
   __shared__ int worker_queue_ids[2];
   __shared__ size_t next_task_pos[2];
   __shared__ size_t last_task_pos[2];
+#endif
 
 #ifdef MPK_ENABLE_PROFILING
   PROFILER_CLOSURE_PARAMS_DECL;
-  PROFILER_INIT(static_cast<uint64_t *>(config.profiler_buffer),
-                0,
-                1,
-                (threadIdx.x % WORKER_NUM_THREADS == 0));
+  PROFILER_INIT_LAYOUT(
+      static_cast<uint64_t *>(config.profiler_buffer),
+      blockIdx.x,
+      config.num_workers + (config.num_local_schedulers +
+                            config.num_remote_schedulers) / SCHEDULERS_PER_BLOCK,
+      (threadIdx.x % WORKER_NUM_THREADS == 0));
 
 #endif
-  int const worker_id = blockIdx.x;
+  int const worker_id =
+#ifdef MPK_DYNAMIC_ROLES
+      borrowed_worker >= 0 ? borrowed_worker :
+#endif
+      blockIdx.x;
   worker_queues[0] = config.worker_queues[worker_id];
   worker_queue_ids[0] = worker_id;
   int num_worker_queues = 1;
@@ -998,27 +1086,63 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
 
   if (threadIdx.x == 0) {
     for (int i = 0; i < 2; i++) {
-      next_task_pos[i] = 0;
+      next_task_pos[i] =
+#ifdef MPK_DYNAMIC_ROLES
+          borrowed_worker >= 0 && i == 0
+              ? config.dynamic_worker_read_pos[worker_id] :
+#endif
+          0;
     }
     for (int i = 0; i < 2; i++) {
-      last_task_pos[i] = 0;
+      // A borrowed worker re-enters at a saved cursor. Starting the cached
+      // tail below that cursor bypasses the empty-queue reload and can reuse
+      // descriptors from the preceding pass.
+      last_task_pos[i] = next_task_pos[i];
     }
     // num_loaded_tasks = 0;
   }
 
+#ifdef MPK_DYNAMIC_ROLES
+  __syncthreads(); // queue cursors initialized before a finite-pass exit test
+#endif
+#if MPK_QUEUE_POLICY != 0
+  if (threadIdx.x == 0) { pending_mask = 0; ready_mask = 0; }
+  __syncthreads();
+#endif
   int queue_pos = 0, queue_len = 0;
 #ifdef MPK_ENABLE_PROFILING
   size_t task_counter = 0;
 #endif
   while (true) {
     // fetch next task from a task queue if task_descs is empty
+#if MPK_QUEUE_POLICY != 0
+    if (pending_mask == 0) {
+#else
     if (queue_pos == queue_len) {
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+      if (borrowed_worker >= 0 && next_task_pos[0] >= stop_at) {
+        if (threadIdx.x == 0) {
+          unsigned long long old = config.dynamic_worker_read_pos[worker_id];
+          config.dynamic_worker_read_pos[worker_id] = next_task_pos[0];
+          config.dynamic_role_stats[2*worker_id] += 1;
+          config.dynamic_role_stats[2*worker_id+1] += next_task_pos[0] - old;
+        }
+        __syncthreads();
+        return;
+      }
+#endif
+      SM_W_START(1); // queue wait and descriptor loading
       int queue_idx = 0;
       if (threadIdx.x == 0) {
         while (next_task_pos[queue_idx] == last_task_pos[queue_idx]) {
           last_task_pos[queue_idx] =
               ld_acquire_gpu_u64(&config.worker_queue_last_ready_task_id
                                       [worker_queue_ids[queue_idx]]);
+#ifdef MPK_DYNAMIC_ROLES
+          if (borrowed_worker >= 0 && queue_idx == 0 &&
+              last_task_pos[0] > stop_at) last_task_pos[0] = stop_at;
+#endif
           if (next_task_pos[queue_idx] < last_task_pos[queue_idx]) {
             break;
           } else {
@@ -1082,10 +1206,123 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
       __syncthreads();
       queue_pos = 0;
       queue_len = num_loaded_tasks;
+#if MPK_QUEUE_POLICY != 0
+      if (threadIdx.x == 0) {
+        pending_mask = (uint32_t(1) << queue_len) - 1;
+        ready_mask = 0;
+      }
+      __syncthreads();
+#endif
+      SM_W_END(1);
     }
+#if MPK_QUEUE_POLICY != 0
+    // Bitmap is private to this worker and buffer epoch. It caches readiness;
+    // blocked slots still need counter checks. No cross-worker ownership change.
+    SM_W_START(7);
+    if (threadIdx.x == 0) {
+      uint32_t eligible = mirage::queue_policy::eligible_mask(
+          pending_mask, task_ids, task_descs, queue_len);
+      int priorities[TASK_DESCS_BUFFER_LENGTH] = {};
+      for (int i = 0; i < queue_len; ++i) {
+#if MPK_QUEUE_POLICY == 2
+        if (eligible & (uint32_t(1) << i))
+          priorities[i] = config.task_priorities[
+              get_task_position_index(task_ids[i])];
+#endif
+      }
+      // Refresh ALL unknown eligible slots before choosing: a newly ready
+      // higher-priority task must not be hidden by an already-ready bit.
+      do {
+        uint32_t unknown = eligible & ~ready_mask;
+#if MPK_QUEUE_POLICY == 3
+        int cached = mirage::queue_policy::first_slot(eligible & ready_mask);
+        if (cached >= 0) unknown &= (uint32_t(1) << cached) - 1;
+#endif
+        while (unknown) {
+          int i = mirage::queue_policy::first_slot(unknown);
+          uint32_t bit = uint32_t(1) << i;
+          unknown &= ~bit;
+          EventId event = task_descs[i].dependent_event;
+          bool ready = event == EVENT_INVALID_ID;
+          if (!ready) {
+            assert(get_event_gpu_id(event) == config.my_gpu_id);
+            size_t e = get_event_position_index(event);
+            EventCounter needed = static_cast<EventCounter>(
+                config.all_event_num_triggers[e]) *
+                get_task_iteration_num(task_ids[i]);
+            if (is_nvshmem_event(event)) {
+#if defined(USE_NVSHMEM)
+              // Fetch only decides eligibility. The existing wait below is
+              // retained to establish NVSHMEM data visibility before compute.
+              ready = nvshmem_signal_fetch(reinterpret_cast<uint64_t *>(
+                  &config.all_event_counters[e])) == needed;
+#else
+              assert(false && "remote dependency requires NVSHMEM");
+#endif
+            } else {
+#if MPK_QUEUE_POLICY == 3
+              unsigned epoch = get_task_iteration_num(task_ids[i]);
+              if (epoch >= config.ready_epochs) __trap();
+              size_t word = mirage::queue_policy::ready_word_index(
+                  e, epoch, config.ready_words_per_epoch);
+              ready = (ld_acquire_gpu_u64(&config.ready_event_bits[word]) &
+                       mirage::queue_policy::ready_bit(e)) != 0;
+#else
+              ready = ld_acquire_sys_u64(&config.all_event_counters[e]) >= needed;
+#endif
+            }
+          }
+          if (ready) {
+            ready_mask |= bit;
+#if MPK_QUEUE_POLICY == 3
+            break; // earliest newly ready slot; no priority scan
+#endif
+          }
+        }
+        selected_slot = mirage::queue_policy::choose_slot(
+            ready_mask & eligible, priorities);
+        if (selected_slot < 0) __nanosleep(10);
+      } while (selected_slot < 0);
+    }
+    __syncthreads();
+    queue_pos = selected_slot;
+    SM_W_END(7);
+#endif
     TaskDesc *task_desc = task_descs + queue_pos;
+#ifdef MPK_ENABLE_PROFILING
+    if (task_desc->task_type != TASK_TERMINATE) {
+      PROFILER_TASK_METADATA(490, get_task_position_index(task_ids[queue_pos]));
+      PROFILER_TASK_METADATA(491, get_task_iteration_num(task_ids[queue_pos]));
+      PROFILER_TASK_METADATA(492, get_event_position_index(task_desc->dependent_event));
+      // Includes polling and the following block barrier, even if already ready.
+      PROFILER_EVENT_START(205, task_counter);
+    }
+#endif
+    SM_W_START(2);
     // Make sure task is ready before start execution
     if (threadIdx.x == 0) {
+#ifdef MPK_LOCAL_REDUCE_READY
+      // The remote signal covers peer contributions, not this GPU's input.
+      // Task IDs identify the iteration; FIFO placement need not order the
+      // local producer before this reduction on a different worker.
+      if (task_desc->task_type == TASK_REDUCE) {
+#if MPK_QUEUE_POLICY == 0
+        SM_W_START(7);
+#endif
+        EventId local_event = config.local_reduce_dependencies[
+            get_task_position_index(task_ids[queue_pos])];
+        assert(local_event != EVENT_INVALID_ID);
+        size_t local_index = get_event_position_index(local_event);
+        EventCounter needed = static_cast<EventCounter>(
+            config.all_event_num_triggers[local_index]) *
+            get_task_iteration_num(task_ids[queue_pos]);
+        while (ld_acquire_sys_u64(&config.all_event_counters[local_index]) < needed)
+          __nanosleep(10);
+#if MPK_QUEUE_POLICY == 0
+        SM_W_END(7);
+#endif
+      }
+#endif
       if (task_desc->dependent_event != EVENT_INVALID_ID) {
         // Wait until the event has been triggered enough times
         EventId event_id = task_desc->dependent_event;
@@ -1107,20 +1344,35 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
         } else {
           while (actual_counts < needed_counts) {
             actual_counts =
-                ld_acquire_sys_u64(&config.all_event_counters[event_index]);
-            __nanosleep(10);
+                ld_acquire_local_dependency_u64(&config.all_event_counters[event_index]);
+#ifdef MPK_SKIP_READY_SLEEP
+            if (actual_counts < needed_counts)
+#endif
+              __nanosleep(10);
           }
         }
       }
     }
+    // Thread 0 has finished checking/polling its dependency counter.
+    SM_W_END(2);
+    SM_W_START(30); // thread-0 interval around the existing block barrier
     __syncthreads();
+    SM_W_END(30);
 
 #ifdef MPK_ENABLE_PROFILING
     if (task_desc->task_type != TASK_TERMINATE) {
+      PROFILER_EVENT_END(205, task_counter);
       PROFILER_EVENT_START(task_desc->task_type, task_counter);
     }
 #endif
 
+    if (task_desc->task_type >= 101 && task_desc->task_type <= 121) {
+      SM_W_START(8 + task_desc->task_type - 101);
+    } else if (task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT ||
+               task_desc->task_type == TASK_NVSHMEM_TILE_ALLREDUCE) {
+      SM_W_START(31);
+    }
+    if (task_desc->task_type == TASK_BEGIN_TASK_GRAPH) { SM_W_INSTANT(29); }
     // Successfully fetched a new task
     if (task_desc->task_type == TASK_TERMINATE) {
       // Terminate
@@ -1156,6 +1408,13 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
     }
 #endif
 
+    if (task_desc->task_type >= 101 && task_desc->task_type <= 121) {
+      SM_W_END(8 + task_desc->task_type - 101);
+    } else if (task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT ||
+               task_desc->task_type == TASK_NVSHMEM_TILE_ALLREDUCE) {
+      SM_W_END(31);
+    }
+    SM_W_START(3);
     // Trigger event
     if (threadIdx.x == 0) {
       EventId event_id = task_desc->trigger_event;
@@ -1165,6 +1424,12 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
         assert(gpu_id == config.my_gpu_id);
         // Case 1: Trigger a local non-nvshmem event
         // int count = atomicSub(&config.all_event_counters[event_index], 1);
+#ifdef MPK_FAST_EMPTY_SIGNALS
+        if (event_index != 1 && event_index != static_cast<size_t>(config.num_events-1)) {
+          // Prelaunched tasks only need counter visibility; no enqueue follows.
+          atom_add_release_gpu_u64(&config.all_event_counters[event_index], 1);
+        } else {
+#endif
         EventCounter count = atom_add_release_gpu_u64(
             &config.all_event_counters[event_index], 1);
         int num_triggers = config.all_event_num_triggers[event_index];
@@ -1188,7 +1453,20 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
 
         if ((count + 1) == static_cast<EventCounter>(num_triggers) *
                                get_task_iteration_num(task_ids[queue_pos])) {
+#if MPK_QUEUE_POLICY == 3
+          // Only the final local producer publishes readiness. The original
+          // acquire-counter wait remains before execution for data visibility.
+          unsigned epoch = get_task_iteration_num(task_ids[queue_pos]);
+          if (epoch >= config.ready_epochs) __trap();
+          size_t word = mirage::queue_policy::ready_word_index(
+              event_index, epoch, config.ready_words_per_epoch);
+          atomicOr(&config.ready_event_bits[word],
+                   static_cast<unsigned long long>(
+                       mirage::queue_policy::ready_bit(event_index)));
+#endif
 #ifdef MPK_ENABLE_PROFILING
+          // Observed after the final completion-counter update, before enqueue.
+          PROFILER_EVENT_INSTANT(206, task_counter);
           PROFILER_EVENT_START(TASK_SCHD_EVENTS, task_counter);
 #endif
           EventDesc event_desc = config.all_events[event_index];
@@ -1214,6 +1492,9 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
                                         worker_id,
                                         config.num_workers,
                                         config.num_local_schedulers);
+#if (defined(MPK_DYNAMIC_ROLES) || defined(MPK_HIERARCHICAL) || defined(MPK_COORDINATOR_FIFO)) && !defined(MPK_ALLOW_ZERO_LENDING)
+            if (!use_bcast_queue) sched_id = 0;
+#endif
             size_t last_event_pos = atom_add_release_gpu_u64(
                 &config.sched_queue_next_free_event_id[sched_id], 1);
             st_relaxed_gpu_u64(
@@ -1235,6 +1516,9 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
           PROFILER_EVENT_END(TASK_SCHD_EVENTS, task_counter++);
 #endif
         }
+#ifdef MPK_FAST_EMPTY_SIGNALS
+        }
+#endif
       } else {
         // Case 2: trigger a nvshmem event
         // TODO(Zepeng): This branch is no longer used. Sanitize later.
@@ -1251,8 +1535,50 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
 #endif
       }
     }
+    SM_W_END(3);
+#if MPK_QUEUE_POLICY != 0
+    if (threadIdx.x == 0) {
+      pending_mask &= ~(uint32_t(1) << queue_pos);
+      ready_mask &= pending_mask;
+    }
+    __syncthreads();
+#else
     queue_pos += 1;
+#endif
   }
+}
+
+#ifdef MPK_HIERARCHICAL
+__device__ __forceinline__ void hierarchical_admission(RuntimeConfig config,
+                                                       unsigned long long epoch) {
+  SM_S_START(8);
+  // Outer coordinator lives on GPU 0; inner schedulers retain FIFO queues.
+  nvshmem_ulonglong_p(&config.hierarchy_arrivals[config.my_gpu_id], epoch, 0);
+  nvshmem_quiet();
+  if (config.my_gpu_id == 0) {
+    for (int rank = 0; rank < config.num_gpus; ++rank)
+      nvshmem_ulonglong_wait_until(&config.hierarchy_arrivals[rank], NVSHMEM_CMP_GE, epoch);
+    for (int rank = 0; rank < config.num_gpus; ++rank)
+      nvshmem_ulonglong_p(config.hierarchy_release, epoch, rank);
+    nvshmem_quiet();
+  }
+  nvshmem_ulonglong_wait_until(config.hierarchy_release, NVSHMEM_CMP_GE, epoch);
+  config.hierarchy_stats[0] += 1;
+  config.hierarchy_stats[1] = epoch;
+  SM_S_END(8);
+}
+#endif
+
+// Worker queue partitions have one scheduler writer. A release store
+// publishes initialized descriptors; graph-control tasks must publish at once.
+__device__ __forceinline__ void publish_worker_tail(
+    RuntimeConfig const &config, size_t worker, size_t end, bool force) {
+#ifdef MPK_QUEUE_PUBLISH_BATCH
+  if (force || end % MPK_QUEUE_PUBLISH_BATCH == 0)
+    st_release_gpu_u64(&config.worker_queue_last_ready_task_id[worker], end);
+#else
+  atom_add_release_gpu_u64(&config.worker_queue_last_ready_task_id[worker], 1);
+#endif
 }
 
 __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
@@ -1270,6 +1596,7 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
 
   if (threadIdx.x % 32 == 0 && warp_id < num_schedulers_per_sm) {
     int const sched_id = blockIdx.x * num_schedulers_per_sm + warp_id + offset;
+    SM_S_START(4);
     // if (threadIdx.x == 0) {
     //   int sched_id = (blockIdx.x - config.num_workers);
     int num_sched_queues = 1;
@@ -1284,8 +1611,11 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
     // Up to 4 scheduler warps share one block but the profiler has one
     // slot per block (num_groups=1).  Only warp 0 writes so events from
     // different warps don't interleave.
-    PROFILER_INIT(
-        static_cast<uint64_t *>(config.profiler_buffer), 0, 1, (warp_id == 0));
+    PROFILER_INIT_LAYOUT(
+        static_cast<uint64_t *>(config.profiler_buffer),
+        config.num_workers + sched_id / SCHEDULERS_PER_BLOCK,
+        config.num_workers + num_schedulers / SCHEDULERS_PER_BLOCK,
+        (warp_id == 0));
     uint32_t sched_profiling_cnt = 0;
 #endif
 
@@ -1336,6 +1666,7 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
     int next_worker = my_first_worker;
     int queue_idx = 0;
     while (true) {
+      SM_S_START(5);
       while (cur_event_pos[queue_idx] == last_event_pos[queue_idx]) {
         //__threadfence();
         // last_event_id = config.sched_queue_last_ready_event_id[sched_id];
@@ -1353,6 +1684,8 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
         // nanosleep to avoid overwhelming I/O
         __nanosleep(10);
       }
+      SM_S_END(5);
+      SM_S_START(6);
       // Make sure the schedule queue is not overflow
       assert(cur_event_pos[queue_idx] + config.per_sched_queue_len >
              last_event_pos[queue_idx]);
@@ -1372,14 +1705,20 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
                 &config.worker_queues[i][last_task_id %
                                          config.per_worker_queue_len],
                 0);
-            atom_add_release_gpu_u64(&config.worker_queue_last_ready_task_id[i],
-                                     1);
+            publish_worker_tail(config, i, last_task_id + 1, true);
           }
         }
+        SM_S_END(6);
+        SM_S_END(4);
         return;
       }
       // This is the ending task of the current task graph
       if (e.event_type == EVENT_END_OF_TASK_GRAPH) {
+#ifdef MPK_HIERARCHICAL
+        assert(sched_id == 0);
+        hierarchical_admission(config, iteration_num + 1);
+#endif
+        SM_S_START(7);
 #ifdef MPK_ENABLE_VERBOSE
         printf("[SCHD] END_OF_TASK_GRAPH\n");
 #endif
@@ -1409,8 +1748,7 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
               compute_task_id(iteration_num + 1, 1 /*begin_task_graph*/));
           // Use st.relaxed to make sure writes to worker_queues is visible to
           // worker CTAs before we increase its last_ready_task_id
-          atom_add_release_gpu_u64(
-              &config.worker_queue_last_ready_task_id[next_worker], 1);
+          publish_worker_tail(config, next_worker, last_task_id + 1, true);
 #ifdef MPK_ENABLE_VERBOSE
           printf("[%d][SCHD]EVENT_END_OF_TASK_GRAPH schd_id(%d) "
                  "iter_num(%llu) task_idx(1) "
@@ -1422,9 +1760,12 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
                  next_worker,
                  last_task_id + 1);
 #endif
+#ifndef MPK_STABLE_ROOT_ASSIGNMENT
           next_worker = (next_worker == my_last_worker - 1) ? my_first_worker
                                                             : next_worker + 1;
+#endif
         }
+        SM_S_END(7);
       } else if (e.event_type == EVENT_LAUNCH_DEPENDENT_TASKS) {
         iteration_num = iteration_num + 1;
         // assign event in a round-robin fashion
@@ -1445,11 +1786,16 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
                   &config
                        .worker_queues[next_worker][last_task_id %
                                                    config.per_worker_queue_len],
-                  compute_task_id(iteration_num, position_index));
+                  compute_task_id(iteration_num,
+#ifdef MPK_STATIC_DISPATCH_ORDER
+                                  mpk_static_dispatch_order[position_index]
+#else
+                                  position_index
+#endif
+                                  ));
               // Use st.relaxed to make sure writes to worker_queues is visible
               // to worker CTAs before we increase its last_ready_task_id
-              atom_add_release_gpu_u64(
-                  &config.worker_queue_last_ready_task_id[next_worker], 1);
+              publish_worker_tail(config, next_worker, last_task_id + 1, false);
 
 #ifdef MPK_ENABLE_VERBOSE
               if (sched_id == 0) {
@@ -1502,8 +1848,7 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
               compute_task_id(iteration_num, i));
           // Use st.relaxed to make sure writes to worker_queues is visible to
           // worker CTAs before we increase its last_ready_task_id
-          atom_add_release_gpu_u64(
-              &config.worker_queue_last_ready_task_id[next_worker], 1);
+          publish_worker_tail(config, next_worker, last_task_id + 1, false);
 
 #ifdef MPK_ENABLE_VERBOSE
           printf("[%d][SCHD] EXECUTE_TASK schd_id(%d) iter_num(%llu) "
@@ -1521,25 +1866,121 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
                                                             : next_worker + 1;
         }
       }
+#if defined(MPK_QUEUE_PUBLISH_BATCH) && MPK_QUEUE_PUBLISH_BATCH > 1
+      // Flush the partial batch before finishing this launch event.
+      for (size_t worker = my_first_worker; worker < my_last_worker; ++worker)
+        publish_worker_tail(config, worker,
+            worker_queue_next_free_task_pos[worker-my_first_worker], true);
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+      if (e.event_type == EVENT_LAUNCH_DEPENDENT_TASKS) {
+        assert(iteration_num < config.dynamic_epochs);
+        for (size_t worker = my_first_worker; worker < my_last_worker; ++worker)
+          st_release_gpu_u64(&config.dynamic_epoch_ends[
+              iteration_num * config.num_workers + worker],
+              worker_queue_next_free_task_pos[worker-my_first_worker]);
+      }
+#endif
       cur_event_pos[queue_idx] += 1;
+      SM_S_END(6);
     }
   }
 }
 
+#ifdef MPK_DYNAMIC_ROLES
+#include "dynamic_roles.cuh"
+#ifdef MPK_UNIFIED_LENDING
+#ifndef MPK_EXPLICIT_WORKER_STATE
+#error "Unified lending requires dynamic_state and explicit worker state"
+#endif
+#ifdef MPK_LEND_CHUNK_ROWS
+#include "chunked_lending.cuh"
+#else
+#include "unified_lending.cuh"
+#endif
+#endif
+#endif
+
 __global__ __launch_bounds__(WORKER_NUM_THREADS,
                              1) void persistent_kernel(RuntimeConfig config) {
   persistent_checker(config);
+#ifdef MPK_EXPLICIT_WORKER_STATE
+  __shared__ DynamicWorkerShared worker_state;
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+  int base_workers = config.num_workers - MPK_LENDING_BLOCKS;
+  int scheduler_block = static_cast<int>(blockIdx.x) - base_workers;
+  int scheduler_blocks = config.num_local_schedulers / SCHEDULERS_PER_BLOCK;
+#ifdef MPK_UNIFIED_LENDING
+  int permanent = scheduler_blocks - MPK_LENDING_BLOCKS;
+  if (scheduler_block >= 0 && scheduler_block < permanent) {
+    execute_scheduler(config, -(SCHEDULERS_PER_BLOCK * base_workers));
+    return;
+  }
+  __shared__ UnifiedLendingShared lending_state;
+  bool lender = scheduler_block >= permanent;
+  int borrowed = lender ? base_workers + scheduler_block - permanent : -1;
+  if (lender) init_unified_lending(config, scheduler_block, lending_state);
+  while (true) {
+    unsigned long long stop_at = ~0ull;
+    if (lender) {
+      if (!dispatch_unified_lending_epoch(config, scheduler_block, borrowed, lending_state)) return;
+      stop_at = lending_state.end_position;
+      if (threadIdx.x == 0) SM_S_START(9);
+    }
+    SM_W_START(0);
+    execute_worker(config, worker_state, borrowed, stop_at);
+    SM_W_END(0);
+    if (!lender) return;
+    __syncthreads();
+    if (threadIdx.x == 0) SM_S_END(9);
+    __syncthreads();
+  }
+#else
+  if (scheduler_block < 0) {
+    SM_W_START(0);
+    execute_worker(config
+#ifdef MPK_EXPLICIT_WORKER_STATE
+        , worker_state
+#endif
+        );
+    SM_W_END(0);
+  } else if (scheduler_block >= scheduler_blocks - MPK_LENDING_BLOCKS) {
+    execute_lending_scheduler(config, scheduler_block, base_workers
+#ifdef MPK_EXPLICIT_WORKER_STATE
+        , worker_state
+#endif
+        );
+  } else {
+    execute_scheduler(config, -(SCHEDULERS_PER_BLOCK * base_workers));
+  }
+#endif // MPK_UNIFIED_LENDING
+#else
   if (blockIdx.x < config.num_workers) {
+    SM_W_START(0);
+#ifdef MPK_EXPLICIT_WORKER_STATE
+    execute_worker(config, worker_state);
+#else
     execute_worker(config);
+#endif
+    SM_W_END(0);
   } else {
     execute_scheduler(config, -(SCHEDULERS_PER_BLOCK * config.num_workers));
   }
+#endif
 }
 
 __global__ __launch_bounds__(WORKER_NUM_THREADS,
                              1) void worker_kernel(RuntimeConfig config) {
   worker_checker(config);
+  SM_W_START(0);
+#ifdef MPK_EXPLICIT_WORKER_STATE
+  __shared__ DynamicWorkerShared worker_state;
+  execute_worker(config, worker_state);
+#else
   execute_worker(config);
+#endif
+  SM_W_END(0);
 }
 
 __global__ void scheduler_kernel(RuntimeConfig config) {
@@ -1579,6 +2020,7 @@ static RuntimeConfig global_runtime_config;
 
 // Global model tensors map for runtime tensor lookup
 static std::map<std::string, void *> global_model_tensors;
+static std::map<std::string, std::pair<void *, size_t>> team24_debug_buffers;
 
 // meta_tensors[0]: step
 // meta_tensors[1]: tokens
@@ -1796,13 +2238,146 @@ extern "C" void
   global_runtime_config.num_gpus = npes;
   global_runtime_config.my_gpu_id = mype;
   global_runtime_config.num_graphs = 1;
-  global_runtime_config.split_worker_scheduler = true;
+  global_runtime_config.split_worker_scheduler = (npes == 1);
+#ifdef MPK_GPU_LOCAL_POLL
+#if MPK_QUEUE_POLICY != 0 || !defined(MODE_OFFLINE)
+#error "GPU-local dependency polling experiment requires offline FIFO"
+#endif
+  if (npes < 2 || total_num_requests != 1)
+    throw std::invalid_argument("GPU-local polling experiment supports one offline multi-GPU request");
+#endif
+#ifdef MPK_QUEUE_PUBLISH_BATCH
+#if MPK_QUEUE_POLICY != 0
+#error "Single-writer publication experiment requires FIFO worker queues"
+#endif
+  if (npes < 2 || num_remote_schedulers != 0)
+    throw std::invalid_argument("queue publication experiment requires multi-GPU local schedulers");
+#endif
+#if defined(MPK_DYNAMIC_ROLES) || defined(MPK_HIERARCHICAL)
+#if !defined(MODE_OFFLINE) || !defined(USE_NVSHMEM)
+#error "Runtime alternatives support multi-GPU offline mode only"
+#endif
+#if MPK_QUEUE_POLICY != 0
+#error "Runtime alternatives require FIFO worker execution"
+#endif
+  if (npes < 2 || total_num_requests != 1 || num_remote_schedulers != 0)
+    throw std::invalid_argument("runtime alternatives require one offline request and local schedulers");
+#endif
 
   std::vector<FullTaskDesc> all_fulltasks;
   std::vector<EventDesc> all_events;
   std::vector<TaskId> first_tasks;
   _init_persistent_kernel(
       all_fulltasks, all_events, first_tasks, npes, mype, global_model_tensors);
+#if defined(MPK_DYNAMIC_ROLES) || defined(MPK_HIERARCHICAL)
+  for (auto const &event : all_events) {
+    if (event.event_type != EVENT_EMPTY && event.event_type != EVENT_LAUNCH_DEPENDENT_TASKS &&
+        event.event_type != EVENT_END_OF_TASK_GRAPH && event.event_type != EVENT_TERMINATION)
+      throw std::invalid_argument("runtime experiment encountered unsupported event type");
+  }
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+  int scheduler_blocks = num_local_schedulers / SCHEDULERS_PER_BLOCK;
+#ifdef MPK_ALLOW_ZERO_LENDING
+  static_assert(MPK_LENDING_BLOCKS==0,"Identity control requires zero lenders");
+  constexpr int minimum_lending=0;
+#else
+  constexpr int minimum_lending=1;
+#endif
+  if (MPK_LENDING_BLOCKS < minimum_lending || MPK_LENDING_BLOCKS >= scheduler_blocks ||
+      num_workers - MPK_LENDING_BLOCKS < 1 || num_workers < num_local_schedulers)
+    throw std::invalid_argument("invalid scheduler lending configuration");
+  global_runtime_config.dynamic_epochs = static_cast<unsigned>(max_seq_length) + 1;
+#ifdef MPK_LEND_CHUNK_ROWS
+  static_assert(MPK_LEND_CHUNK_ROWS>0);
+  size_t launch_count=0, launch_tasks=0;
+  for (auto const &event:all_events) {
+    if (event.event_type==EVENT_LAUNCH_DEPENDENT_TASKS) {
+      ++launch_count;
+      if (event.first_task_id!=2 || event.last_task_id!=all_fulltasks.size())
+        throw std::invalid_argument("chunked lending requires one full-graph launch");
+      launch_tasks=event.last_task_id-event.first_task_id;
+    }
+  }
+  if (launch_count!=1 || launch_tasks==0)
+    throw std::invalid_argument("chunked lending requires one nonempty graph launch");
+  size_t lender_sid=(scheduler_blocks-MPK_LENDING_BLOCKS)*SCHEDULERS_PER_BLOCK;
+  size_t partition_q=num_workers/num_local_schedulers, partition_r=num_workers%num_local_schedulers;
+  size_t lender_start=lender_sid<partition_r ? (partition_q+1)*lender_sid : partition_q*lender_sid+partition_r;
+  if (static_cast<unsigned long long>(num_workers-MPK_LENDING_BLOCKS)<lender_start)
+    throw std::invalid_argument("borrowed queues must be owned by lending schedulers");
+  size_t launch_rows=(launch_tasks+num_workers-1)/num_workers;
+  global_runtime_config.dynamic_chunks_per_epoch=
+      static_cast<unsigned>((launch_rows+MPK_LEND_CHUNK_ROWS-1)/MPK_LEND_CHUNK_ROWS);
+  global_runtime_config.dynamic_chunk_ends=gpu_malloc<unsigned long long>(
+      static_cast<size_t>(global_runtime_config.dynamic_epochs)*
+      global_runtime_config.dynamic_chunks_per_epoch*num_workers*sizeof(unsigned long long));
+#endif
+  global_runtime_config.dynamic_epoch_ends = gpu_malloc<unsigned long long>(
+      global_runtime_config.dynamic_epochs * num_workers * sizeof(unsigned long long));
+  global_runtime_config.dynamic_worker_read_pos = gpu_malloc<unsigned long long>(
+      num_workers * sizeof(unsigned long long));
+  global_runtime_config.dynamic_role_stats = gpu_malloc<unsigned long long>(
+      2 * num_workers * sizeof(unsigned long long));
+#endif
+#ifdef MPK_HIERARCHICAL
+  global_runtime_config.hierarchy_arrivals = gpu_malloc<unsigned long long>(npes * sizeof(unsigned long long));
+  global_runtime_config.hierarchy_release = gpu_malloc<unsigned long long>(sizeof(unsigned long long));
+  global_runtime_config.hierarchy_stats = gpu_malloc<unsigned long long>(2 * sizeof(unsigned long long));
+#endif
+#if MPK_QUEUE_POLICY == 2
+  std::vector<mirage::queue_policy::Dependency> priority_deps;
+  priority_deps.reserve(all_fulltasks.size());
+  auto local_event_index = [&](EventId event) -> int {
+    if (event == EVENT_INVALID_ID || (event & EVENT_NVSHMEM_TAG) != 0 ||
+        ((event >> 32) & 0xffff) != static_cast<size_t>(mype)) return -1;
+    size_t index = event & 0xffffffff;
+    if (index >= all_events.size())
+      throw std::invalid_argument("priority event index outside runtime graph");
+    // Graph-launch/end/termination events connect iterations, not the local DAG.
+    if (all_events[index].event_type != EVENT_EMPTY) return -1;
+    return static_cast<int>(index);
+  };
+  for (auto const &task : all_fulltasks) {
+    if (static_cast<int>(task.task_type) < 100) {
+      priority_deps.push_back({-1, -1});
+    } else {
+      priority_deps.push_back({local_event_index(task.dependent_event),
+                               local_event_index(task.trigger_event)});
+    }
+  }
+  auto priorities = mirage::queue_policy::downstream_priorities(
+      priority_deps, static_cast<int>(all_events.size()));
+  global_runtime_config.task_priorities =
+      gpu_malloc<int>(priorities.size() * sizeof(int));
+  cudaMemcpy(global_runtime_config.task_priorities, priorities.data(),
+             priorities.size() * sizeof(int), cudaMemcpyHostToDevice);
+#endif
+#if MPK_QUEUE_POLICY == 3
+#if !defined(MODE_OFFLINE)
+#error "published_bitmap currently supports offline mode only"
+#endif
+  if (total_num_requests != 1 || MPK_MAX_NUM_BATCHED_REQUESTS != 1)
+    throw std::invalid_argument("published_bitmap currently supports one offline request");
+  global_runtime_config.ready_words_per_epoch = (all_events.size() + 63) / 64;
+  global_runtime_config.ready_epochs = static_cast<unsigned>(max_seq_length) + 1;
+  global_runtime_config.ready_event_bits = gpu_malloc<unsigned long long>(
+      global_runtime_config.ready_words_per_epoch *
+      global_runtime_config.ready_epochs * sizeof(unsigned long long));
+#endif
+#ifdef MPK_FAST_EMPTY_SIGNALS
+#if MPK_QUEUE_POLICY != 0 || !defined(MODE_OFFLINE)
+#error "Completion fast path requires prelaunched offline FIFO tasks"
+#endif
+  if (npes < 2 || total_num_requests != 1 || num_remote_schedulers != 0 ||
+      all_events.size() < 3 || all_events[0].event_type != EVENT_TERMINATION ||
+      all_events[1].event_type != EVENT_LAUNCH_DEPENDENT_TASKS ||
+      all_events.back().event_type != EVENT_END_OF_TASK_GRAPH)
+    throw std::invalid_argument("completion fast path encountered unsupported graph controls");
+  for (size_t event = 2; event+1 < all_events.size(); ++event)
+    if (all_events[event].event_type != EVENT_EMPTY)
+      throw std::invalid_argument("completion fast path requires empty prelaunched events");
+#endif
   std::vector<TaskDesc> all_tasks;
   for (auto const &ft : all_fulltasks) {
     TaskDesc task_desc(ft);
@@ -1876,6 +2451,50 @@ extern "C" void
              all_tasks.size() * sizeof(TaskDesc),
              cudaMemcpyHostToDevice);
   // Initialize all events
+#ifdef MPK_LOCAL_REDUCE_READY
+  // TensorDesc.base_ptr already includes the generated tensor slice offset.
+  std::vector<EventId> local_dependencies(all_fulltasks.size(), EVENT_INVALID_ID);
+  std::map<void *, size_t> latest_local_writer;
+  for (size_t task = 0; task < all_fulltasks.size(); ++task) {
+    auto const &current = all_fulltasks[task];
+    if (current.task_type == TASK_REDUCE) {
+      if (current.num_inputs < 2)
+        throw std::runtime_error("local-ready reduction lacks local/remote inputs");
+      auto const &input = current.inputs[0];
+      auto found = latest_local_writer.find(input.base_ptr);
+      if (found == latest_local_writer.end())
+        throw std::runtime_error("local-ready reduction has no preceding local writer");
+      auto const &producer = all_fulltasks[found->second];
+      if (producer.num_outputs < 1 || producer.outputs[0].base_ptr != input.base_ptr)
+        throw std::runtime_error("local-ready local writer output-0 pointer mismatch");
+      auto const &output = producer.outputs[0];
+      if (input.num_dims != 2 || output.num_dims != 2 ||
+          input.data_type != 941 || output.data_type != 941 ||
+          input.dim[0] != output.dim[0] || input.dim[1] != output.dim[1] ||
+          input.stride[0] != output.stride[0] || input.stride[1] != output.stride[1] ||
+          input.stride[1] != 1)
+        throw std::runtime_error("local-ready local producer BF16 shape/stride mismatch");
+      EventId event = producer.trigger_event;
+      if (event == EVENT_INVALID_ID || (event & EVENT_NVSHMEM_TAG) != 0 ||
+          ((event >> 32) & 0xffff) != static_cast<size_t>(mype) ||
+          (event & 0xffffffff) >= all_events.size() ||
+          all_events[event & 0xffffffff].num_triggers <= 0)
+        throw std::runtime_error("local-ready producer event is not a valid own-GPU completion");
+      local_dependencies[task] = event;
+    }
+    // Sends write a remote GPU's symmetric buffer, not a local producer tile.
+    if (current.task_type != TASK_NVSHMEM_ALLGATHER_STRIDED_PUT) {
+      for (int output = 0; output < current.num_outputs; ++output)
+        if (current.outputs[output].base_ptr != nullptr)
+          latest_local_writer[current.outputs[output].base_ptr] = task;
+    }
+  }
+  size_t local_dependency_bytes = local_dependencies.size()*sizeof(EventId);
+  global_runtime_config.local_reduce_dependencies = gpu_malloc<EventId>(local_dependency_bytes);
+  CUDA_CHECK(cudaMemcpy(global_runtime_config.local_reduce_dependencies,
+                        local_dependencies.data(), local_dependency_bytes,
+                        cudaMemcpyHostToDevice));
+#endif
   global_runtime_config.num_events = (int)all_events.size();
   global_runtime_config.all_events =
       gpu_malloc<EventDesc>(all_events.size() * sizeof(EventDesc));
@@ -1973,6 +2592,13 @@ extern "C" void launch_persistent_kernel(cudaStream_t default_stream) {
     cudaEventRecord(global_runtime_config.prepare_done_event, default_stream);
     // cudaDeviceSynchronize();
 #ifdef USE_NVSHMEM
+#if defined(MPK_HIERARCHICAL) || defined(MPK_SYNC_PREPARE)
+    // Complete each GPU's initialization before the host-wide barrier permits
+    // any peer to start a kernel that can publish remote signals.
+    cudaError_t prepare_error = cudaStreamSynchronize(default_stream);
+    if (prepare_error != cudaSuccess)
+      throw std::runtime_error(cudaGetErrorString(prepare_error));
+#endif
     nvshmem_barrier_all();
 #endif
   }
@@ -2024,14 +2650,19 @@ extern "C" void launch_persistent_kernel(cudaStream_t default_stream) {
     printf("a single persistent kernel\n");
     int num_sms_to_use = global_runtime_config.num_workers +
                          num_schedulers / SCHEDULERS_PER_BLOCK;
+#ifdef MPK_DYNAMIC_ROLES
+    num_sms_to_use -= MPK_LENDING_BLOCKS;
+#endif
 #ifdef USE_NVSHMEM
     void *args[] = {&global_runtime_config};
-    nvshmemx_collective_launch((void const *)persistent_kernel,
+    int collective_launch_status = nvshmemx_collective_launch((void const *)persistent_kernel,
                                dim3(num_sms_to_use, 1, 1),
                                dim3(SINGLE_KERNEL_NUM_THREADS, 1, 1),
                                args,
                                MAX_DYNAMIC_SHARED_MEMORY_SIZE /*sharedmem*/,
                                0 /*stream*/);
+    if (collective_launch_status != 0)
+      throw std::runtime_error("NVSHMEM collective persistent-kernel launch failed");
 #else
     persistent_kernel<<<dim3(num_sms_to_use, 1, 1),
                         dim3(SINGLE_KERNEL_NUM_THREADS, 1, 1),
@@ -2062,8 +2693,30 @@ extern "C" void finalize_persistent_kernel() {
   gpu_free(global_runtime_config.sched_queue_last_ready_event_id);
   gpu_free(global_runtime_config.sched_queue_next_free_event_id);
   gpu_free(global_runtime_config.all_event_counters);
+#if MPK_QUEUE_POLICY == 3
+  gpu_free(global_runtime_config.ready_event_bits);
+#endif
   gpu_free(global_runtime_config.all_event_num_triggers);
   gpu_free(global_runtime_config.all_tasks);
+#ifdef MPK_LOCAL_REDUCE_READY
+  gpu_free(global_runtime_config.local_reduce_dependencies);
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+  gpu_free(global_runtime_config.dynamic_epoch_ends);
+#ifdef MPK_LEND_CHUNK_ROWS
+  gpu_free(global_runtime_config.dynamic_chunk_ends);
+#endif
+  gpu_free(global_runtime_config.dynamic_worker_read_pos);
+  gpu_free(global_runtime_config.dynamic_role_stats);
+#endif
+#ifdef MPK_HIERARCHICAL
+  gpu_free(global_runtime_config.hierarchy_arrivals);
+  gpu_free(global_runtime_config.hierarchy_release);
+  gpu_free(global_runtime_config.hierarchy_stats);
+#endif
+#if MPK_QUEUE_POLICY == 2
+  gpu_free(global_runtime_config.task_priorities);
+#endif
   gpu_free(global_runtime_config.all_events);
 #if defined(MODE_OFFLINE) || defined(MODE_ONLINE) || defined(MODE_ONLINE_PINNED)
 #if !defined(MODE_ONLINE_PINNED)

@@ -1,0 +1,167 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,24 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++#include <type_traits>
++#ifndef MPK_CONFIG_STORAGE_MODE
++#define MPK_CONFIG_STORAGE_MODE 0
++#endif
++#if MPK_CONFIG_STORAGE_MODE<0 || MPK_CONFIG_STORAGE_MODE>3
++#error "Invalid configuration storage mode"
++#endif
++#if (MPK_CONFIG_STORAGE_MODE&1)!=0
++using MpkRuntimeConfigArgument=RuntimeConfig const&;
++#else
++using MpkRuntimeConfigArgument=RuntimeConfig;
++#endif
++static_assert(std::is_reference<MpkRuntimeConfigArgument>::value==((MPK_CONFIG_STORAGE_MODE&1)!=0),"Config argument type mismatch");
++#if (MPK_CONFIG_STORAGE_MODE&2)!=0
++#define MPK_PERSISTENT_CONFIG_PARAMETER const __grid_constant__ RuntimeConfig config
++#else
++#define MPK_PERSISTENT_CONFIG_PARAMETER RuntimeConfig config
++#endif
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -956,7 +974,7 @@
+   }
+ }
+ 
+-__device__ __forceinline__ void terminate_schedulers(RuntimeConfig config) {
++__device__ __forceinline__ void terminate_schedulers(MpkRuntimeConfigArgument config) {
+   // Event ID 0 is the termination event
+   int num_schedulers =
+       config.num_local_schedulers + config.num_remote_schedulers;
+@@ -981,7 +999,7 @@
+   }
+ }
+ 
+-__device__ __forceinline__ void worker_checker(RuntimeConfig config) {
++__device__ __forceinline__ void worker_checker(MpkRuntimeConfigArgument config) {
+   assert(gridDim.y == 1);
+   assert(gridDim.z == 1);
+   // Each worker SM serves a single worker
+@@ -996,7 +1014,7 @@
+   static_assert(sizeof(TaskDesc) % sizeof(int) == 0);
+ }
+ 
+-__device__ __forceinline__ void scheduler_checker(RuntimeConfig config) {
++__device__ __forceinline__ void scheduler_checker(MpkRuntimeConfigArgument config) {
+   assert(gridDim.y == 1);
+   assert(gridDim.z == 1);
+   // Each worker SM serves a single worker
+@@ -1007,7 +1025,7 @@
+   assert(config.num_workers <= MAX_NUM_WORKERS);
+ }
+ 
+-__device__ __forceinline__ void persistent_checker(RuntimeConfig config) {
++__device__ __forceinline__ void persistent_checker(MpkRuntimeConfigArgument config) {
+   assert(gridDim.y == 1);
+   assert(gridDim.z == 1);
+   // Each worker SM serves a single worker
+@@ -1054,7 +1072,7 @@
+ #else
+ __device__ __forceinline__
+ #endif
+-void execute_worker(RuntimeConfig config
++void execute_worker(MpkRuntimeConfigArgument config
+ #ifdef MPK_EXPLICIT_WORKER_STATE
+     , DynamicWorkerShared &worker_state
+ #endif
+@@ -1621,7 +1639,7 @@
+ }
+ 
+ #ifdef MPK_HIERARCHICAL
+-__device__ __forceinline__ void hierarchical_admission(RuntimeConfig config,
++__device__ __forceinline__ void hierarchical_admission(MpkRuntimeConfigArgument config,
+                                                        unsigned long long epoch) {
+   SM_S_START(8);
+   // Outer coordinator lives on GPU 0; inner schedulers retain FIFO queues.
+@@ -1653,7 +1671,7 @@
+ #endif
+ }
+ 
+-__device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
++__device__ __forceinline__ void execute_scheduler(MpkRuntimeConfigArgument config,
+                                                   int offset) {
+   int const num_schedulers =
+       config.num_local_schedulers + config.num_remote_schedulers;
+@@ -1972,7 +1990,7 @@
+ #endif
+ 
+ __global__ __launch_bounds__(WORKER_NUM_THREADS,
+-                             1) void persistent_kernel(RuntimeConfig config) {
++                             1) void persistent_kernel(MPK_PERSISTENT_CONFIG_PARAMETER) {
+   persistent_checker(config);
+ #ifdef MPK_EXPLICIT_WORKER_STATE
+   __shared__ DynamicWorkerShared worker_state;
+--- a/include/mirage/persistent_kernel/dynamic_roles.cuh
++++ b/include/mirage/persistent_kernel/dynamic_roles.cuh
+@@ -2,7 +2,7 @@
+ // Full-CTA scheduler -> compute -> scheduler handoff. The first scheduler
+ // blocks stay resident in their scheduler role and own all control events.
+ __device__ __forceinline__ void execute_lending_scheduler(
+-    RuntimeConfig config, int scheduler_block, int base_workers
++    MpkRuntimeConfigArgument config, int scheduler_block, int base_workers
+ #ifdef MPK_EXPLICIT_WORKER_STATE
+     , DynamicWorkerShared &worker_state
+ #endif
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,18 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _config_storage_mode():
++    raw=os.environ.get("MPK_CONFIG_STORAGE_MODE","0")
++    if raw not in ("0","1","2","3"):raise ValueError("Invalid config_storage_mode")
++    mode=int(raw)
++    if mode:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":
++            raise ValueError("config_storage_mode requires zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll() or os.environ.get("MPK_GLOBAL_EVENT_OPS_MASK","0")!="0":
++            raise ValueError("config_storage_mode cannot mix with other counter experiments")
++    return mode
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -368,6 +380,10 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  PyObject *config_proof=Py_BuildValue("(iiii)",MPK_CONFIG_STORAGE_MODE,
++      static_cast<int>(std::is_reference<MpkRuntimeConfigArgument>::value),
++      static_cast<int>((MPK_CONFIG_STORAGE_MODE&2)!=0),static_cast<int>(sizeof(RuntimeConfig)));
++  PyDict_SetItemString(result,"compiled_config_storage_mode",config_proof);Py_DECREF(config_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -570,6 +586,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_CONFIG_STORAGE_MODE="+str(_config_storage_mode()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1021,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "config_storage_mode": _config_storage_mode(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1061,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("config_storage_mode",0)!=_config_storage_mode():
++            errors.append("config_storage_mode: compiled config ABI mismatch")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():

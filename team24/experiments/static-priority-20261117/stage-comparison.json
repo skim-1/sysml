@@ -1,0 +1,401 @@
+{
+  "fifo": {
+    "relaxed_measured_duration_chain_ms": 133.28832,
+    "stages": {
+      "attention": {
+        "task_instances": 4896,
+        "execution_ms_per_worker_mean_rank": 0.9358041666666667,
+        "poll_ms_per_worker_mean_rank": 0.4712071666666667,
+        "duration_median_us": 80.192,
+        "duration_p95_us": 90.912,
+        "start_from_rank_pass_start_median_ms": 5.099008
+      },
+      "mlp_gate_up": {
+        "task_instances": 235008,
+        "execution_ms_per_worker_mean_rank": 22.382863583333332,
+        "poll_ms_per_worker_mean_rank": 8.31909675,
+        "duration_median_us": 36.576,
+        "duration_p95_us": 38.56,
+        "start_from_rank_pass_start_median_ms": 5.243008
+      },
+      "lm_head": {
+        "task_instances": 6528,
+        "execution_ms_per_worker_mean_rank": 14.909567083333334,
+        "poll_ms_per_worker_mean_rank": 0.22057408333333334,
+        "duration_median_us": 877.12,
+        "duration_p95_us": 886.1008,
+        "start_from_rank_pass_start_median_ms": 10.532992
+      },
+      "qkv": {
+        "task_instances": 58752,
+        "execution_ms_per_worker_mean_rank": 2.5897649166666663,
+        "poll_ms_per_worker_mean_rank": 3.8918778333333335,
+        "duration_median_us": 16.672,
+        "duration_p95_us": 18.176,
+        "start_from_rank_pass_start_median_ms": 5.077632
+      },
+      "attention_output": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.9966714166666666,
+        "poll_ms_per_worker_mean_rank": 45.89753483333334,
+        "duration_median_us": 7.232,
+        "duration_p95_us": 8.512,
+        "start_from_rank_pass_start_median_ms": 5.184416
+      },
+      "mlp_down": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 7.948521166666667,
+        "poll_ms_per_worker_mean_rank": 3.2512055,
+        "duration_median_us": 19.424,
+        "duration_p95_us": 20.864,
+        "start_from_rank_pass_start_median_ms": 5.2944
+      },
+      "attention_reduce": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.8459474166666667,
+        "poll_ms_per_worker_mean_rank": 1.2043719166666667,
+        "duration_median_us": 6.752,
+        "duration_p95_us": 9.184,
+        "start_from_rank_pass_start_median_ms": 5.220736
+      },
+      "mlp_reduce": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.82987975,
+        "poll_ms_per_worker_mean_rank": 0.8078916666666667,
+        "duration_median_us": 6.72,
+        "duration_p95_us": 9.12,
+        "start_from_rank_pass_start_median_ms": 5.342432
+      },
+      "pre_attention_norm": {
+        "task_instances": 19584,
+        "execution_ms_per_worker_mean_rank": 0.196821,
+        "poll_ms_per_worker_mean_rank": 0.8765048333333334,
+        "duration_median_us": 3.84,
+        "duration_p95_us": 4.64,
+        "start_from_rank_pass_start_median_ms": 5.069792
+      },
+      "post_attention_norm": {
+        "task_instances": 19584,
+        "execution_ms_per_worker_mean_rank": 0.20813366666666666,
+        "poll_ms_per_worker_mean_rank": 0.79388975,
+        "duration_median_us": 4.064,
+        "duration_p95_us": 4.736,
+        "start_from_rank_pass_start_median_ms": 5.234576
+      },
+      "final_norm": {
+        "task_instances": 544,
+        "execution_ms_per_worker_mean_rank": 0.00539375,
+        "poll_ms_per_worker_mean_rank": 0.020154833333333334,
+        "duration_median_us": 3.808,
+        "duration_p95_us": 4.443200000000001,
+        "start_from_rank_pass_start_median_ms": 10.52504
+      },
+      "embedding": {
+        "task_instances": 68,
+        "execution_ms_per_worker_mean_rank": 0.01863291666666667,
+        "poll_ms_per_worker_mean_rank": 5.8166666666666667e-05,
+        "duration_median_us": 103.824,
+        "duration_p95_us": 123.46399999999998,
+        "start_from_rank_pass_start_median_ms": 0.013776
+      },
+      "mlp_activation": {
+        "task_instances": 117504,
+        "execution_ms_per_worker_mean_rank": 0.5077119166666667,
+        "poll_ms_per_worker_mean_rank": 0.5267165833333334,
+        "duration_median_us": 1.76,
+        "duration_p95_us": 2.016,
+        "start_from_rank_pass_start_median_ms": 5.2856
+      },
+      "sampling": {
+        "task_instances": 6596,
+        "execution_ms_per_worker_mean_rank": 0.2937929166666667,
+        "poll_ms_per_worker_mean_rank": 0.026825416666666668,
+        "duration_median_us": 19.552,
+        "duration_p95_us": 21.984,
+        "start_from_rank_pass_start_median_ms": 11.416704
+      },
+      "attention_send": {
+        "task_instances": 470016,
+        "execution_ms_per_worker_mean_rank": 9.688826083333334,
+        "poll_ms_per_worker_mean_rank": 19.323438666666668,
+        "duration_median_us": 8.0,
+        "duration_p95_us": 9.664,
+        "start_from_rank_pass_start_median_ms": 5.198976
+      },
+      "mlp_send": {
+        "task_instances": 470016,
+        "execution_ms_per_worker_mean_rank": 9.574646416666665,
+        "poll_ms_per_worker_mean_rank": 6.61461425,
+        "duration_median_us": 7.936,
+        "duration_p95_us": 9.568,
+        "start_from_rank_pass_start_median_ms": 5.320192
+      }
+    }
+  },
+  "static_control": {
+    "relaxed_measured_duration_chain_ms": 134.251264,
+    "stages": {
+      "attention": {
+        "task_instances": 4896,
+        "execution_ms_per_worker_mean_rank": 0.9395079166666667,
+        "poll_ms_per_worker_mean_rank": 0.4799454166666667,
+        "duration_median_us": 80.512,
+        "duration_p95_us": 88.584,
+        "start_from_rank_pass_start_median_ms": 5.07728
+      },
+      "mlp_gate_up": {
+        "task_instances": 235008,
+        "execution_ms_per_worker_mean_rank": 22.409845333333333,
+        "poll_ms_per_worker_mean_rank": 9.498232416666665,
+        "duration_median_us": 36.64,
+        "duration_p95_us": 38.656,
+        "start_from_rank_pass_start_median_ms": 5.218672
+      },
+      "lm_head": {
+        "task_instances": 6528,
+        "execution_ms_per_worker_mean_rank": 14.900974916666666,
+        "poll_ms_per_worker_mean_rank": 0.23840458333333334,
+        "duration_median_us": 876.608,
+        "duration_p95_us": 886.432,
+        "start_from_rank_pass_start_median_ms": 11.00224
+      },
+      "qkv": {
+        "task_instances": 58752,
+        "execution_ms_per_worker_mean_rank": 2.5797559166666666,
+        "poll_ms_per_worker_mean_rank": 4.0034254166666665,
+        "duration_median_us": 16.736,
+        "duration_p95_us": 17.92,
+        "start_from_rank_pass_start_median_ms": 5.056064
+      },
+      "attention_output": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 3.0245954166666666,
+        "poll_ms_per_worker_mean_rank": 46.176059083333335,
+        "duration_median_us": 7.296,
+        "duration_p95_us": 8.672,
+        "start_from_rank_pass_start_median_ms": 5.16168
+      },
+      "mlp_down": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 7.956553833333333,
+        "poll_ms_per_worker_mean_rank": 3.2506040833333336,
+        "duration_median_us": 19.456,
+        "duration_p95_us": 20.896,
+        "start_from_rank_pass_start_median_ms": 5.270704
+      },
+      "attention_reduce": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.7904363333333335,
+        "poll_ms_per_worker_mean_rank": 1.73781175,
+        "duration_median_us": 6.624,
+        "duration_p95_us": 8.992,
+        "start_from_rank_pass_start_median_ms": 5.19888
+      },
+      "mlp_reduce": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.7781819166666666,
+        "poll_ms_per_worker_mean_rank": 0.9381516666666666,
+        "duration_median_us": 6.624,
+        "duration_p95_us": 8.736,
+        "start_from_rank_pass_start_median_ms": 5.3196
+      },
+      "pre_attention_norm": {
+        "task_instances": 19584,
+        "execution_ms_per_worker_mean_rank": 0.1968555,
+        "poll_ms_per_worker_mean_rank": 0.9150353333333334,
+        "duration_median_us": 3.84,
+        "duration_p95_us": 4.576,
+        "start_from_rank_pass_start_median_ms": 5.048128
+      },
+      "post_attention_norm": {
+        "task_instances": 19584,
+        "execution_ms_per_worker_mean_rank": 0.20876566666666665,
+        "poll_ms_per_worker_mean_rank": 0.9466026666666666,
+        "duration_median_us": 4.096,
+        "duration_p95_us": 4.704,
+        "start_from_rank_pass_start_median_ms": 5.210512
+      },
+      "final_norm": {
+        "task_instances": 544,
+        "execution_ms_per_worker_mean_rank": 0.0054220833333333334,
+        "poll_ms_per_worker_mean_rank": 0.022332416666666667,
+        "duration_median_us": 3.84,
+        "duration_p95_us": 4.384,
+        "start_from_rank_pass_start_median_ms": 10.99304
+      },
+      "embedding": {
+        "task_instances": 68,
+        "execution_ms_per_worker_mean_rank": 0.018851,
+        "poll_ms_per_worker_mean_rank": 5.9e-05,
+        "duration_median_us": 104.864,
+        "duration_p95_us": 117.3184,
+        "start_from_rank_pass_start_median_ms": 0.014144
+      },
+      "mlp_activation": {
+        "task_instances": 117504,
+        "execution_ms_per_worker_mean_rank": 0.5085035833333333,
+        "poll_ms_per_worker_mean_rank": 0.5289163333333333,
+        "duration_median_us": 1.76,
+        "duration_p95_us": 2.016,
+        "start_from_rank_pass_start_median_ms": 5.26192
+      },
+      "sampling": {
+        "task_instances": 6596,
+        "execution_ms_per_worker_mean_rank": 0.29545366666666667,
+        "poll_ms_per_worker_mean_rank": 0.02670566666666667,
+        "duration_median_us": 19.648,
+        "duration_p95_us": 22.016,
+        "start_from_rank_pass_start_median_ms": 11.881248
+      },
+      "attention_send": {
+        "task_instances": 470016,
+        "execution_ms_per_worker_mean_rank": 9.6949155,
+        "poll_ms_per_worker_mean_rank": 19.372717416666667,
+        "duration_median_us": 8.032,
+        "duration_p95_us": 9.632,
+        "start_from_rank_pass_start_median_ms": 5.179152
+      },
+      "mlp_send": {
+        "task_instances": 470016,
+        "execution_ms_per_worker_mean_rank": 9.57862975,
+        "poll_ms_per_worker_mean_rank": 6.619176,
+        "duration_median_us": 7.968,
+        "duration_p95_us": 9.408,
+        "start_from_rank_pass_start_median_ms": 5.299344
+      }
+    }
+  },
+  "static_critical": {
+    "relaxed_measured_duration_chain_ms": 131.114336,
+    "stages": {
+      "attention": {
+        "task_instances": 4896,
+        "execution_ms_per_worker_mean_rank": 0.9275788333333334,
+        "poll_ms_per_worker_mean_rank": 0.7946378333333334,
+        "duration_median_us": 80.192,
+        "duration_p95_us": 87.552,
+        "start_from_rank_pass_start_median_ms": 7.96128
+      },
+      "mlp_gate_up": {
+        "task_instances": 235008,
+        "execution_ms_per_worker_mean_rank": 21.88489775,
+        "poll_ms_per_worker_mean_rank": 35.286373833333336,
+        "duration_median_us": 36.32,
+        "duration_p95_us": 38.432,
+        "start_from_rank_pass_start_median_ms": 8.161088
+      },
+      "lm_head": {
+        "task_instances": 6528,
+        "execution_ms_per_worker_mean_rank": 14.8634915,
+        "poll_ms_per_worker_mean_rank": 0.61785375,
+        "duration_median_us": 874.944,
+        "duration_p95_us": 884.832,
+        "start_from_rank_pass_start_median_ms": 16.572528
+      },
+      "qkv": {
+        "task_instances": 58752,
+        "execution_ms_per_worker_mean_rank": 2.5602216666666666,
+        "poll_ms_per_worker_mean_rank": 16.219090166666668,
+        "duration_median_us": 16.608,
+        "duration_p95_us": 17.664,
+        "start_from_rank_pass_start_median_ms": 7.940096
+      },
+      "attention_output": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 3.0307995833333337,
+        "poll_ms_per_worker_mean_rank": 60.1183135,
+        "duration_median_us": 7.36,
+        "duration_p95_us": 8.608,
+        "start_from_rank_pass_start_median_ms": 8.046752
+      },
+      "mlp_down": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 7.977654916666667,
+        "poll_ms_per_worker_mean_rank": 3.57627975,
+        "duration_median_us": 19.488,
+        "duration_p95_us": 20.992,
+        "start_from_rank_pass_start_median_ms": 8.212944
+      },
+      "attention_reduce": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.5395785833333333,
+        "poll_ms_per_worker_mean_rank": 27.906692666666668,
+        "duration_median_us": 6.144,
+        "duration_p95_us": 7.648,
+        "start_from_rank_pass_start_median_ms": 8.113872
+      },
+      "mlp_reduce": {
+        "task_instances": 156672,
+        "execution_ms_per_worker_mean_rank": 2.5618350833333334,
+        "poll_ms_per_worker_mean_rank": 21.870561,
+        "duration_median_us": 6.208,
+        "duration_p95_us": 7.776,
+        "start_from_rank_pass_start_median_ms": 8.294448
+      },
+      "pre_attention_norm": {
+        "task_instances": 19584,
+        "execution_ms_per_worker_mean_rank": 0.19809016666666665,
+        "poll_ms_per_worker_mean_rank": 4.984847833333333,
+        "duration_median_us": 3.872,
+        "duration_p95_us": 4.544,
+        "start_from_rank_pass_start_median_ms": 7.931744
+      },
+      "post_attention_norm": {
+        "task_instances": 19584,
+        "execution_ms_per_worker_mean_rank": 0.20637075,
+        "poll_ms_per_worker_mean_rank": 4.838399666666667,
+        "duration_median_us": 4.064,
+        "duration_p95_us": 4.64,
+        "start_from_rank_pass_start_median_ms": 8.15168
+      },
+      "final_norm": {
+        "task_instances": 544,
+        "execution_ms_per_worker_mean_rank": 0.005405583333333333,
+        "poll_ms_per_worker_mean_rank": 0.08605408333333332,
+        "duration_median_us": 3.84,
+        "duration_p95_us": 4.352,
+        "start_from_rank_pass_start_median_ms": 16.562624
+      },
+      "embedding": {
+        "task_instances": 68,
+        "execution_ms_per_worker_mean_rank": 0.017985166666666667,
+        "poll_ms_per_worker_mean_rank": 5.8e-05,
+        "duration_median_us": 100.72,
+        "duration_p95_us": 113.4096,
+        "start_from_rank_pass_start_median_ms": 0.013968
+      },
+      "mlp_activation": {
+        "task_instances": 117504,
+        "execution_ms_per_worker_mean_rank": 0.50266475,
+        "poll_ms_per_worker_mean_rank": 0.6229140833333334,
+        "duration_median_us": 1.76,
+        "duration_p95_us": 1.984,
+        "start_from_rank_pass_start_median_ms": 8.201376
+      },
+      "sampling": {
+        "task_instances": 6596,
+        "execution_ms_per_worker_mean_rank": 0.2924011666666667,
+        "poll_ms_per_worker_mean_rank": 0.02659575,
+        "duration_median_us": 19.52,
+        "duration_p95_us": 21.76,
+        "start_from_rank_pass_start_median_ms": 17.45504
+      },
+      "attention_send": {
+        "task_instances": 470016,
+        "execution_ms_per_worker_mean_rank": 8.971111,
+        "poll_ms_per_worker_mean_rank": 10.78200725,
+        "duration_median_us": 7.424,
+        "duration_p95_us": 8.896,
+        "start_from_rank_pass_start_median_ms": 8.070112
+      },
+      "mlp_send": {
+        "task_instances": 470016,
+        "execution_ms_per_worker_mean_rank": 8.966304583333335,
+        "poll_ms_per_worker_mean_rank": 4.439115,
+        "duration_median_us": 7.36,
+        "duration_p95_us": 9.184,
+        "start_from_rank_pass_start_median_ms": 8.243856
+      }
+    }
+  }
+}

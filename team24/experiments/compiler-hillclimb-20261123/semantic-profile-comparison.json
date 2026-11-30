@@ -1,0 +1,778 @@
+{
+  "ranks": [
+    {
+      "rank": 0,
+      "passes": 17,
+      "same_workers_by_dispatch_slot": true,
+      "different_workers_by_original_task": 19975,
+      "duration_comparison": [
+        {
+          "task_type": 101,
+          "reference_task_time_sum_ms": 1.833792,
+          "candidate_task_time_sum_ms": 1.929056,
+          "reference_duration_us_p50_p95_max": [
+            105.76,
+            118.50240000000001,
+            118.784
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            115.296,
+            122.2144,
+            122.24
+          ]
+        },
+        {
+          "task_type": 107,
+          "reference_task_time_sum_ms": 525.719872,
+          "candidate_task_time_sum_ms": 549.533664,
+          "reference_duration_us_p50_p95_max": [
+            6.656,
+            8.288,
+            23.264
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            6.944,
+            8.736,
+            23.808
+          ]
+        },
+        {
+          "task_type": 108,
+          "reference_task_time_sum_ms": 1112.628928,
+          "candidate_task_time_sum_ms": 1111.888608,
+          "reference_duration_us_p50_p95_max": [
+            15.312000000000001,
+            21.152,
+            23.2
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            15.104000000000001,
+            21.152,
+            23.616
+          ]
+        },
+        {
+          "task_type": 110,
+          "reference_task_time_sum_ms": 26.246272,
+          "candidate_task_time_sum_ms": 26.313984,
+          "reference_duration_us_p50_p95_max": [
+            17.408,
+            20.3856,
+            25.312
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            17.472,
+            20.192,
+            22.944
+          ]
+        },
+        {
+          "task_type": 111,
+          "reference_task_time_sum_ms": 0.149408,
+          "candidate_task_time_sum_ms": 0.149504,
+          "reference_duration_us_p50_p95_max": [
+            9.952,
+            10.048,
+            10.048
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            9.92,
+            10.112,
+            10.112
+          ]
+        },
+        {
+          "task_type": 116,
+          "reference_task_time_sum_ms": 88.606688,
+          "candidate_task_time_sum_ms": 88.606368,
+          "reference_duration_us_p50_p95_max": [
+            79.68,
+            86.61919999999999,
+            91.936
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            79.872,
+            86.912,
+            91.168
+          ]
+        },
+        {
+          "task_type": 118,
+          "reference_task_time_sum_ms": 48.059424,
+          "candidate_task_time_sum_ms": 48.087744,
+          "reference_duration_us_p50_p95_max": [
+            1.728,
+            1.952,
+            2.688
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            1.728,
+            1.952,
+            2.272
+          ]
+        },
+        {
+          "task_type": 119,
+          "reference_task_time_sum_ms": 39.618624,
+          "candidate_task_time_sum_ms": 40.034048,
+          "reference_duration_us_p50_p95_max": [
+            4.0,
+            4.704,
+            5.504
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            4.032,
+            4.672,
+            5.504
+          ]
+        },
+        {
+          "task_type": 120,
+          "reference_task_time_sum_ms": 3887.866944,
+          "candidate_task_time_sum_ms": 3879.455008,
+          "reference_duration_us_p50_p95_max": [
+            36.768,
+            39.328,
+            879.072
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            36.672,
+            39.072,
+            884.704
+          ]
+        },
+        {
+          "task_type": 301,
+          "reference_task_time_sum_ms": 1814.471072,
+          "candidate_task_time_sum_ms": 1856.276864,
+          "reference_duration_us_p50_p95_max": [
+            7.872,
+            9.184,
+            23.424
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            8.0,
+            9.44,
+            24.128
+          ]
+        }
+      ],
+      "local_readiness_comparison": [
+        {
+          "case": "reference",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.432,
+            16.544,
+            30.4
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.872,
+            18.176,
+            32.192
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 191363
+        },
+        {
+          "case": "candidate",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.464,
+            16.768,
+            30.112
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.904,
+            18.368,
+            31.776
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 192244
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "passes": 17,
+      "same_workers_by_dispatch_slot": true,
+      "different_workers_by_original_task": 16116,
+      "duration_comparison": [
+        {
+          "task_type": 101,
+          "reference_task_time_sum_ms": 1.728,
+          "candidate_task_time_sum_ms": 1.810368,
+          "reference_duration_us_p50_p95_max": [
+            101.376,
+            108.88319999999999,
+            114.976
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            104.8,
+            114.8352,
+            115.296
+          ]
+        },
+        {
+          "task_type": 107,
+          "reference_task_time_sum_ms": 514.612096,
+          "candidate_task_time_sum_ms": 517.381312,
+          "reference_duration_us_p50_p95_max": [
+            6.496,
+            8.064,
+            21.152
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            6.496,
+            8.192,
+            20.704
+          ]
+        },
+        {
+          "task_type": 108,
+          "reference_task_time_sum_ms": 1048.066976,
+          "candidate_task_time_sum_ms": 1050.878848,
+          "reference_duration_us_p50_p95_max": [
+            14.688,
+            20.352,
+            22.688
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            14.704,
+            20.416,
+            22.368
+          ]
+        },
+        {
+          "task_type": 110,
+          "reference_task_time_sum_ms": 26.496576,
+          "candidate_task_time_sum_ms": 26.642208,
+          "reference_duration_us_p50_p95_max": [
+            17.504,
+            20.7056,
+            23.328
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            17.632,
+            20.928,
+            25.984
+          ]
+        },
+        {
+          "task_type": 111,
+          "reference_task_time_sum_ms": 0.139776,
+          "candidate_task_time_sum_ms": 0.140032,
+          "reference_duration_us_p50_p95_max": [
+            9.376,
+            9.574399999999999,
+            9.6
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            9.376,
+            9.536,
+            9.536
+          ]
+        },
+        {
+          "task_type": 116,
+          "reference_task_time_sum_ms": 88.981024,
+          "candidate_task_time_sum_ms": 89.410176,
+          "reference_duration_us_p50_p95_max": [
+            79.808,
+            86.624,
+            92.736
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            80.32,
+            87.5792,
+            92.352
+          ]
+        },
+        {
+          "task_type": 118,
+          "reference_task_time_sum_ms": 47.6512,
+          "candidate_task_time_sum_ms": 47.671424,
+          "reference_duration_us_p50_p95_max": [
+            1.696,
+            1.952,
+            2.432
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            1.696,
+            1.952,
+            3.008
+          ]
+        },
+        {
+          "task_type": 119,
+          "reference_task_time_sum_ms": 40.188448,
+          "candidate_task_time_sum_ms": 39.9112,
+          "reference_duration_us_p50_p95_max": [
+            4.032,
+            4.736,
+            5.472
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            4.032,
+            4.704,
+            5.536
+          ]
+        },
+        {
+          "task_type": 120,
+          "reference_task_time_sum_ms": 3886.404192,
+          "candidate_task_time_sum_ms": 3881.106912,
+          "reference_duration_us_p50_p95_max": [
+            36.736,
+            39.136,
+            877.984
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            36.672,
+            39.072,
+            879.168
+          ]
+        },
+        {
+          "task_type": 301,
+          "reference_task_time_sum_ms": 1817.203808,
+          "candidate_task_time_sum_ms": 1823.551424,
+          "reference_duration_us_p50_p95_max": [
+            7.872,
+            9.248,
+            18.752
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            7.904,
+            9.312,
+            19.36
+          ]
+        }
+      ],
+      "local_readiness_comparison": [
+        {
+          "case": "reference",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.432,
+            16.544,
+            21.408
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.872,
+            18.144,
+            23.424
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 192326
+        },
+        {
+          "case": "candidate",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.496,
+            16.672,
+            22.912
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.936,
+            18.272,
+            24.864
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 192838
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "passes": 17,
+      "same_workers_by_dispatch_slot": true,
+      "different_workers_by_original_task": 12393,
+      "duration_comparison": [
+        {
+          "task_type": 101,
+          "reference_task_time_sum_ms": 1.725632,
+          "candidate_task_time_sum_ms": 1.803232,
+          "reference_duration_us_p50_p95_max": [
+            101.056,
+            108.9664,
+            114.624
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            104.48,
+            114.1888,
+            115.008
+          ]
+        },
+        {
+          "task_type": 107,
+          "reference_task_time_sum_ms": 579.572928,
+          "candidate_task_time_sum_ms": 589.892672,
+          "reference_duration_us_p50_p95_max": [
+            7.36,
+            9.248,
+            22.592
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            7.552,
+            9.408,
+            19.744
+          ]
+        },
+        {
+          "task_type": 108,
+          "reference_task_time_sum_ms": 1044.1216,
+          "candidate_task_time_sum_ms": 1047.303104,
+          "reference_duration_us_p50_p95_max": [
+            14.384,
+            20.32,
+            22.336
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            14.448,
+            20.384,
+            22.688
+          ]
+        },
+        {
+          "task_type": 110,
+          "reference_task_time_sum_ms": 26.377664,
+          "candidate_task_time_sum_ms": 27.23248,
+          "reference_duration_us_p50_p95_max": [
+            17.472,
+            20.2896,
+            25.248
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            17.664,
+            22.6256,
+            26.688
+          ]
+        },
+        {
+          "task_type": 111,
+          "reference_task_time_sum_ms": 0.140224,
+          "candidate_task_time_sum_ms": 0.139584,
+          "reference_duration_us_p50_p95_max": [
+            9.376,
+            9.6,
+            9.6
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            9.344,
+            9.510399999999999,
+            9.536
+          ]
+        },
+        {
+          "task_type": 116,
+          "reference_task_time_sum_ms": 89.182304,
+          "candidate_task_time_sum_ms": 89.701856,
+          "reference_duration_us_p50_p95_max": [
+            79.936,
+            90.49119999999999,
+            92.608
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            80.336,
+            90.8432,
+            92.8
+          ]
+        },
+        {
+          "task_type": 118,
+          "reference_task_time_sum_ms": 47.82544,
+          "candidate_task_time_sum_ms": 47.755552,
+          "reference_duration_us_p50_p95_max": [
+            1.696,
+            1.952,
+            2.976
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            1.696,
+            1.952,
+            3.424
+          ]
+        },
+        {
+          "task_type": 119,
+          "reference_task_time_sum_ms": 39.891744,
+          "candidate_task_time_sum_ms": 40.075552,
+          "reference_duration_us_p50_p95_max": [
+            4.0,
+            4.704,
+            5.76
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            4.032,
+            4.736,
+            5.536
+          ]
+        },
+        {
+          "task_type": 120,
+          "reference_task_time_sum_ms": 3877.546304,
+          "candidate_task_time_sum_ms": 3882.114496,
+          "reference_duration_us_p50_p95_max": [
+            36.64,
+            39.04,
+            879.264
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            36.736,
+            39.136,
+            878.528
+          ]
+        },
+        {
+          "task_type": 301,
+          "reference_task_time_sum_ms": 1914.824576,
+          "candidate_task_time_sum_ms": 1931.201312,
+          "reference_duration_us_p50_p95_max": [
+            8.224,
+            9.824,
+            22.24
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            8.352,
+            9.952,
+            20.576
+          ]
+        }
+      ],
+      "local_readiness_comparison": [
+        {
+          "case": "reference",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.496,
+            17.056,
+            31.616
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.936,
+            18.656,
+            33.44
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 191949
+        },
+        {
+          "case": "candidate",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.432,
+            16.96,
+            31.84
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.904,
+            18.56,
+            33.792
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 192276
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "passes": 17,
+      "same_workers_by_dispatch_slot": true,
+      "different_workers_by_original_task": 10353,
+      "duration_comparison": [
+        {
+          "task_type": 101,
+          "reference_task_time_sum_ms": 1.727712,
+          "candidate_task_time_sum_ms": 1.809696,
+          "reference_duration_us_p50_p95_max": [
+            101.024,
+            109.44,
+            115.072
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            104.8,
+            114.592,
+            114.976
+          ]
+        },
+        {
+          "task_type": 107,
+          "reference_task_time_sum_ms": 523.493888,
+          "candidate_task_time_sum_ms": 519.721472,
+          "reference_duration_us_p50_p95_max": [
+            6.592,
+            8.256,
+            22.016
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            6.528,
+            8.256,
+            18.976
+          ]
+        },
+        {
+          "task_type": 108,
+          "reference_task_time_sum_ms": 1046.466496,
+          "candidate_task_time_sum_ms": 1048.826688,
+          "reference_duration_us_p50_p95_max": [
+            14.416,
+            20.384,
+            22.4
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            14.512,
+            20.416,
+            22.464
+          ]
+        },
+        {
+          "task_type": 110,
+          "reference_task_time_sum_ms": 26.906336,
+          "candidate_task_time_sum_ms": 26.935936,
+          "reference_duration_us_p50_p95_max": [
+            17.664,
+            21.6016,
+            29.12
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            17.632,
+            21.12,
+            26.72
+          ]
+        },
+        {
+          "task_type": 111,
+          "reference_task_time_sum_ms": 0.139936,
+          "candidate_task_time_sum_ms": 0.140512,
+          "reference_duration_us_p50_p95_max": [
+            9.344,
+            9.606399999999999,
+            9.632
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            9.376,
+            9.478399999999999,
+            9.632
+          ]
+        },
+        {
+          "task_type": 116,
+          "reference_task_time_sum_ms": 89.32976,
+          "candidate_task_time_sum_ms": 89.852224,
+          "reference_duration_us_p50_p95_max": [
+            79.904,
+            90.5504,
+            92.896
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            80.48,
+            90.99359999999999,
+            93.312
+          ]
+        },
+        {
+          "task_type": 118,
+          "reference_task_time_sum_ms": 47.686368,
+          "candidate_task_time_sum_ms": 47.696416,
+          "reference_duration_us_p50_p95_max": [
+            1.696,
+            1.952,
+            2.336
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            1.696,
+            1.952,
+            2.56
+          ]
+        },
+        {
+          "task_type": 119,
+          "reference_task_time_sum_ms": 40.022144,
+          "candidate_task_time_sum_ms": 39.88752,
+          "reference_duration_us_p50_p95_max": [
+            4.032,
+            4.704,
+            5.6
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            4.032,
+            4.704,
+            5.568
+          ]
+        },
+        {
+          "task_type": 120,
+          "reference_task_time_sum_ms": 3874.383808,
+          "candidate_task_time_sum_ms": 3881.8768,
+          "reference_duration_us_p50_p95_max": [
+            36.512,
+            39.2,
+            879.072
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            36.672,
+            39.328,
+            879.232
+          ]
+        },
+        {
+          "task_type": 301,
+          "reference_task_time_sum_ms": 1817.756032,
+          "candidate_task_time_sum_ms": 1831.857152,
+          "reference_duration_us_p50_p95_max": [
+            7.84,
+            9.216,
+            23.552
+          ],
+          "candidate_duration_us_p50_p95_max": [
+            7.936,
+            9.344,
+            23.296
+          ]
+        }
+      ],
+      "local_readiness_comparison": [
+        {
+          "case": "reference",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.464,
+            16.672,
+            32.352
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.904,
+            18.304,
+            33.952
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 191442
+        },
+        {
+          "case": "candidate",
+          "local_tasks": 430729,
+          "ready_to_execution_lower_bound_us_p50_p95_max": [
+            2.432,
+            16.544,
+            33.504
+          ],
+          "ready_to_execution_upper_bound_us_p50_p95_max": [
+            3.872,
+            18.144,
+            35.072
+          ],
+          "starts_inside_release_marker_uncertainty": 0,
+          "confirmed_ready_before_own_poll": 192117
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One instrumented invocation per case. Task IDs are reconstructed using the actual saved descriptor graph and deterministic queue order.",
+    "Only local dependency readiness is compared; remote clocks are not aligned.",
+    "Ready-to-execution includes queueing, dependency checks, barriers and tracing; concurrent delays cannot be added as serial savings.",
+    "Task timer ranges are observed execution, not pure arithmetic costs or uninstrumented slowdown attribution."
+  ]
+}

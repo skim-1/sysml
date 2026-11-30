@@ -1,0 +1,17 @@
+{
+  "allocation": 61925930,
+  "mode": "salloc/srun interactive",
+  "node": "nid001025",
+  "gpus": 4,
+  "cpu_threads": 128,
+  "features": "gpu&hbm40g",
+  "allocation_end_epoch": 1795546201,
+  "driver": "executed-driver.sh",
+  "recorded_epoch": 1795540864.4005468,
+  "confirmation_driver": "confirmation-driver.sh",
+  "confirmation_restart_epoch": 1795541916.5337765,
+  "profile_allocation": 61927876,
+  "profile_node": "nid001224",
+  "profile_driver": "profile-driver.sh",
+  "profile_allocation_end_epoch": 1795548112
+}

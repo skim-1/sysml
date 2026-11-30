@@ -1,0 +1,73 @@
+{
+  "fifo": {
+    "queue_constrained_chain_ms": 8.032992
+  },
+  "none": {
+    "policy": "static_critical",
+    "ranks": 4,
+    "workers": 96,
+    "tasks_per_rank": 29940,
+    "changed_slots_per_rank": [
+      10682,
+      7643,
+      8611,
+      6658
+    ],
+    "graph_tasks": 119752,
+    "event_nodes": 45328,
+    "dependency_edges": 239500,
+    "weighted_chain_bound_ns": 7979264,
+    "communication_guard": "none",
+    "communication_guard_edges": 0,
+    "exactly_once": true,
+    "same_worker_residue": true,
+    "dependency_and_fifo_union_acyclic": true,
+    "queue_constrained_chain_ms": 10.028864
+  },
+  "subsequence": {
+    "policy": "static_critical",
+    "ranks": 4,
+    "workers": 96,
+    "tasks_per_rank": 29940,
+    "changed_slots_per_rank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "graph_tasks": 119752,
+    "event_nodes": 45328,
+    "dependency_edges": 312844,
+    "weighted_chain_bound_ns": 8031200,
+    "communication_guard": "subsequence",
+    "communication_guard_edges": 73344,
+    "exactly_once": true,
+    "same_worker_residue": true,
+    "dependency_and_fifo_union_acyclic": true,
+    "queue_constrained_chain_ms": 8.032992,
+    "original_communication_order_validated": true
+  },
+  "anchors": {
+    "policy": "static_critical",
+    "ranks": 4,
+    "workers": 96,
+    "tasks_per_rank": 29940,
+    "changed_slots_per_rank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "graph_tasks": 119752,
+    "event_nodes": 45328,
+    "dependency_edges": 403692,
+    "weighted_chain_bound_ns": 8031392,
+    "communication_guard": "anchors",
+    "communication_guard_edges": 164192,
+    "exactly_once": true,
+    "same_worker_residue": true,
+    "dependency_and_fifo_union_acyclic": true,
+    "queue_constrained_chain_ms": 8.032992,
+    "original_communication_order_validated": true
+  }
+}

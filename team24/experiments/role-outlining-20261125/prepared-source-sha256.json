@@ -1,0 +1,21 @@
+{
+  "source": {
+    "demo/qwen3/demo.py": "fe13f87e46b83d6831e24d64d33dce5fb4de2e22f04ec5c45851112c02c63070",
+    "demo/qwen3/assigned_sm_adapter.py": "76914a295d95bdfb81bb99faf72ce8dcb848d01bc00081cc37f6d9aa8f39d8f3",
+    "include/mirage/persistent_kernel/persistent_kernel.cuh": "86e7ec70a2f778a8af303874ff5808cca75f94daedc8570affdcbceccce9173e",
+    "include/mirage/persistent_kernel/runtime_header.h": "72c989a4d9ab27cef12d61be83dc2987da00ba75b7e5f4e4a6deccd660168484",
+    "include/mirage/persistent_kernel/dynamic_roles.cuh": "c5e545cabec0bbb0c01c1eb8f47a5745bbedb6267d911df44c3687ac5b88f78c",
+    "include/mirage/persistent_kernel/mpk_atoms.cuh": "aefad1c4112b36a613e5a12d8933b79f6edfbbeb92c91bf710970d5c6de1636d",
+    "include/mirage/persistent_kernel/queue_policy.h": "a480fdf4584d8333a16caa1e68d050859eeb1ecab5fb4179d637c9baedcaa988",
+    "include/mirage/persistent_kernel/profiler.h": "4cd67b6c11bd8d409f158686cf9b5887513177bb712697a522678671b695bedf",
+    "include/mirage/persistent_kernel/assigned_sm_hooks.cuh": "b9675297dcfc6456c94fb1a10221f57287d926c28599a07a47619d4fdd4dafab",
+    "python/mirage/mpk/persistent_kernel.py": "e018790e7f710acb9d9fd292442cd27103bd5703cb38de415fc1b037c00eff3e",
+    "python/mirage/mpk/profiler_persistent.py": "6e9d6928a82efbcc28d8ec778c513564616e8090e6bf585019013a0ad5d97082",
+    "python/mirage/mpk/dispatch_order.py": "053d1b8a56f5fa1e02699192f46838407cf02ae484d6f0085c243fa15479e5bf",
+    "python/mirage/_cython/core.pyx": "2b43d73efd15384185fab838c6cafb7fd50bf56f55a5adba48cfe06efddd82af",
+    "include/mirage/persistent_kernel/unified_lending.cuh": "2ba698ed03c00a06a0c8b87677454d0ba5989cb06a5a124e6a47e9a1adfb2949",
+    "include/mirage/persistent_kernel/chunked_lending.cuh": "dede6a21608e65aad178cfbac2f84dcba75c1a9be9dcdd7bbe3a3b9836b677ce",
+    "include/mirage/persistent_kernel/queue_ring_index.h": "f194283c16f68ec28487a96cf90c2597f09f975fc5189908021be42e6c8a9b85",
+    "include/mirage/persistent_kernel/single_store_proof.h": "31ccc4137c483952cb2c9618df485ae685d7b8a9b5686c9dce42c6e5f8bd4bff"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "ptx_files": [
+        "/pscratch/sd/r/rb895/team24-mpk/runs/ring-index-20261124-32/ptx-audit/control/test.ptx"
+      ],
+      "persistent_rem_u64": 37,
+      "persistent_div_u64": 8
+    },
+    {
+      "case": "both",
+      "ptx_files": [
+        "/pscratch/sd/r/rb895/team24-mpk/runs/ring-index-20261124-32/ptx-audit/both/test.ptx"
+      ],
+      "persistent_rem_u64": 15,
+      "persistent_div_u64": 8
+    }
+  ],
+  "limits": "Static PTX counts are not executed instruction counts or speedup evidence. Other runtime divisions remain."
+}

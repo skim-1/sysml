@@ -1,0 +1,33 @@
+{
+  "selected": "compile-scheduler",
+  "candidates": [
+    {
+      "candidate": "compile-lender",
+      "process_medians_ms": [
+        157.24270629882812,
+        156.33096313476562,
+        157.6732635498047
+      ],
+      "mean_process_median_ms": 157.08231099446616
+    },
+    {
+      "candidate": "compile-scheduler",
+      "process_medians_ms": [
+        153.9631576538086,
+        154.95281982421875,
+        154.1338882446289
+      ],
+      "mean_process_median_ms": 154.3499552408854
+    },
+    {
+      "candidate": "compile-both",
+      "process_medians_ms": [
+        156.918701171875,
+        156.17412567138672,
+        156.87619018554688
+      ],
+      "mean_process_median_ms": 156.65633900960287
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

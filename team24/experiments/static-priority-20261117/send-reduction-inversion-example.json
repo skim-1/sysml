@@ -1,0 +1,92 @@
+{
+  "rank": 0,
+  "send_task": 114,
+  "reduction_task": 306,
+  "send_supplies_rank": 2,
+  "send_supplies_reduction_task": 297,
+  "reduction_required_producers": [
+    [
+      1,
+      140
+    ],
+    [
+      2,
+      140
+    ],
+    [
+      3,
+      140
+    ]
+  ],
+  "policies": {
+    "fifo": {
+      "send_precedes_reduction_poll_in_passes": 17,
+      "passes": 17,
+      "same_worker_all_passes": true,
+      "reduction_poll_median_us": 0.832,
+      "send_ready_to_execution_median_us": 1.888,
+      "first_pass": {
+        "114": {
+          "worker": 16,
+          "poll_start_us": 164.384,
+          "poll_end_us": 267.456,
+          "execution_start_us": 269.056,
+          "execution_end_us": 277.472
+        },
+        "306": {
+          "worker": 16,
+          "poll_start_us": 299.2,
+          "poll_end_us": 363.552,
+          "execution_start_us": 364.928,
+          "execution_end_us": 371.712
+        }
+      }
+    },
+    "static_control": {
+      "send_precedes_reduction_poll_in_passes": 17,
+      "passes": 17,
+      "same_worker_all_passes": true,
+      "reduction_poll_median_us": 3.616,
+      "send_ready_to_execution_median_us": 1.792,
+      "first_pass": {
+        "114": {
+          "worker": 16,
+          "poll_start_us": 168.032,
+          "poll_end_us": 271.52,
+          "execution_start_us": 273.088,
+          "execution_end_us": 294.528
+        },
+        "306": {
+          "worker": 16,
+          "poll_start_us": 312.608,
+          "poll_end_us": 313.44,
+          "execution_start_us": 314.752,
+          "execution_end_us": 322.176
+        }
+      }
+    },
+    "static_critical": {
+      "send_precedes_reduction_poll_in_passes": 0,
+      "passes": 17,
+      "same_worker_all_passes": true,
+      "reduction_poll_median_us": 191.392,
+      "send_ready_to_execution_median_us": 105.184,
+      "first_pass": {
+        "114": {
+          "worker": 16,
+          "poll_start_us": 307.808,
+          "poll_end_us": 309.184,
+          "execution_start_us": 310.816,
+          "execution_end_us": 318.624
+        },
+        "306": {
+          "worker": 16,
+          "poll_start_us": 159.68,
+          "poll_end_us": 297.28,
+          "execution_start_us": 298.816,
+          "execution_end_us": 305.152
+        }
+      }
+    }
+  }
+}

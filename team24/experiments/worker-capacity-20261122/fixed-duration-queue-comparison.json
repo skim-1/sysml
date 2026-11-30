@@ -1,0 +1,39 @@
+{
+  "comparisons": [
+    {
+      "duration_source": "profile-reference",
+      "task_graphs_identical": true,
+      "assignments": {
+        "profile-reference": {
+          "workers": 100,
+          "schedulers": 8,
+          "fixed_queue_bound_ms": 171.86512
+        },
+        "profile-fast": {
+          "workers": 106,
+          "schedulers": 2,
+          "fixed_queue_bound_ms": 172.04928
+        }
+      },
+      "bound_reduction_with_candidate_assignment_ms": -0.18416000000001986
+    },
+    {
+      "duration_source": "profile-fast",
+      "task_graphs_identical": true,
+      "assignments": {
+        "profile-reference": {
+          "workers": 100,
+          "schedulers": 8,
+          "fixed_queue_bound_ms": 176.29552
+        },
+        "profile-fast": {
+          "workers": 106,
+          "schedulers": 2,
+          "fixed_queue_bound_ms": 175.09792
+        }
+      },
+      "bound_reduction_with_candidate_assignment_ms": 1.1976000000000226
+    }
+  ],
+  "limit": "Identical measured task durations held fixed within each row. These are queue-specific lower bounds with zero unmeasured transport/signaling cost, not predictions of achieved latency or speedup."
+}

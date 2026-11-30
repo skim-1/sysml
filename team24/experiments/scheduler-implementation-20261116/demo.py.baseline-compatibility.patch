@@ -1,0 +1,60 @@
+--- before
++++ validated-baseline
+@@ -37,6 +37,11 @@
+ # torch.set_printoptions(threshold=2000)
+ 
+ def grid_for_rmsnorm_linear_layer(size: int, use_cutlass_kernel: bool = True):
++    # CUTLASS requires at least 64 output columns for this Ampere tile.
++    # Tensor parallelism can shrink QKV to 1536 columns: 96 tasks would
++    # incorrectly request a 16-column tile. Keep valid 64-column tiles.
++    if use_cutlass_kernel and size < 96 * 64 and size % 64 == 0:
++        return size // 64
+     # 96 and 64 are enough to cover all Qwen3 model? Please update the method
+     # if you meet any incompatibility.
+     if size % 64 == 0 and not use_cutlass_kernel:
+@@ -179,6 +184,9 @@
+         world_size = 1
+         rank = 0
+ 
++    if world_size > 1 and args.trace_name:
++        args.trace_name += f".rank{rank}"
++
+     if args.save_tokens:
+         if args.save_tokens == "auto":
+             filename = "mpk_output.json" if args.use_mirage else "torch_output.json"
+@@ -351,7 +359,7 @@
+             if os.environ.get("TEAM24_ASSIGNED_SM_PROFILER") != "1":
+                 raise RuntimeError("Assigned-profiler compiler flag/environment missing")
+             from assigned_sm_adapter import create_profiles
+-            assigned_profiles = create_profiles(num_workers, num_schedulers // 4)
++            assigned_profiles = create_profiles(num_workers, num_schedulers // 4, combined=world_size > 1)
+             profiler_tensor = assigned_profiles[2]
+         # Create auxiliary buffers for paged (with kv_plan builder) KV and QO
+         qo_indptr_buffer = torch.empty(
+@@ -924,6 +932,8 @@
+                 break
+             if cur_pos == prompt_len + warmup:
+                 torch.cuda.synchronize()
++                if world_size > 1:
++                    comm.Barrier()
+                 starter.record()
+ 
+         ender.record()
+@@ -987,6 +997,8 @@
+                     capture_started = True
+                 if capture_nsys and measured:
+                     torch.cuda.nvtx.range_push(f"MPK measured trial {trial - args.benchmark_warmup}")
++                if world_size > 1:
++                    comm.Barrier()
+                 starter.record()
+                 mpk()
+                 ender.record()
+@@ -1003,6 +1015,8 @@
+                 benchmark_trials.append({"trial": trial, "measured": measured,
+                                          "gpu_elapsed_ms": run_time,
+                                          "token_ids_by_request": trial_tokens})
++                with open(f"rank{rank}.trials.json", "w") as metric_file:
++                    json.dump({"rank": rank, "world_size": world_size, "trials": benchmark_trials}, metric_file, indent=2)
+                 print(f"BENCHMARK trial={trial} measured={measured} gpu_elapsed_ms={run_time:.6f}", flush=True)
+                 if args.assigned_sm_profiler and args.assigned_save_all_trials and measured:
+                     from assigned_sm_adapter import snapshot_profiles

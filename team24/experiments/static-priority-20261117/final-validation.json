@@ -1,0 +1,9 @@
+{
+  "job": 61483832,
+  "job_state": "COMPLETED",
+  "exit_code": 0,
+  "all_12_cases_token_checks_pass": true,
+  "validated_rank_traces": 12,
+  "validated_task_instances": 6107352,
+  "evidence_sha256": "938ae7c2e5287de5ef4c6a60fdb10342a6a95f99f6909c11c88d64813dc878ca"
+}

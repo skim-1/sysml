@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "name": "stable",
+      "mask": 1
+    },
+    {
+      "name": "stream",
+      "mask": 2
+    }
+  ],
+  "screen_order": [
+    {
+      "name": "control",
+      "mask": 0
+    },
+    {
+      "name": "stable",
+      "mask": 1
+    },
+    {
+      "name": "stream",
+      "mask": 2
+    },
+    {
+      "name": "stream",
+      "mask": 2
+    },
+    {
+      "name": "stable",
+      "mask": 1
+    },
+    {
+      "name": "control",
+      "mask": 0
+    }
+  ],
+  "untraced_processes": 35,
+  "expected_rank_trial_checks": 5732,
+  "filter": "Both stable-root queue control and direct stream retained to separate assignment from queue removal; no timing data used."
+}

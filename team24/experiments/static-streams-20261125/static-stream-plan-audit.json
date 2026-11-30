@@ -1,0 +1,266 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/trigger-metadata-20261125-34/compile-control/compiled",
+  "workers": 100,
+  "logical_schedulers": 32,
+  "tasks_per_rank": 29948,
+  "epoch_coverage": [
+    {
+      "rank": 0,
+      "end_producers": [
+        [
+          0,
+          29947
+        ]
+      ],
+      "ordinary_ancestors": 118389,
+      "all_ordinary_world_tasks": 119784,
+      "missing_count": 1395,
+      "missing_examples": [
+        [
+          0,
+          29483
+        ],
+        [
+          0,
+          29484
+        ],
+        [
+          0,
+          29485
+        ],
+        [
+          0,
+          29486
+        ],
+        [
+          0,
+          29487
+        ],
+        [
+          0,
+          29488
+        ],
+        [
+          0,
+          29489
+        ],
+        [
+          0,
+          29490
+        ],
+        [
+          0,
+          29491
+        ],
+        [
+          0,
+          29492
+        ],
+        [
+          0,
+          29493
+        ],
+        [
+          0,
+          29494
+        ]
+      ]
+    },
+    {
+      "rank": 1,
+      "end_producers": [
+        [
+          1,
+          29947
+        ]
+      ],
+      "ordinary_ancestors": 118389,
+      "all_ordinary_world_tasks": 119784,
+      "missing_count": 1395,
+      "missing_examples": [
+        [
+          0,
+          29484
+        ],
+        [
+          0,
+          29485
+        ],
+        [
+          0,
+          29487
+        ],
+        [
+          0,
+          29488
+        ],
+        [
+          0,
+          29490
+        ],
+        [
+          0,
+          29491
+        ],
+        [
+          0,
+          29493
+        ],
+        [
+          0,
+          29494
+        ],
+        [
+          0,
+          29496
+        ],
+        [
+          0,
+          29497
+        ],
+        [
+          0,
+          29499
+        ],
+        [
+          0,
+          29500
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "end_producers": [
+        [
+          2,
+          29947
+        ]
+      ],
+      "ordinary_ancestors": 118389,
+      "all_ordinary_world_tasks": 119784,
+      "missing_count": 1395,
+      "missing_examples": [
+        [
+          0,
+          29483
+        ],
+        [
+          0,
+          29485
+        ],
+        [
+          0,
+          29486
+        ],
+        [
+          0,
+          29488
+        ],
+        [
+          0,
+          29489
+        ],
+        [
+          0,
+          29491
+        ],
+        [
+          0,
+          29492
+        ],
+        [
+          0,
+          29494
+        ],
+        [
+          0,
+          29495
+        ],
+        [
+          0,
+          29497
+        ],
+        [
+          0,
+          29498
+        ],
+        [
+          0,
+          29500
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "end_producers": [
+        [
+          3,
+          29947
+        ]
+      ],
+      "ordinary_ancestors": 118389,
+      "all_ordinary_world_tasks": 119784,
+      "missing_count": 1395,
+      "missing_examples": [
+        [
+          0,
+          29483
+        ],
+        [
+          0,
+          29484
+        ],
+        [
+          0,
+          29486
+        ],
+        [
+          0,
+          29487
+        ],
+        [
+          0,
+          29489
+        ],
+        [
+          0,
+          29490
+        ],
+        [
+          0,
+          29492
+        ],
+        [
+          0,
+          29493
+        ],
+        [
+          0,
+          29495
+        ],
+        [
+          0,
+          29496
+        ],
+        [
+          0,
+          29498
+        ],
+        [
+          0,
+          29499
+        ]
+      ]
+    }
+  ],
+  "non_topological_edges": 0,
+  "non_topological_examples": [],
+  "stable_root_streams_match_row_stride_for_119_epochs": true,
+  "checked_ordinary_task_instances": 3563574,
+  "status": "Read-only audit; no schedulerless implementation or GPU test yet.",
+  "limits": [
+    "Dependency ancestry and monotone task order do not independently prove tensor-buffer alias safety or floating-point correctness. Full numerical comparisons remain required.",
+    "Ordinary tasks match the existing stable-root FIFO mapping, not the current default rotating-root mapping. Batch preparation, root publication and shutdown require a separate protocol audit.",
+    "A proposed implementation would keep the original launch grid, with spare launch slots returning immediately, to preserve gridDim seen by unchanged tensor task code."
+  ]
+}

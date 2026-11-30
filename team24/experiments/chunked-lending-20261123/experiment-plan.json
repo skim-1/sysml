@@ -1,0 +1,49 @@
+{
+  "workload": "Qwen3-8B, batch 1, 115 formatted input tokens, 3 generated tokens, 17 graph passes",
+  "gpus": 4,
+  "head_partitions": 100,
+  "communication_buffers": 2,
+  "local_reduce_ready": true,
+  "reference": {
+    "workers": 100,
+    "scheduler_blocks": 8
+  },
+  "lending": {
+    "workers": 104,
+    "scheduler_blocks": 8,
+    "loans": 4
+  },
+  "chunk_rows": [
+    4,
+    16,
+    64
+  ],
+  "screen_warmups": 10,
+  "screen_measured": 30,
+  "selection": "Fastest numerically valid chunked candidate; screen samples excluded from holdouts",
+  "holdout_order": [
+    "reference",
+    "whole",
+    "fast",
+    "fast",
+    "whole",
+    "reference",
+    "whole",
+    "reference",
+    "fast",
+    "reference",
+    "fast",
+    "whole"
+  ],
+  "holdout_warmups": 10,
+  "holdout_measured": 30,
+  "metric": "Maximum of four rank CUDA-event invocation durations; report process medians",
+  "profiles": "One assigned-profiler invocation each: selected chunks, whole-pass lending, FIFO, if allocation time remains",
+  "limits": "One workload, four A100s. No speedup claim from a favorable screen. No attention/GEMM/task-graph changes.",
+  "hypothesis": "Earlier prefix handoff reduces confirmed-ready-to-start delay for the first borrowed sends; small chunks add more role transitions. Whether this beats FIFO is unknown.",
+  "new_per_gpu_checkpoint_bytes": {
+    "4": 7128576,
+    "16": 1782144,
+    "64": 495040
+  }
+}

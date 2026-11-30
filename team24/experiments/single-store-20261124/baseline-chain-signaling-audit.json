@@ -1,0 +1,23 @@
+{
+  "baseline": "/pscratch/sd/r/rb895/team24-mpk/runs/ring-index-20261124-32/profile-reference",
+  "selected_compute_chain_tasks": 7429,
+  "chain_task_counts": {
+    "eligible_single_producer": 1258,
+    "other": 6171
+  },
+  "recorded_signaling_ms_on_selected_chain": {
+    "eligible_single_producer": 1.7548800000000042,
+    "other": 6.8198080000003065
+  },
+  "eligible_chain_task_type_counts": {
+    "101": 17,
+    "108": 1224,
+    "120": 17
+  },
+  "limits": [
+    "A chain selected by compute-only durations, not a measured full-latency critical path.",
+    "Recorded signaling ranges include profiling/bookkeeping and may overlap subsequent dependent work.",
+    "Sums are descriptive phase accounting, not serial recoverable latency or a speedup bound.",
+    "Eligible events are on this tested baseline graph; actual host proof is separately checked in each candidate initialization."
+  ]
+}

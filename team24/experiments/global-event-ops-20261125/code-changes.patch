@@ -1,0 +1,155 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,7 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++#include "global_event_ops.cuh"
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -1358,7 +1359,11 @@
+         EventCounter needed = static_cast<EventCounter>(
+             config.all_event_num_triggers[local_index]) *
+             get_task_iteration_num(task_ids[queue_pos]);
++#if (MPK_GLOBAL_EVENT_OPS_MASK&2)!=0
++        while (mpk_global_event_load_acquire_sys(&config.all_event_counters[local_index]) < needed)
++#else
+         while (ld_acquire_sys_u64(&config.all_event_counters[local_index]) < needed)
++#endif
+           __nanosleep(10);
+ #if MPK_QUEUE_POLICY == 0
+         SM_W_END(7);
+@@ -1386,7 +1391,11 @@
+         } else {
+           while (actual_counts < needed_counts) {
+             actual_counts =
++#if (MPK_GLOBAL_EVENT_OPS_MASK&2)!=0
++                mpk_global_event_load_acquire_sys(&config.all_event_counters[event_index]);
++#else
+                 ld_acquire_local_dependency_u64(&config.all_event_counters[event_index]);
++#endif
+ #ifdef MPK_SKIP_READY_SLEEP
+             if (actual_counts < needed_counts)
+ #endif
+@@ -1498,8 +1507,13 @@
+                             get_task_iteration_num(task_ids[queue_pos]));
+         } else {
+ #endif
++#if (MPK_GLOBAL_EVENT_OPS_MASK&1)!=0
++        EventCounter count = mpk_global_event_add_release_gpu(
++            &config.all_event_counters[event_index], 1);
++#else
+         EventCounter count = atom_add_release_gpu_u64(
+             &config.all_event_counters[event_index], 1);
++#endif
+ #if MPK_TRIGGER_METADATA_MODE==0
+         int num_triggers = config.all_event_num_triggers[event_index];
+ #endif
+@@ -2516,6 +2530,14 @@
+   //  Initialize all event counters
+   global_runtime_config.all_event_counters =
+       gpu_malloc<EventCounter>(all_events.size() * sizeof(EventCounter));
++#if MPK_GLOBAL_EVENT_OPS_MASK!=0
++  cudaPointerAttributes counter_attributes;
++  CUDA_CHECK(cudaPointerGetAttributes(&counter_attributes,global_runtime_config.all_event_counters));
++  host_global_event_memory_type=static_cast<int>(counter_attributes.type);
++  if(counter_attributes.type!=cudaMemoryTypeDevice ||
++     (reinterpret_cast<uintptr_t>(global_runtime_config.all_event_counters)&7)!=0)
++    throw std::invalid_argument("Event counter address is not aligned device-global memory");
++#endif
+   global_runtime_config.all_event_num_triggers =
+       gpu_malloc<int>(all_events.size() * sizeof(int));
+   std::vector<int> host_all_event_counters;
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,18 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _global_event_ops_mask():
++    raw=os.environ.get("MPK_GLOBAL_EVENT_OPS_MASK","0")
++    if raw not in ("0","1","2","3"):raise ValueError("Invalid global_event_ops_mask")
++    mode=int(raw)
++    if mode:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":
++            raise ValueError("global_event_ops_mask requires zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll():
++            raise ValueError("global_event_ops_mask does not mix with other counter experiments")
++    return mode
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -368,6 +380,13 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  int global_mask=MPK_GLOBAL_EVENT_OPS_MASK;
++  int global_memory_type=0;
++#if MPK_GLOBAL_EVENT_OPS_MASK!=0
++  global_memory_type=host_global_event_memory_type;
++#endif
++  PyObject *global_proof=Py_BuildValue("(ii)",global_mask,global_memory_type);
++  PyDict_SetItemString(result,"compiled_global_event_ops",global_proof);Py_DECREF(global_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -570,6 +589,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_GLOBAL_EVENT_OPS_MASK="+str(_global_event_ops_mask()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1024,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "global_event_ops_mask": _global_event_ops_mask(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1064,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("global_event_ops_mask",0)!=_global_event_ops_mask():
++            errors.append("global_event_ops_mask: compiled address-space mismatch")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():
+--- a/include/mirage/persistent_kernel/global_event_ops.cuh
++++ b/include/mirage/persistent_kernel/global_event_ops.cuh
+@@ -0,0 +1,29 @@
++#pragma once
++#ifndef MPK_GLOBAL_EVENT_OPS_MASK
++#define MPK_GLOBAL_EVENT_OPS_MASK 0
++#endif
++#if MPK_GLOBAL_EVENT_OPS_MASK<0 || MPK_GLOBAL_EVENT_OPS_MASK>3
++#error "Invalid global event access mask"
++#endif
++#if MPK_GLOBAL_EVENT_OPS_MASK!=0
++#if !defined(MODE_OFFLINE) || !defined(USE_NVSHMEM) || !defined(MPK_LOCAL_REDUCE_READY) || MPK_QUEUE_POLICY!=0 || !defined(MPK_ALLOW_ZERO_LENDING) || MPK_LENDING_BLOCKS!=0
++#error "Global event accesses require guarded offline zero-lending FIFO"
++#endif
++static int host_global_event_memory_type=0;
++__device__ __forceinline__ unsigned long long
++mpk_global_event_add_release_gpu(unsigned long long *p,unsigned long long value){
++ unsigned long long old;
++ size_t address=__cvta_generic_to_global(p);
++ asm volatile("atom.global.release.gpu.add.u64 %0,[%1],%2;"
++              : "=l"(old) : "l"(address),"l"(value) : "memory");
++ return old;
++}
++__device__ __forceinline__ unsigned long long
++mpk_global_event_load_acquire_sys(unsigned long long *p){
++ unsigned long long value;
++ size_t address=__cvta_generic_to_global(p);
++ asm volatile("ld.acquire.sys.global.u64 %0,[%1];"
++              : "=l"(value) : "l"(address) : "memory");
++ return value;
++}
++#endif

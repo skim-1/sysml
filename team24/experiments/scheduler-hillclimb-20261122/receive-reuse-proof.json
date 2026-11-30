@@ -1,0 +1,50 @@
+{
+  "actual_graph": "W100, 4 ranks, 17 passes, local-producer readiness edges included",
+  "checked_writes": {
+    "1": 939264,
+    "2": 938496
+  },
+  "writes_without_old_full_receive_phase_completion_ancestor": {
+    "1": 939264,
+    "2": 0
+  },
+  "witnesses": [
+    {
+      "epoch": 1,
+      "rank": 0,
+      "send": 573,
+      "target": 1,
+      "phase": 1,
+      "buffers": 1,
+      "old_consumer_phase": 0
+    },
+    {
+      "epoch": 1,
+      "rank": 1,
+      "send": 573,
+      "target": 0,
+      "phase": 1,
+      "buffers": 1,
+      "old_consumer_phase": 0
+    },
+    {
+      "epoch": 1,
+      "rank": 2,
+      "send": 573,
+      "target": 0,
+      "phase": 1,
+      "buffers": 1,
+      "old_consumer_phase": 0
+    },
+    {
+      "epoch": 1,
+      "rank": 3,
+      "send": 573,
+      "target": 0,
+      "phase": 1,
+      "buffers": 1,
+      "old_consumer_phase": 0
+    }
+  ],
+  "limit": "Missing one-buffer paths demonstrate no guarantee, not proof a particular GPU run raced. Two-buffer check is stricter than tile-wise reuse because it requires the old whole receive phase complete."
+}

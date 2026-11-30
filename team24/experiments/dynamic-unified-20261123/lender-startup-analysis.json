@@ -1,0 +1,4936 @@
+{
+  "summary": {
+    "checked_first_borrowed_sends": 272,
+    "borrowed_workers_per_rank": 4,
+    "candidate_ready_to_poll_us_p50_p95_max": [
+      1128.016,
+      1213.1488,
+      1235.52
+    ],
+    "fifo_same_task_ready_to_poll_us_p50_p95_max": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidate_ready_to_compute_us_p50_p95_max": [
+      1131.4879999999998,
+      1216.6463999999999,
+      1238.912
+    ],
+    "fifo_same_task_ready_to_compute_us_p50_p95_max": [
+      1.632,
+      2.144,
+      2.816
+    ],
+    "fifo_same_task_poll_begins_before_confirmed_ready": 272,
+    "first_sends_on_selected_data_chain": 0,
+    "first_sends_on_selected_fifo_chain": 0,
+    "limits": [
+      "One instrumented invocation per arm, same task IDs and dependencies, different worker assignment.",
+      "Readiness is confirmed conservatively by all local producer signaling ends.",
+      "Ready-to-poll includes dispatch, role admission, descriptor load and instrumentation; it is not isolated queue dwell.",
+      "First borrowed send has no earlier timed task on that worker in the epoch.",
+      "These intervals overlap across workers and must not be summed as serial runtime or promised saving.",
+      "Selected modeled paths hold durations fixed, relax transport/signaling/dispatch costs, and may have ties.",
+      "No absolute timestamps are compared across GPUs or across separate invocations."
+    ]
+  },
+  "witnesses": [
+    {
+      "rank": 0,
+      "epoch": 1,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1139.36,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1143.04,
+      "fifo_same_task_ready_to_compute_us": 2.816,
+      "candidate_start_after_first_base_compute_us": 1457.6,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 1,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1119.136,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1122.72,
+      "fifo_same_task_ready_to_compute_us": 2.624,
+      "candidate_start_after_first_base_compute_us": 1437.28,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 1,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1143.392,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1147.008,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1461.728,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 1,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 884.704,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 888.8,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1203.52,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 2,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1144.608,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1148.192,
+      "fifo_same_task_ready_to_compute_us": 2.24,
+      "candidate_start_after_first_base_compute_us": 1439.424,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 2,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1150.816,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1154.208,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1445.44,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 2,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1175.872,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1179.296,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1470.4,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 2,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 908.832,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 912.416,
+      "fifo_same_task_ready_to_compute_us": 2.016,
+      "candidate_start_after_first_base_compute_us": 1203.52,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 3,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1117.44,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1121.056,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1424.16,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 3,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1117.088,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1120.512,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1423.616,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 3,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1136.8,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1140.256,
+      "fifo_same_task_ready_to_compute_us": 1.76,
+      "candidate_start_after_first_base_compute_us": 1443.552,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 3,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 885.024,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 888.608,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1191.904,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 4,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1124.736,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1128.352,
+      "fifo_same_task_ready_to_compute_us": 2.528,
+      "candidate_start_after_first_base_compute_us": 1413.536,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 4,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1151.136,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1154.528,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1439.712,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 4,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1154.272,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1157.728,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1442.208,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 4,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 902.688,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 906.304,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1190.784,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 5,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1117.984,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1121.568,
+      "fifo_same_task_ready_to_compute_us": 2.368,
+      "candidate_start_after_first_base_compute_us": 1426.784,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 5,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1142.368,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1145.792,
+      "fifo_same_task_ready_to_compute_us": 2.112,
+      "candidate_start_after_first_base_compute_us": 1451.008,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 5,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1136.064,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1139.52,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1444.576,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 5,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 899.456,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 903.04,
+      "fifo_same_task_ready_to_compute_us": 2.144,
+      "candidate_start_after_first_base_compute_us": 1208.096,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 6,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1122.208,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1125.792,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1433.76,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 6,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1129.312,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1132.704,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1440.672,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 6,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1134.304,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1137.76,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1445.536,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 6,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 889.888,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 893.44,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1201.216,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 7,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1130.976,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1134.592,
+      "fifo_same_task_ready_to_compute_us": 2.368,
+      "candidate_start_after_first_base_compute_us": 1444.576,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 7,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1123.168,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1126.56,
+      "fifo_same_task_ready_to_compute_us": 1.76,
+      "candidate_start_after_first_base_compute_us": 1436.544,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 7,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1139.744,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1143.2,
+      "fifo_same_task_ready_to_compute_us": 2.016,
+      "candidate_start_after_first_base_compute_us": 1453.312,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 7,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 896.032,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 899.616,
+      "fifo_same_task_ready_to_compute_us": 2.08,
+      "candidate_start_after_first_base_compute_us": 1209.728,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 8,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1169.632,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1173.024,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1444.256,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 8,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1141.344,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1144.736,
+      "fifo_same_task_ready_to_compute_us": 1.312,
+      "candidate_start_after_first_base_compute_us": 1415.968,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 8,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1171.008,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1174.464,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1445.376,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 8,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 915.328,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 918.912,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1189.824,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 9,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1123.936,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1127.52,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1434.688,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 9,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1130.336,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1133.728,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1440.896,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 9,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1134.656,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1138.112,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1445.152,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 9,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 892.64,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 896.256,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1203.296,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 10,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1140.864,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1144.448,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1450.56,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 10,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1117.472,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1120.864,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1426.976,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 10,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1133.888,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1137.344,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1443.36,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 10,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 885.344,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 888.928,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1194.944,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 11,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1108.128,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1111.552,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1419.616,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 11,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1124.448,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1127.872,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1435.936,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 11,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1133.024,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1136.48,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1444.192,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 11,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 885.92,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 889.472,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1197.184,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 12,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1141.664,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1145.248,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1416.032,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 12,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1153.92,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1157.312,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1428.096,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 12,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1188.864,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1192.32,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1462.592,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 12,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 934.24,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 937.824,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1208.096,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 13,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1126.72,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1130.304,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1435.36,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 13,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1116.64,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1120.032,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1425.088,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 13,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1170.88,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1174.336,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1479.136,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 13,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 891.04,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 894.624,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1199.424,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 14,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1111.52,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1115.136,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1431.328,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 14,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1118.88,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1122.272,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1438.464,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 14,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1158.688,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1162.272,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1478.272,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 14,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 871.36,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 874.944,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1190.944,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 15,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1181.088,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1184.672,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1429.28,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 15,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1165.408,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1168.8,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1413.408,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 15,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1195.392,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1198.848,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1442.944,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 15,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 950.976,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 954.56,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1198.656,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 16,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1212.256,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1215.84,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1429.952,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 16,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1206.656,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1210.048,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1424.16,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 16,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1233.312,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1236.768,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1450.304,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 16,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 981.12,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 984.704,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1198.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 17,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1235.2,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1238.912,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1454.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 17,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1209.472,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1212.864,
+      "fifo_same_task_ready_to_compute_us": 1.248,
+      "candidate_start_after_first_base_compute_us": 1428.832,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 17,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1223.552,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1227.008,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1442.816,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 0,
+      "epoch": 17,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 971.488,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 975.072,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1190.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 1,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1128.032,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1131.616,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1450.56,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 1,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1150.944,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1154.624,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1473.568,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 1,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 835.456,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 839.36,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1157.6,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 1,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 834.88,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 838.784,
+      "fifo_same_task_ready_to_compute_us": 2.176,
+      "candidate_start_after_first_base_compute_us": 1157.024,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 2,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1151.456,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1154.848,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1447.776,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 2,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1160.416,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1163.808,
+      "fifo_same_task_ready_to_compute_us": 2.016,
+      "candidate_start_after_first_base_compute_us": 1456.736,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 2,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 868.544,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 872.064,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1165.184,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 2,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 865.12,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 868.864,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1161.984,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 3,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1173.568,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1176.96,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1457.952,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 3,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1173.344,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1176.736,
+      "fifo_same_task_ready_to_compute_us": 2.08,
+      "candidate_start_after_first_base_compute_us": 1457.728,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 3,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 881.504,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 885.024,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1166.176,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 3,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 878.784,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 882.336,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1163.488,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 4,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1141.44,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1144.832,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1450.944,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 4,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1132.544,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1135.904,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1442.016,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 4,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 853.408,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 857.216,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1163.616,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 4,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 857.024,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 860.416,
+      "fifo_same_task_ready_to_compute_us": 2.176,
+      "candidate_start_after_first_base_compute_us": 1166.816,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 5,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1128.0,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1131.36,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1426.4,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 5,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1157.152,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1160.544,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1455.584,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 5,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 866.688,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 870.208,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1165.664,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 5,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 870.88,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 874.4,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1169.856,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 6,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1122.56,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1125.92,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1419.136,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 6,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1175.328,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1178.688,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1471.904,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 6,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 864.704,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 868.224,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1161.472,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 6,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 864.48,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 868.0,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1161.248,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 7,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1146.432,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1149.824,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1441.12,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 7,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1146.176,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1149.536,
+      "fifo_same_task_ready_to_compute_us": 2.08,
+      "candidate_start_after_first_base_compute_us": 1440.832,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 7,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 864.352,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 867.904,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1159.168,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 7,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 862.336,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 865.856,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1157.12,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 8,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1163.936,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1167.328,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1461.6,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 8,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1134.88,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1138.24,
+      "fifo_same_task_ready_to_compute_us": 2.048,
+      "candidate_start_after_first_base_compute_us": 1432.512,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 8,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 862.016,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 865.536,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1159.904,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 8,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 862.112,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 865.632,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1160.0,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 9,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1146.688,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1150.08,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1445.76,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 9,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1155.2,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1158.56,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1454.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 9,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 864.448,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 867.84,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1163.456,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 9,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 861.952,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 865.472,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1161.088,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 10,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1143.2,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1146.592,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1443.264,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 10,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1150.176,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1153.536,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1450.208,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 10,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 866.912,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 870.432,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1167.136,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 10,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 869.728,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 873.248,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1169.952,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 11,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1140.288,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1143.648,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1436.448,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 11,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1178.016,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1181.408,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1474.208,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 11,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 870.496,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 874.048,
+      "fifo_same_task_ready_to_compute_us": 1.12,
+      "candidate_start_after_first_base_compute_us": 1166.816,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 11,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 876.512,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 880.064,
+      "fifo_same_task_ready_to_compute_us": 1.248,
+      "candidate_start_after_first_base_compute_us": 1172.832,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 12,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1149.376,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1152.896,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1447.52,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 12,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1153.376,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1156.736,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1451.36,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 12,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 863.84,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 867.392,
+      "fifo_same_task_ready_to_compute_us": 1.28,
+      "candidate_start_after_first_base_compute_us": 1162.208,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 12,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 865.408,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 868.8,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1163.616,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 13,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1127.776,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1131.168,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1426.272,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 13,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1157.792,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1161.376,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1456.48,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 13,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 860.672,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 864.192,
+      "fifo_same_task_ready_to_compute_us": 1.152,
+      "candidate_start_after_first_base_compute_us": 1159.296,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 13,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 863.168,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 866.72,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1161.824,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 14,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1139.296,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1142.688,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1448.288,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 14,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1131.04,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1134.4,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1440.0,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 14,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 853.248,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 856.768,
+      "fifo_same_task_ready_to_compute_us": 1.248,
+      "candidate_start_after_first_base_compute_us": 1162.624,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 14,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 847.072,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 850.592,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1156.448,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 15,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1204.544,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1207.936,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1449.312,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 15,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1220.384,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1223.776,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1465.152,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 15,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 915.136,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 918.656,
+      "fifo_same_task_ready_to_compute_us": 1.152,
+      "candidate_start_after_first_base_compute_us": 1160.224,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 15,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 911.616,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 915.328,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1156.896,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 16,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1215.328,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1218.72,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1450.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 16,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1226.368,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1229.728,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1461.888,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 16,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 924.544,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 928.064,
+      "fifo_same_task_ready_to_compute_us": 1.312,
+      "candidate_start_after_first_base_compute_us": 1160.608,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 16,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 921.568,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 925.088,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1157.632,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 17,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1214.24,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1217.632,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1436.704,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 17,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1216.224,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1219.808,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1438.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 17,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 946.176,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 949.728,
+      "fifo_same_task_ready_to_compute_us": 1.152,
+      "candidate_start_after_first_base_compute_us": 1168.608,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 1,
+      "epoch": 17,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 946.4,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 950.304,
+      "fifo_same_task_ready_to_compute_us": 1.216,
+      "candidate_start_after_first_base_compute_us": 1169.184,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 1,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1166.496,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1170.4,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1482.72,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 1,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1167.168,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1170.976,
+      "fifo_same_task_ready_to_compute_us": 2.304,
+      "candidate_start_after_first_base_compute_us": 1483.296,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 1,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1168.16,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1171.744,
+      "fifo_same_task_ready_to_compute_us": 1.952,
+      "candidate_start_after_first_base_compute_us": 1483.584,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 1,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1174.08,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1177.632,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1489.472,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 2,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1164.96,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1168.672,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1463.424,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 2,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1165.056,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1168.448,
+      "fifo_same_task_ready_to_compute_us": 2.368,
+      "candidate_start_after_first_base_compute_us": 1463.2,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 2,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1165.248,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1168.64,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1463.2,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 2,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1172.32,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1175.68,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1470.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 3,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1130.88,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1134.56,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1444.384,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 3,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1130.912,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1134.304,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1444.128,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 3,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1137.152,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1140.544,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1450.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 3,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1137.12,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1140.48,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1450.176,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 4,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1130.752,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1134.656,
+      "fifo_same_task_ready_to_compute_us": 1.952,
+      "candidate_start_after_first_base_compute_us": 1434.656,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 4,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1131.104,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1134.496,
+      "fifo_same_task_ready_to_compute_us": 2.016,
+      "candidate_start_after_first_base_compute_us": 1434.496,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 4,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1154.432,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1157.824,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1458.016,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 4,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1136.768,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1140.16,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1440.352,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 5,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1134.336,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1138.048,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1431.36,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 5,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1134.144,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1137.536,
+      "fifo_same_task_ready_to_compute_us": 2.112,
+      "candidate_start_after_first_base_compute_us": 1430.848,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 5,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1134.016,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1137.408,
+      "fifo_same_task_ready_to_compute_us": 1.952,
+      "candidate_start_after_first_base_compute_us": 1430.816,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 5,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1140.704,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1144.096,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1437.504,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 6,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1134.752,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1138.432,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1437.344,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 6,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1134.56,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1137.952,
+      "fifo_same_task_ready_to_compute_us": 2.24,
+      "candidate_start_after_first_base_compute_us": 1436.864,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 6,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1134.432,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1137.824,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1436.864,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 6,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1141.6,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1144.96,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1444.0,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 7,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1162.144,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1165.824,
+      "fifo_same_task_ready_to_compute_us": 2.016,
+      "candidate_start_after_first_base_compute_us": 1462.944,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 7,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1161.824,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1165.216,
+      "fifo_same_task_ready_to_compute_us": 2.048,
+      "candidate_start_after_first_base_compute_us": 1462.336,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 7,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1161.92,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1165.312,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1462.336,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 7,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1168.64,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1172.0,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1469.024,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 8,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1168.768,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1172.48,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1465.856,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 8,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1171.264,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1174.752,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1468.128,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 8,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1171.136,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1174.624,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1468.128,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 8,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1177.024,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1180.832,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1474.336,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 9,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1144.224,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1147.936,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1440.64,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 9,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1144.128,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1147.552,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1440.256,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 9,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1144.0,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1147.392,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1440.256,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 9,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 1150.496,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1153.856,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1446.72,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 10,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 878.08,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 880.928,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1128.256,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 10,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 877.952,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 880.608,
+      "fifo_same_task_ready_to_compute_us": 1.952,
+      "candidate_start_after_first_base_compute_us": 1127.936,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 10,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 878.08,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 880.736,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1128.128,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 10,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 883.264,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 885.888,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1133.28,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 11,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 865.344,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 868.352,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1114.944,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 11,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 881.056,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 883.712,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1130.304,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 11,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 889.376,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 892.128,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1138.752,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 11,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 869.408,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 872.032,
+      "fifo_same_task_ready_to_compute_us": 1.76,
+      "candidate_start_after_first_base_compute_us": 1118.656,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 12,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 893.824,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 896.896,
+      "fifo_same_task_ready_to_compute_us": 1.888,
+      "candidate_start_after_first_base_compute_us": 1138.976,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 12,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 893.984,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 896.64,
+      "fifo_same_task_ready_to_compute_us": 1.952,
+      "candidate_start_after_first_base_compute_us": 1138.72,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 12,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 893.824,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 896.448,
+      "fifo_same_task_ready_to_compute_us": 1.76,
+      "candidate_start_after_first_base_compute_us": 1138.688,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 12,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 899.232,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 901.856,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1144.096,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 13,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 869.216,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 871.968,
+      "fifo_same_task_ready_to_compute_us": 1.952,
+      "candidate_start_after_first_base_compute_us": 1115.36,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 13,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 869.28,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 871.904,
+      "fifo_same_task_ready_to_compute_us": 2.016,
+      "candidate_start_after_first_base_compute_us": 1115.296,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 13,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 869.248,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 871.968,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1115.232,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 13,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 873.248,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 875.872,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1119.136,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 14,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 892.416,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 895.296,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1149.056,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 14,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 893.28,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 895.904,
+      "fifo_same_task_ready_to_compute_us": 2.048,
+      "candidate_start_after_first_base_compute_us": 1149.664,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 14,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 892.992,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 895.712,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1149.632,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 14,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 898.272,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 900.896,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1154.816,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 15,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 926.944,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 930.016,
+      "fifo_same_task_ready_to_compute_us": 2.144,
+      "candidate_start_after_first_base_compute_us": 1139.136,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 15,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 927.008,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 929.632,
+      "fifo_same_task_ready_to_compute_us": 2.24,
+      "candidate_start_after_first_base_compute_us": 1138.752,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 15,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 926.56,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 929.28,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1138.624,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 15,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 930.944,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 933.568,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1142.912,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 16,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 941.504,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 944.384,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1130.528,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 16,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 941.408,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 944.16,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1130.304,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 16,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 945.28,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 947.904,
+      "fifo_same_task_ready_to_compute_us": 1.28,
+      "candidate_start_after_first_base_compute_us": 1134.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 16,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 945.568,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 948.384,
+      "fifo_same_task_ready_to_compute_us": 1.184,
+      "candidate_start_after_first_base_compute_us": 1134.72,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 17,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 967.872,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 970.944,
+      "fifo_same_task_ready_to_compute_us": 1.728,
+      "candidate_start_after_first_base_compute_us": 1149.44,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 17,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 966.464,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 969.088,
+      "fifo_same_task_ready_to_compute_us": 1.76,
+      "candidate_start_after_first_base_compute_us": 1147.584,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 17,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 966.304,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 968.928,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1147.584,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 2,
+      "epoch": 17,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 972.352,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 974.976,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1153.632,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 1,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1143.232,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1146.784,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1468.16,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 1,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1117.312,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1120.864,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1442.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 1,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 839.968,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 843.84,
+      "fifo_same_task_ready_to_compute_us": 1.312,
+      "candidate_start_after_first_base_compute_us": 1164.8,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 1,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 836.352,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 840.48,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1161.44,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 2,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1138.848,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1142.432,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1435.488,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 2,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1154.432,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1157.792,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1450.848,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 2,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 874.72,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 878.24,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1171.456,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 2,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 868.128,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 871.648,
+      "fifo_same_task_ready_to_compute_us": 1.984,
+      "candidate_start_after_first_base_compute_us": 1164.864,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 3,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1189.248,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1192.608,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1473.6,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 3,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1169.568,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1172.928,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1453.92,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 3,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 887.04,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 890.56,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1171.744,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 3,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 887.072,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 890.592,
+      "fifo_same_task_ready_to_compute_us": 2.272,
+      "candidate_start_after_first_base_compute_us": 1171.776,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 4,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1143.104,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1146.688,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1456.416,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 4,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1163.648,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1167.008,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1476.736,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 4,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 851.456,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 854.976,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1164.896,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 4,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 851.936,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 855.456,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1165.376,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 5,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1172.288,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1175.648,
+      "fifo_same_task_ready_to_compute_us": 1.6,
+      "candidate_start_after_first_base_compute_us": 1471.648,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 5,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1173.44,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1176.8,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1472.8,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 5,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 869.44,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 872.992,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1169.056,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 5,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 871.04,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 874.432,
+      "fifo_same_task_ready_to_compute_us": 2.112,
+      "candidate_start_after_first_base_compute_us": 1170.496,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 6,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1137.696,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1141.28,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1438.08,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 6,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1143.488,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1146.848,
+      "fifo_same_task_ready_to_compute_us": 1.824,
+      "candidate_start_after_first_base_compute_us": 1443.648,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 6,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 871.488,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 875.04,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1172.032,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 6,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 871.552,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 875.072,
+      "fifo_same_task_ready_to_compute_us": 2.144,
+      "candidate_start_after_first_base_compute_us": 1172.064,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 7,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1145.888,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1149.472,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1440.672,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 7,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1166.4,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1169.76,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1460.96,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 7,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 876.96,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 880.48,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1171.744,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 7,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 868.096,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 871.648,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1162.912,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 8,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1162.144,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1165.728,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1460.8,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 8,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1161.536,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1164.896,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1459.968,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 8,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 872.352,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 876.032,
+      "fifo_same_task_ready_to_compute_us": 1.28,
+      "candidate_start_after_first_base_compute_us": 1170.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 8,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 872.416,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 876.032,
+      "fifo_same_task_ready_to_compute_us": 1.632,
+      "candidate_start_after_first_base_compute_us": 1170.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 9,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1159.488,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1163.072,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1460.64,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 9,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1146.464,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1149.824,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1447.392,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 9,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 870.144,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 873.664,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1171.264,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 9,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 870.176,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 873.728,
+      "fifo_same_task_ready_to_compute_us": 1.856,
+      "candidate_start_after_first_base_compute_us": 1171.328,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 10,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1163.584,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1167.136,
+      "fifo_same_task_ready_to_compute_us": 1.376,
+      "candidate_start_after_first_base_compute_us": 1463.936,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 10,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1154.976,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1158.368,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1455.168,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 10,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 875.904,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 879.424,
+      "fifo_same_task_ready_to_compute_us": 1.216,
+      "candidate_start_after_first_base_compute_us": 1176.384,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 10,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 875.936,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 879.456,
+      "fifo_same_task_ready_to_compute_us": 1.792,
+      "candidate_start_after_first_base_compute_us": 1176.416,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 11,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1149.216,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1152.8,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1443.68,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 11,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1167.456,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1170.816,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1461.696,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 11,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 876.192,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 879.872,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1170.976,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 11,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 881.76,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 885.248,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1176.352,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 12,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1132.832,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1136.224,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1433.312,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 12,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1156.8,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1160.16,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1457.248,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 12,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 874.272,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 877.824,
+      "fifo_same_task_ready_to_compute_us": 0.96,
+      "candidate_start_after_first_base_compute_us": 1174.88,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 12,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 874.304,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 877.856,
+      "fifo_same_task_ready_to_compute_us": 1.216,
+      "candidate_start_after_first_base_compute_us": 1174.912,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 13,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1157.248,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1160.64,
+      "fifo_same_task_ready_to_compute_us": 1.28,
+      "candidate_start_after_first_base_compute_us": 1457.344,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 13,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1185.088,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1188.672,
+      "fifo_same_task_ready_to_compute_us": 1.472,
+      "candidate_start_after_first_base_compute_us": 1485.376,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 13,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 872.544,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 876.064,
+      "fifo_same_task_ready_to_compute_us": 1.184,
+      "candidate_start_after_first_base_compute_us": 1172.64,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 13,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 867.232,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 871.136,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1167.712,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 14,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1145.696,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1149.088,
+      "fifo_same_task_ready_to_compute_us": 1.44,
+      "candidate_start_after_first_base_compute_us": 1453.536,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 14,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1174.176,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1177.536,
+      "fifo_same_task_ready_to_compute_us": 1.312,
+      "candidate_start_after_first_base_compute_us": 1481.984,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 14,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 860.832,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 864.384,
+      "fifo_same_task_ready_to_compute_us": 1.216,
+      "candidate_start_after_first_base_compute_us": 1169.056,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 14,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 854.112,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 857.632,
+      "fifo_same_task_ready_to_compute_us": 1.92,
+      "candidate_start_after_first_base_compute_us": 1162.304,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 15,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1229.376,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1232.96,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1475.328,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 15,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1214.912,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1218.272,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1460.64,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 15,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 927.008,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 930.528,
+      "fifo_same_task_ready_to_compute_us": 1.056,
+      "candidate_start_after_first_base_compute_us": 1173.152,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 15,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 920.832,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 924.352,
+      "fifo_same_task_ready_to_compute_us": 1.696,
+      "candidate_start_after_first_base_compute_us": 1166.976,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 16,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1218.24,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1221.824,
+      "fifo_same_task_ready_to_compute_us": 1.536,
+      "candidate_start_after_first_base_compute_us": 1455.008,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 16,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1235.52,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1238.88,
+      "fifo_same_task_ready_to_compute_us": 1.664,
+      "candidate_start_after_first_base_compute_us": 1472.064,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 16,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 927.904,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 931.68,
+      "fifo_same_task_ready_to_compute_us": 1.152,
+      "candidate_start_after_first_base_compute_us": 1164.992,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 16,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 927.776,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 931.68,
+      "fifo_same_task_ready_to_compute_us": 1.344,
+      "candidate_start_after_first_base_compute_us": 1164.992,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 17,
+      "worker": 100,
+      "task_id": 102,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1230.624,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1234.016,
+      "fifo_same_task_ready_to_compute_us": 1.568,
+      "candidate_start_after_first_base_compute_us": 1454.24,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 17,
+      "worker": 101,
+      "task_id": 103,
+      "task_type": 301,
+      "local_producer_ids": [
+        37
+      ],
+      "candidate_ready_to_poll_us": 1225.664,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 1229.024,
+      "fifo_same_task_ready_to_compute_us": 1.504,
+      "candidate_start_after_first_base_compute_us": 1449.248,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 17,
+      "worker": 102,
+      "task_id": 104,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 937.888,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 941.408,
+      "fifo_same_task_ready_to_compute_us": 1.088,
+      "candidate_start_after_first_base_compute_us": 1161.856,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    },
+    {
+      "rank": 3,
+      "epoch": 17,
+      "worker": 103,
+      "task_id": 105,
+      "task_type": 301,
+      "local_producer_ids": [
+        38
+      ],
+      "candidate_ready_to_poll_us": 937.952,
+      "fifo_same_task_ready_to_poll_us": 0.0,
+      "fifo_same_task_poll_started_before_confirmed_ready": true,
+      "candidate_ready_to_compute_us": 941.472,
+      "fifo_same_task_ready_to_compute_us": 1.408,
+      "candidate_start_after_first_base_compute_us": 1161.92,
+      "on_selected_data_chain": false,
+      "on_selected_fifo_chain": false
+    }
+  ]
+}

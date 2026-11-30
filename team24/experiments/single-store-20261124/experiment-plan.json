@@ -1,0 +1,57 @@
+{
+  "candidate": "Single-producer release stores",
+  "fixed": {
+    "model": "Qwen/Qwen3-8B",
+    "gpus": 4,
+    "workers": 100,
+    "scheduler_blocks": 8,
+    "prompt_tokens": 115,
+    "generated_tokens": 3,
+    "passes": 17,
+    "communication_buffers": 2,
+    "FIFO": true
+  },
+  "changes": [
+    "For host-proven local one-producer EMPTY events, release-store iteration instead of atomic increment",
+    "Keep shared counters, task order, math, buffers and allocation layout unchanged"
+  ],
+  "predeclared_confirmation": {
+    "pairs": 12,
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference"
+    ],
+    "warmup": 10,
+    "measured": 30,
+    "criterion": "Mean paired benefit lower 95% t interval > 0; df=11",
+    "screening_excluded": true
+  },
+  "expected_checks": 5208,
+  "profiling_limits": [
+    "Signaling range measures issue, not a visibility upper bound for release stores.",
+    "No signaling-end readiness/detection-latency attribution.",
+    "Compute-only dependency and FIFO bounds relax signaling/transport costs to zero."
+  ]
+}

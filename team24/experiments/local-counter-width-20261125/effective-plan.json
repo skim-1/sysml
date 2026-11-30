@@ -1,0 +1,29 @@
+{
+  "candidates": [
+    {
+      "name": "narrow",
+      "mask": 32
+    }
+  ],
+  "screen_order": [
+    {
+      "name": "control",
+      "mask": 64
+    },
+    {
+      "name": "narrow",
+      "mask": 32
+    },
+    {
+      "name": "narrow",
+      "mask": 32
+    },
+    {
+      "name": "control",
+      "mask": 64
+    }
+  ],
+  "untraced_processes": 32,
+  "expected_rank_trial_checks": 5208,
+  "filter": "Only preflight instruction-stream equivalence used; no timing data used. Rank-zero compilation audit used to prioritize distinct candidates."
+}

@@ -1,0 +1,45 @@
+{
+  "writer": [
+    0,
+    101
+  ],
+  "consumer": [
+    1,
+    293
+  ],
+  "next_aliasing_writes": [
+    {
+      "rank": 0,
+      "task": 101,
+      "input": "attn_proj_out",
+      "old_consumer_precedes_write_in_data_graph": false
+    },
+    {
+      "rank": 0,
+      "task": 573,
+      "input": "mlp_out",
+      "old_consumer_precedes_write_in_data_graph": false
+    },
+    {
+      "rank": 0,
+      "task": 927,
+      "input": "attn_proj_out",
+      "old_consumer_precedes_write_in_data_graph": true
+    }
+  ],
+  "buffer": {
+    "base_ptr": "all_reduce_buf",
+    "data_type": 941,
+    "dims": [
+      4,
+      8,
+      64
+    ],
+    "offset": 0,
+    "strides": [
+      32768,
+      4096,
+      1
+    ]
+  }
+}

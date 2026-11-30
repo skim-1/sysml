@@ -1,0 +1,10 @@
+{
+  "allocation": 61942671,
+  "node": "nid001513",
+  "gpus": 4,
+  "cpu_threads": 128,
+  "mode": "salloc/srun interactive; direct experiment command",
+  "driver": "executed-driver.sh",
+  "allocation_end_epoch": 1795561611,
+  "recorded_epoch": 1795556225.8427289
+}

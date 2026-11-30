@@ -1,0 +1,1042 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "relaxed_poll_loops_without_cache_control": 0,
+      "loops": []
+    },
+    {
+      "case": "ordinary",
+      "relaxed_poll_loops_without_cache_control": 2,
+      "loops": [
+        {
+          "start_address": "0xb4a0",
+          "end_address": "0xb4f0",
+          "loop": [
+            "NANOSLEEP 0xa ;",
+            "ULDC.64 UR4, c[0x0][0x118] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+            "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+            "@!P0 BRA 0xb4a0 ;"
+          ],
+          "surrounding_instructions": [
+            {
+              "address": "0xb3c0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb3d0",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb3e0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb3f0",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0xb400",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb410",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xb420",
+              "instruction": "@P0 BRA 0xb580 ;"
+            },
+            {
+              "address": "0xb430",
+              "instruction": "YIELD ;"
+            },
+            {
+              "address": "0xb440",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb450",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb460",
+              "instruction": "BSSY B0, 0xb510 ;"
+            },
+            {
+              "address": "0xb470",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb480",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb490",
+              "instruction": "@P0 BRA 0xb500 ;"
+            },
+            {
+              "address": "0xb4a0",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xb4b0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb4c0",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb4d0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb4e0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb4f0",
+              "instruction": "@!P0 BRA 0xb4a0 ;"
+            },
+            {
+              "address": "0xb500",
+              "instruction": "BSYNC B0 ;"
+            },
+            {
+              "address": "0xb510",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb520",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb530",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb540",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0xb550",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb560",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xb570",
+              "instruction": "@!P0 BRA 0xb430 ;"
+            },
+            {
+              "address": "0xb580",
+              "instruction": "WARPSYNC 0xffffffff ;"
+            },
+            {
+              "address": "0xb590",
+              "instruction": "BAR.SYNC.DEFER_BLOCKING 0x0 ;"
+            },
+            {
+              "address": "0xb5a0",
+              "instruction": "LDS.64 R4, [R237+0x10] ;"
+            },
+            {
+              "address": "0xb5b0",
+              "instruction": "ISETP.NE.AND P0, PT, R4, RZ, PT ;"
+            },
+            {
+              "address": "0xb5c0",
+              "instruction": "@!P0 BRA 0x24be0 ;"
+            },
+            {
+              "address": "0xb5d0",
+              "instruction": "ISETP.NE.AND P0, PT, R4, 0xa, PT ;"
+            },
+            {
+              "address": "0xb5e0",
+              "instruction": "@!P0 BRA 0x238c0 ;"
+            },
+            {
+              "address": "0xb5f0",
+              "instruction": "ISETP.NE.AND P0, PT, R4, 0x65, PT ;"
+            },
+            {
+              "address": "0xb600",
+              "instruction": "@P0 BRA 0xb630 ;"
+            },
+            {
+              "address": "0xb610",
+              "instruction": "ISETP.NE.AND P0, PT, R5, RZ, PT ;"
+            },
+            {
+              "address": "0xb620",
+              "instruction": "@!P0 BRA 0x22730 ;"
+            }
+          ]
+        },
+        {
+          "start_address": "0x33b50",
+          "end_address": "0x33ba0",
+          "loop": [
+            "NANOSLEEP 0xa ;",
+            "ULDC.64 UR4, c[0x0][0x118] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+            "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+            "@!P0 BRA 0x33b50 ;"
+          ],
+          "surrounding_instructions": [
+            {
+              "address": "0x33a70",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33a80",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33a90",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33aa0",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0x33ab0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33ac0",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33ad0",
+              "instruction": "@P0 BRA 0x33c30 ;"
+            },
+            {
+              "address": "0x33ae0",
+              "instruction": "YIELD ;"
+            },
+            {
+              "address": "0x33af0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33b00",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33b10",
+              "instruction": "BSSY B0, 0x33bc0 ;"
+            },
+            {
+              "address": "0x33b20",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33b30",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33b40",
+              "instruction": "@P0 BRA 0x33bb0 ;"
+            },
+            {
+              "address": "0x33b50",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33b60",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33b70",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33b80",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33b90",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33ba0",
+              "instruction": "@!P0 BRA 0x33b50 ;"
+            },
+            {
+              "address": "0x33bb0",
+              "instruction": "BSYNC B0 ;"
+            },
+            {
+              "address": "0x33bc0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33bd0",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33be0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33bf0",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0x33c00",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33c10",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33c20",
+              "instruction": "@!P0 BRA 0x33ae0 ;"
+            },
+            {
+              "address": "0x33c30",
+              "instruction": "WARPSYNC 0xffffffff ;"
+            },
+            {
+              "address": "0x33c40",
+              "instruction": "BAR.SYNC.DEFER_BLOCKING 0x0 ;"
+            },
+            {
+              "address": "0x33c50",
+              "instruction": "LDS.64 R6, [R229+0x10] ;"
+            },
+            {
+              "address": "0x33c60",
+              "instruction": "ISETP.NE.AND P0, PT, R6, RZ, PT ;"
+            },
+            {
+              "address": "0x33c70",
+              "instruction": "@!P0 EXIT ;"
+            },
+            {
+              "address": "0x33c80",
+              "instruction": "ISETP.NE.AND P0, PT, R6, 0xa, PT ;"
+            },
+            {
+              "address": "0x33c90",
+              "instruction": "@!P0 BRA 0x4bc80 ;"
+            },
+            {
+              "address": "0x33ca0",
+              "instruction": "ISETP.NE.AND P0, PT, R6, 0x65, PT ;"
+            },
+            {
+              "address": "0x33cb0",
+              "instruction": "@P0 BRA 0x33ce0 ;"
+            },
+            {
+              "address": "0x33cc0",
+              "instruction": "ISETP.NE.AND P0, PT, R7, RZ, PT ;"
+            },
+            {
+              "address": "0x33cd0",
+              "instruction": "@!P0 BRA 0x4aaf0 ;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "both",
+      "relaxed_poll_loops_without_cache_control": 4,
+      "loops": [
+        {
+          "start_address": "0xaf80",
+          "end_address": "0xafd0",
+          "loop": [
+            "NANOSLEEP 0xa ;",
+            "ULDC.64 UR4, c[0x0][0x118] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+            "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+            "@!P0 BRA 0xaf80 ;"
+          ],
+          "surrounding_instructions": [
+            {
+              "address": "0xaea0",
+              "instruction": "IMAD.WIDE.U32 R6, R3, R6, RZ ;"
+            },
+            {
+              "address": "0xaeb0",
+              "instruction": "IMAD R3, R0, R3, R7 ;"
+            },
+            {
+              "address": "0xaec0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xaed0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xaee0",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0xaef0",
+              "instruction": "@P0 BRA 0xb050 ;"
+            },
+            {
+              "address": "0xaf00",
+              "instruction": "YIELD ;"
+            },
+            {
+              "address": "0xaf10",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xaf20",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xaf30",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xaf40",
+              "instruction": "BSSY B0, 0xaff0 ;"
+            },
+            {
+              "address": "0xaf50",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xaf60",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xaf70",
+              "instruction": "@P0 BRA 0xafe0 ;"
+            },
+            {
+              "address": "0xaf80",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xaf90",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xafa0",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xafb0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xafc0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xafd0",
+              "instruction": "@!P0 BRA 0xaf80 ;"
+            },
+            {
+              "address": "0xafe0",
+              "instruction": "BSYNC B0 ;"
+            },
+            {
+              "address": "0xaff0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb000",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb010",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb020",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0xb030",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb040",
+              "instruction": "@!P0 BRA 0xaf00 ;"
+            },
+            {
+              "address": "0xb050",
+              "instruction": "BSYNC B6 ;"
+            },
+            {
+              "address": "0xb060",
+              "instruction": "LDS.64 R28, [R237+0x20] ;"
+            },
+            {
+              "address": "0xb070",
+              "instruction": "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;"
+            },
+            {
+              "address": "0xb080",
+              "instruction": "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;"
+            },
+            {
+              "address": "0xb090",
+              "instruction": "@!P0 BRA 0xb660 ;"
+            },
+            {
+              "address": "0xb0a0",
+              "instruction": "ULDC UR4, c[0x0][0x174] ;"
+            },
+            {
+              "address": "0xb0b0",
+              "instruction": "LOP3.LUT R0, R29, 0xffff, RZ, 0xc0, !PT ;"
+            },
+            {
+              "address": "0xb0c0",
+              "instruction": "USHF.R.S32.HI UR4, URZ, 0x1f, UR4 ;"
+            },
+            {
+              "address": "0xb0d0",
+              "instruction": "BSSY B6, 0xb240 ;"
+            },
+            {
+              "address": "0xb0e0",
+              "instruction": "ISETP.NE.U32.AND P0, PT, R0, c[0x0][0x174], PT ;"
+            },
+            {
+              "address": "0xb0f0",
+              "instruction": "ISETP.NE.AND.EX P0, PT, RZ, UR4, PT, P0 ;"
+            },
+            {
+              "address": "0xb100",
+              "instruction": "@!P0 BRA 0xb230 ;"
+            }
+          ]
+        },
+        {
+          "start_address": "0xb580",
+          "end_address": "0xb5d0",
+          "loop": [
+            "NANOSLEEP 0xa ;",
+            "ULDC.64 UR4, c[0x0][0x118] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+            "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+            "@!P0 BRA 0xb580 ;"
+          ],
+          "surrounding_instructions": [
+            {
+              "address": "0xb4a0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb4b0",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb4c0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb4d0",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0xb4e0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb4f0",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xb500",
+              "instruction": "@P0 BRA 0xb660 ;"
+            },
+            {
+              "address": "0xb510",
+              "instruction": "YIELD ;"
+            },
+            {
+              "address": "0xb520",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb530",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb540",
+              "instruction": "BSSY B0, 0xb5f0 ;"
+            },
+            {
+              "address": "0xb550",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb560",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb570",
+              "instruction": "@P0 BRA 0xb5e0 ;"
+            },
+            {
+              "address": "0xb580",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xb590",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb5a0",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb5b0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb5c0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb5d0",
+              "instruction": "@!P0 BRA 0xb580 ;"
+            },
+            {
+              "address": "0xb5e0",
+              "instruction": "BSYNC B0 ;"
+            },
+            {
+              "address": "0xb5f0",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0xb600",
+              "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+            },
+            {
+              "address": "0xb610",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;"
+            },
+            {
+              "address": "0xb620",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0xb630",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+            },
+            {
+              "address": "0xb640",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0xb650",
+              "instruction": "@!P0 BRA 0xb510 ;"
+            },
+            {
+              "address": "0xb660",
+              "instruction": "WARPSYNC 0xffffffff ;"
+            },
+            {
+              "address": "0xb670",
+              "instruction": "BAR.SYNC.DEFER_BLOCKING 0x0 ;"
+            },
+            {
+              "address": "0xb680",
+              "instruction": "LDS.64 R4, [R237+0x10] ;"
+            },
+            {
+              "address": "0xb690",
+              "instruction": "ISETP.NE.AND P0, PT, R4, RZ, PT ;"
+            },
+            {
+              "address": "0xb6a0",
+              "instruction": "@!P0 BRA 0x24cc0 ;"
+            },
+            {
+              "address": "0xb6b0",
+              "instruction": "ISETP.NE.AND P0, PT, R4, 0xa, PT ;"
+            },
+            {
+              "address": "0xb6c0",
+              "instruction": "@!P0 BRA 0x239a0 ;"
+            },
+            {
+              "address": "0xb6d0",
+              "instruction": "ISETP.NE.AND P0, PT, R4, 0x65, PT ;"
+            },
+            {
+              "address": "0xb6e0",
+              "instruction": "@P0 BRA 0xb710 ;"
+            },
+            {
+              "address": "0xb6f0",
+              "instruction": "ISETP.NE.AND P0, PT, R5, RZ, PT ;"
+            },
+            {
+              "address": "0xb700",
+              "instruction": "@!P0 BRA 0x22810 ;"
+            }
+          ]
+        },
+        {
+          "start_address": "0x336f0",
+          "end_address": "0x33740",
+          "loop": [
+            "NANOSLEEP 0xa ;",
+            "ULDC.64 UR4, c[0x0][0x118] ;",
+            "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+            "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+            "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+            "@!P0 BRA 0x336f0 ;"
+          ],
+          "surrounding_instructions": [
+            {
+              "address": "0x33610",
+              "instruction": "IMAD.WIDE.U32 R8, R3, R6, RZ ;"
+            },
+            {
+              "address": "0x33620",
+              "instruction": "IMAD R3, R0, R3, R9 ;"
+            },
+            {
+              "address": "0x33630",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;"
+            },
+            {
+              "address": "0x33640",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33650",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0x33660",
+              "instruction": "@P0 BRA 0x337c0 ;"
+            },
+            {
+              "address": "0x33670",
+              "instruction": "YIELD ;"
+            },
+            {
+              "address": "0x33680",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33690",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x336a0",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R10.64] ;"
+            },
+            {
+              "address": "0x336b0",
+              "instruction": "BSSY B0, 0x33760 ;"
+            },
+            {
+              "address": "0x336c0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;"
+            },
+            {
+              "address": "0x336d0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x336e0",
+              "instruction": "@P0 BRA 0x33750 ;"
+            },
+            {
+              "address": "0x336f0",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33700",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33710",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R10.64] ;"
+            },
+            {
+              "address": "0x33720",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;"
+            },
+            {
+              "address": "0x33730",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33740",
+              "instruction": "@!P0 BRA 0x336f0 ;"
+            },
+            {
+              "address": "0x33750",
+              "instruction": "BSYNC B0 ;"
+            },
+            {
+              "address": "0x33760",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33770",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R10.64] ;"
+            },
+            {
+              "address": "0x33780",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;"
+            },
+            {
+              "address": "0x33790",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0x337a0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x337b0",
+              "instruction": "@!P0 BRA 0x33670 ;"
+            },
+            {
+              "address": "0x337c0",
+              "instruction": "BSYNC B6 ;"
+            },
+            {
+              "address": "0x337d0",
+              "instruction": "LDS.64 R28, [R229+0x20] ;"
+            },
+            {
+              "address": "0x337e0",
+              "instruction": "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;"
+            },
+            {
+              "address": "0x337f0",
+              "instruction": "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;"
+            },
+            {
+              "address": "0x33800",
+              "instruction": "@!P0 BRA 0x33dd0 ;"
+            },
+            {
+              "address": "0x33810",
+              "instruction": "ULDC UR4, c[0x0][0x174] ;"
+            },
+            {
+              "address": "0x33820",
+              "instruction": "LOP3.LUT R0, R29, 0xffff, RZ, 0xc0, !PT ;"
+            },
+            {
+              "address": "0x33830",
+              "instruction": "USHF.R.S32.HI UR4, URZ, 0x1f, UR4 ;"
+            },
+            {
+              "address": "0x33840",
+              "instruction": "BSSY B6, 0x339b0 ;"
+            },
+            {
+              "address": "0x33850",
+              "instruction": "ISETP.NE.U32.AND P0, PT, R0, c[0x0][0x174], PT ;"
+            },
+            {
+              "address": "0x33860",
+              "instruction": "ISETP.NE.AND.EX P0, PT, RZ, UR4, PT, P0 ;"
+            },
+            {
+              "address": "0x33870",
+              "instruction": "@!P0 BRA 0x339a0 ;"
+            }
+          ]
+        },
+        {
+          "start_address": "0x33cf0",
+          "end_address": "0x33d40",
+          "loop": [
+            "NANOSLEEP 0xa ;",
+            "ULDC.64 UR4, c[0x0][0x118] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+            "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+            "@!P0 BRA 0x33cf0 ;"
+          ],
+          "surrounding_instructions": [
+            {
+              "address": "0x33c10",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33c20",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33c30",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33c40",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0x33c50",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33c60",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33c70",
+              "instruction": "@P0 BRA 0x33dd0 ;"
+            },
+            {
+              "address": "0x33c80",
+              "instruction": "YIELD ;"
+            },
+            {
+              "address": "0x33c90",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33ca0",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33cb0",
+              "instruction": "BSSY B0, 0x33d60 ;"
+            },
+            {
+              "address": "0x33cc0",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33cd0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33ce0",
+              "instruction": "@P0 BRA 0x33d50 ;"
+            },
+            {
+              "address": "0x33cf0",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33d00",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33d10",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33d20",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33d30",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33d40",
+              "instruction": "@!P0 BRA 0x33cf0 ;"
+            },
+            {
+              "address": "0x33d50",
+              "instruction": "BSYNC B0 ;"
+            },
+            {
+              "address": "0x33d60",
+              "instruction": "ULDC.64 UR4, c[0x0][0x118] ;"
+            },
+            {
+              "address": "0x33d70",
+              "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+            },
+            {
+              "address": "0x33d80",
+              "instruction": "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;"
+            },
+            {
+              "address": "0x33d90",
+              "instruction": "CCTL.IVALL ;"
+            },
+            {
+              "address": "0x33da0",
+              "instruction": "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+            },
+            {
+              "address": "0x33db0",
+              "instruction": "NANOSLEEP 0xa ;"
+            },
+            {
+              "address": "0x33dc0",
+              "instruction": "@!P0 BRA 0x33c80 ;"
+            },
+            {
+              "address": "0x33dd0",
+              "instruction": "WARPSYNC 0xffffffff ;"
+            },
+            {
+              "address": "0x33de0",
+              "instruction": "BAR.SYNC.DEFER_BLOCKING 0x0 ;"
+            },
+            {
+              "address": "0x33df0",
+              "instruction": "LDS.64 R6, [R229+0x10] ;"
+            },
+            {
+              "address": "0x33e00",
+              "instruction": "ISETP.NE.AND P0, PT, R6, RZ, PT ;"
+            },
+            {
+              "address": "0x33e10",
+              "instruction": "@!P0 EXIT ;"
+            },
+            {
+              "address": "0x33e20",
+              "instruction": "ISETP.NE.AND P0, PT, R6, 0xa, PT ;"
+            },
+            {
+              "address": "0x33e30",
+              "instruction": "@!P0 BRA 0x4be20 ;"
+            },
+            {
+              "address": "0x33e40",
+              "instruction": "ISETP.NE.AND P0, PT, R6, 0x65, PT ;"
+            },
+            {
+              "address": "0x33e50",
+              "instruction": "@P0 BRA 0x33e80 ;"
+            },
+            {
+              "address": "0x33e60",
+              "instruction": "ISETP.NE.AND P0, PT, R7, RZ, PT ;"
+            },
+            {
+              "address": "0x33e70",
+              "instruction": "@!P0 BRA 0x4ac90 ;"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Static control-flow inspection. These loops omit CCTL; the surrounding acquire confirmation must also be reviewed. Not an executed-cost or speedup measurement."
+}

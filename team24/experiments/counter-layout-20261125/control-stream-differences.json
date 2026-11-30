@@ -1,0 +1,121 @@
+{
+  "instruction_count": 21288,
+  "different_instructions": 19,
+  "differences": [
+    {
+      "instruction": 6,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x40d ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fb ;",
+      "assertion_source": "assert(gridDim.y == 1);"
+    },
+    {
+      "instruction": 27,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x40e ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fc ;",
+      "assertion_source": "assert(gridDim.z == 1);"
+    },
+    {
+      "instruction": 49,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x414 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x402 ;",
+      "assertion_source": "assert(num_schedulers % num_schedulers_per_sm == 0);"
+    },
+    {
+      "instruction": 72,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x415 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x403 ;",
+      "assertion_source": "assert(gridDim.x =="
+    },
+    {
+      "instruction": 93,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x41b ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x409 ;",
+      "assertion_source": "assert(config.num_workers <= MAX_NUM_WORKERS);"
+    },
+    {
+      "instruction": 2629,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x4c8 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x4b6 ;",
+      "assertion_source": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >"
+    },
+    {
+      "instruction": 2759,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x566 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x554 ;",
+      "assertion_source": "assert(local_event != EVENT_INVALID_ID);"
+    },
+    {
+      "instruction": 2820,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x575 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x563 ;",
+      "assertion_source": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);"
+    },
+    {
+      "instruction": 9089,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x657 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x645 ;",
+      "assertion_source": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);"
+    },
+    {
+      "instruction": 9115,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x5d4 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x5c2 ;",
+      "assertion_source": "assert(gpu_id == config.my_gpu_id);"
+    },
+    {
+      "instruction": 9618,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x6fc ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x6ea ;",
+      "assertion_source": "assert(cur_event_pos[queue_idx] + config.per_sched_queue_len >"
+    },
+    {
+      "instruction": 9702,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x785 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x773 ;",
+      "assertion_source": "assert(sched_id < config.num_local_schedulers);"
+    },
+    {
+      "instruction": 10410,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x74e ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x73c ;",
+      "assertion_source": "assert(sched_id < config.num_local_schedulers);"
+    },
+    {
+      "instruction": 12333,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x7b5 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x7a3 ;",
+      "assertion_source": "assert(iteration_num < config.dynamic_epochs);"
+    },
+    {
+      "instruction": 12953,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x4c8 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x4b6 ;",
+      "assertion_source": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >"
+    },
+    {
+      "instruction": 13081,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x566 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x554 ;",
+      "assertion_source": "assert(local_event != EVENT_INVALID_ID);"
+    },
+    {
+      "instruction": 13144,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x575 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x563 ;",
+      "assertion_source": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);"
+    },
+    {
+      "instruction": 19366,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x657 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x645 ;",
+      "assertion_source": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);"
+    },
+    {
+      "instruction": 19392,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x5d4 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x5c2 ;",
+      "assertion_source": "assert(gpu_id == config.my_gpu_id);"
+    }
+  ],
+  "all_differences_are_assertion_line_number_metadata": true
+}

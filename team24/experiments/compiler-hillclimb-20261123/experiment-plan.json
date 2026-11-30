@@ -1,0 +1,21 @@
+{
+  "objective": "Hill climb MPK's compiled descriptor arrangement while retaining the exact original FIFO GPU binary",
+  "workload": "Qwen3-8B, four A100s, batch 1, 115 formatted prompt tokens, 3 generated tokens, 17 graph passes",
+  "resources": {"workers":100,"scheduler_blocks":8,"lm_head_partitions":100,"communication_buffers":2,"local_reduce_ready":true},
+  "training": "Three previously collected FIFO assigned-SM-profiler duration captures; all 17 passes used in every score",
+  "search": "Critical-queue-edge guided swaps, insertion and rotation within independent operator stages; seed fixed per family",
+  "families": {
+    "math": "Permute independent math tiles within their operator stage",
+    "communication": "Also permute sends within their stage; all sends stay before reductions",
+    "reductions": "Also permute independent reductions within their stage; starts from communication plan"
+  },
+  "fixed": "Tensor math, tile sizes, attention descriptors/positions, task metadata and events, stage boundaries, launch/control/END positions, GPU count and worker count",
+  "implementation": "Permute host-loaded task graph JSON. Reuse byte-identical existing FIFO shared libraries. No extra runtime table lookup or ready scan.",
+  "screen": "One fresh process per family plus original FIFO, 10 warmups and 30 measured invocations; select the numerically valid candidate with smallest median max-rank latency",
+  "holdout": "Six fresh counterbalanced process pairs; 10 warmups and 30 measured invocations per process. Screening measurements excluded.",
+  "holdout_order": ["reference","candidate","candidate","reference","reference","candidate","candidate","reference","reference","candidate","candidate","reference"],
+  "profiles": "Assigned SM profiler on original FIFO and selected plan, 10 warmups and 1 measured invocation each, reported separately from bare timings",
+  "validation": "Independent Python/native fixed-duration model agreement, graph plus FIFO acyclicity, exact task permutation and binary hashes, active-row tensor bitwise agreement, event counters, partial argmax, reduction sums and tokens",
+  "primary_metric": "Per-process median of maximum four-rank CUDA-event invocation time; paired process differences and confidence interval",
+  "limitations": "Hill climbing is not proof of an optimal schedule. Fixed measured durations omit dispatch/signaling/transport costs and may change with placement. One workload/allocation; no speedup promised."
+}

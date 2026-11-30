@@ -1,0 +1,41 @@
+--- before
++++ validated-baseline
+@@ -1144,6 +1144,9 @@
+ 
+     if (task_desc->task_type >= 101 && task_desc->task_type <= 121) {
+       SM_W_START(8 + task_desc->task_type - 101);
++    } else if (task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT ||
++               task_desc->task_type == TASK_NVSHMEM_TILE_ALLREDUCE) {
++      SM_W_START(31);
+     }
+     if (task_desc->task_type == TASK_BEGIN_TASK_GRAPH) { SM_W_INSTANT(29); }
+     // Successfully fetched a new task
+@@ -1183,6 +1186,9 @@
+ 
+     if (task_desc->task_type >= 101 && task_desc->task_type <= 121) {
+       SM_W_END(8 + task_desc->task_type - 101);
++    } else if (task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT ||
++               task_desc->task_type == TASK_NVSHMEM_TILE_ALLREDUCE) {
++      SM_W_END(31);
+     }
+     SM_W_START(3);
+     // Trigger event
+@@ -1574,7 +1580,9 @@
+                              1) void persistent_kernel(RuntimeConfig config) {
+   persistent_checker(config);
+   if (blockIdx.x < config.num_workers) {
++    SM_W_START(0);
+     execute_worker(config);
++    SM_W_END(0);
+   } else {
+     execute_scheduler(config, -(SCHEDULERS_PER_BLOCK * config.num_workers));
+   }
+@@ -1842,7 +1850,7 @@
+   global_runtime_config.num_gpus = npes;
+   global_runtime_config.my_gpu_id = mype;
+   global_runtime_config.num_graphs = 1;
+-  global_runtime_config.split_worker_scheduler = true;
++  global_runtime_config.split_worker_scheduler = (npes == 1);
+ 
+   std::vector<FullTaskDesc> all_fulltasks;
+   std::vector<EventDesc> all_events;

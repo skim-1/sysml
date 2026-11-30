@@ -1,0 +1,42 @@
+[
+  {
+    "time_ms": 15,
+    "worker_counts": {
+      "compute": 96,
+      "dependency_wait_and_barrier": 0,
+      "queue_wait_and_load": 0,
+      "completion_signaling": 0,
+      "outside_phase": 0
+    }
+  },
+  {
+    "time_ms": 15.8,
+    "worker_counts": {
+      "compute": 0,
+      "dependency_wait_and_barrier": 0,
+      "queue_wait_and_load": 96,
+      "completion_signaling": 0,
+      "outside_phase": 0
+    }
+  },
+  {
+    "time_ms": 16,
+    "worker_counts": {
+      "compute": 8,
+      "dependency_wait_and_barrier": 88,
+      "queue_wait_and_load": 0,
+      "completion_signaling": 0,
+      "outside_phase": 0
+    }
+  },
+  {
+    "time_ms": 20,
+    "worker_counts": {
+      "compute": 64,
+      "dependency_wait_and_barrier": 32,
+      "queue_wait_and_load": 0,
+      "completion_signaling": 0,
+      "outside_phase": 0
+    }
+  }
+]

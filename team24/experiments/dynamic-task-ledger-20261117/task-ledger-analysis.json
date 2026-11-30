@@ -1,0 +1,2342 @@
+{
+  "reference_tokens": [
+    151667,
+    198,
+    32313
+  ],
+  "statuses": [
+    {
+      "case": "1-fifo-w100-b1",
+      "exit_code": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "exit_code": 0
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "1-fifo-w100-b1": {
+      "invocations": 12,
+      "incorrect_token_invocations": 0,
+      "rank_trials": 48,
+      "rank_trials_with_bad_task_counts": 0,
+      "rank_trials_with_wrong_workers": 0,
+      "same_prefix_rank_trials_with_different_final_rmsnorm": 0
+    },
+    "2-dynamic_state-w100-b1": {
+      "invocations": 12,
+      "incorrect_token_invocations": 4,
+      "rank_trials": 48,
+      "rank_trials_with_bad_task_counts": 0,
+      "rank_trials_with_wrong_workers": 0,
+      "same_prefix_rank_trials_with_different_final_rmsnorm": 36
+    },
+    "3-dynamic_state-w100-b1": {
+      "invocations": 12,
+      "incorrect_token_invocations": 0,
+      "rank_trials": 48,
+      "rank_trials_with_bad_task_counts": 0,
+      "rank_trials_with_wrong_workers": 0,
+      "same_prefix_rank_trials_with_different_final_rmsnorm": 48
+    }
+  },
+  "rank_trials": [
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 0,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 1,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 2,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "1-fifo-w100-b1",
+      "rank": 3,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4022
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151668,
+        271,
+        39814
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4088
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        198
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4096
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4084
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4083
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4078
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4022
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151668,
+        271,
+        39814
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4088
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        198
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4096
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4084
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4083
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4078
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4022
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151668,
+        271,
+        39814
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4088
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        198
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4096
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4084
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4083
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4078
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4022
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151668,
+        271,
+        39814
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4088
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        198
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4093
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4096
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        271,
+        32313,
+        11
+      ],
+      "tokens_match_fifo": false,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4084
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4083
+    },
+    {
+      "case": "2-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4078
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4072
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4016
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4018
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4035
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4001
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4029
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4058
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4051
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 0,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4090
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4072
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4016
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4018
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4035
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4001
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4029
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4058
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4051
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 1,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4090
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4072
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4016
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4018
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4035
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4001
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4029
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4058
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4051
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 2,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4090
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 0,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4072
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 1,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 2,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4016
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 3,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4018
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 4,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4035
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 5,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4053
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 6,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4001
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 7,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4029
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 8,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4058
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 9,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4051
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 10,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4047
+    },
+    {
+      "case": "3-dynamic_state-w100-b1",
+      "rank": 3,
+      "trial": 11,
+      "passes": 17,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "tokens_match_fifo": true,
+      "task_count_mismatches": 0,
+      "worker_assignment_mismatches": 0,
+      "unexpected_later_worker_records": 0,
+      "final_rmsnorm_mismatching_elements": 4090
+    }
+  ],
+  "limit": "Descriptor guards trap on mismatch; diagnostic instrumentation changes timing. No speed measurements."
+}

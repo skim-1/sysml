@@ -1,0 +1,143 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "functions": [
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21288,
+          "normalized_instruction_sha256": "ddf29420946b8e450a6feb6cb657f205b830d9188654e500288065611826a4f2",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "b73e939e8727962d1240097e0dc3f33c1b7f4a57b24431456ea54a1143caeb9b",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "stable",
+      "mask": 1,
+      "functions": [
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21280,
+          "normalized_instruction_sha256": "8688147e6b0f546f06bb94efd8b7e22ad6d1942250ec7a554287b9292f38e518",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "d9796a19e5ed5ca4326486fa96d4bd0086793b9f162a77f95378dbe910aa41aa",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "stream",
+      "mask": 2,
+      "functions": [
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 9192,
+          "normalized_instruction_sha256": "553e99e20ac74f5ac72f7e177e5f59f2a5c6a86057eac192380e5e51f2a1f6f5",
+          "static_opcode_counts": {
+            "CALL": 157,
+            "ULDC": 234,
+            "LDG": 135,
+            "STL": 11,
+            "STG": 98,
+            "LDC": 1,
+            "LDL": 11
+          },
+          "local_load_examples": [
+            "LDL R3, [R1+0x10] ;",
+            "LDL R0, [R1+0xc] ;",
+            "LDL R14, [R1+0x18] ;",
+            "LDL R14, [R1+0x14] ;",
+            "LDL R9, [R1+0x8] ;",
+            "LDL R13, [R1+0x24] ;",
+            "LDL R14, [R1+0x4] ;",
+            "LDL R12, [R1+0x20] ;",
+            "LDL R14, [R1] ;",
+            "LDL R13, [R1+0x1c] ;",
+            "LDL R8, [R1+0x28] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:256 SHARED:2256 LOCAL:0 CONSTANT[2]:184 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "60853a48ae594552ba9745c2e7e60771c1bb67474b117bf96bf37426901f7b1b",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    }
+  ],
+  "eligible_candidates": [
+    {
+      "name": "stable",
+      "mask": 1
+    },
+    {
+      "name": "stream",
+      "mask": 2
+    }
+  ],
+  "rule": "Compile audit of control, stable-root control and direct-worker stream. No GPU timing or numerical validation exists yet. Preserve stable-root control even if later deduplication is considered; it isolates task assignment. Static counts do not prove speedup."
+}

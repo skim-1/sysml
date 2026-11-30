@@ -1,0 +1,53 @@
+{
+  "pairs": 8,
+  "warmups_per_process": 10,
+  "measured_invocations_per_process": 30,
+  "seed": 20261123,
+  "orders": [
+    [
+      "fast",
+      "reference"
+    ],
+    [
+      "fast",
+      "reference"
+    ],
+    [
+      "reference",
+      "fast"
+    ],
+    [
+      "reference",
+      "fast"
+    ],
+    [
+      "reference",
+      "fast"
+    ],
+    [
+      "reference",
+      "fast"
+    ],
+    [
+      "fast",
+      "reference"
+    ],
+    [
+      "fast",
+      "reference"
+    ]
+  ],
+  "reference": {
+    "workers": 100,
+    "schedulers": 8,
+    "head_partitions": 100
+  },
+  "candidate": {
+    "workers": 106,
+    "schedulers": 2,
+    "head_partitions": 100
+  },
+  "primary_metric": "Mean within-pair difference between process medians of maximum-rank CUDA-event invocation time; positive favors candidate",
+  "interval": "Two-sided 95% Student t interval over 8 paired process-median differences; df=7",
+  "stop_rule": "Exactly 8 new pairs; do not extend based on significance. No new policy selection in this run."
+}

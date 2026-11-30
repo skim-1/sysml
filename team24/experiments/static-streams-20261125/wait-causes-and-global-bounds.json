@@ -1,0 +1,110 @@
+[
+  {
+    "case": "profile-candidate",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "maximum_rank_actor_span_ms": 176.521216,
+    "per_rank_work_bounds_ms": [
+      66.79071488,
+      65.78895776,
+      66.24381504,
+      65.70323296
+    ],
+    "pooled_work_bound_ms": 66.13168016,
+    "cross_gpu_dependency_chain_bound_ms": 129.44176,
+    "fixed_queue_chain_bound_ms": 139.008,
+    "additional_bound_from_fixed_queues_ms": 9.56624,
+    "chain_task_count": 7429,
+    "fifo_chain_task_count": 8653,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.701184,
+      "107": 9.937184000000016,
+      "108": 14.931328000000006,
+      "301": 10.664192000000009,
+      "110": 0.24857600000000002,
+      "111": 0.13958399999999999,
+      "116": 43.839263999999986,
+      "118": 1.0286720000000007,
+      "119": 4.358272000000008,
+      "120": 42.59350399999993
+    },
+    "limits": [
+      "Measured compute-task durations only; signaling, transport and dispatch relaxed to zero.",
+      "No global absolute clock alignment.",
+      "Release-store signal end marks issue, not a proven visibility upper bound. Readiness/detection-latency attribution intentionally omitted."
+    ]
+  },
+  {
+    "case": "profile-reference",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "maximum_rank_actor_span_ms": 178.23792,
+    "per_rank_work_bounds_ms": [
+      68.27791904,
+      65.72864320000001,
+      66.3153392,
+      65.84970784000001
+    ],
+    "pooled_work_bound_ms": 66.54290232,
+    "cross_gpu_dependency_chain_bound_ms": 130.1448,
+    "fixed_queue_chain_bound_ms": 140.707968,
+    "additional_bound_from_fixed_queues_ms": 10.563168,
+    "chain_task_count": 7429,
+    "fifo_chain_task_count": 8653,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.723904,
+      "107": 10.18512,
+      "108": 14.898176000000001,
+      "301": 10.982719999999992,
+      "110": 0.25484799999999996,
+      "111": 0.13920000000000002,
+      "116": 43.941887999999956,
+      "118": 1.0328320000000002,
+      "119": 4.330208000000002,
+      "120": 42.65590399999998
+    },
+    "limits": [
+      "Measured compute-task durations only; signaling, transport and dispatch relaxed to zero.",
+      "No global absolute clock alignment.",
+      "Release-store signal end marks issue, not a proven visibility upper bound. Readiness/detection-latency attribution intentionally omitted."
+    ]
+  },
+  {
+    "case": "profile-stable",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "maximum_rank_actor_span_ms": 177.974944,
+    "per_rank_work_bounds_ms": [
+      68.17268512000001,
+      65.66460192,
+      66.03413632,
+      65.62970048
+    ],
+    "pooled_work_bound_ms": 66.37528096,
+    "cross_gpu_dependency_chain_bound_ms": 130.031456,
+    "fixed_queue_chain_bound_ms": 140.543936,
+    "additional_bound_from_fixed_queues_ms": 10.51248,
+    "chain_task_count": 7429,
+    "fifo_chain_task_count": 8653,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.84096,
+      "107": 10.038560000000002,
+      "108": 14.986783999999993,
+      "301": 10.916767999999998,
+      "110": 0.25142400000000004,
+      "111": 0.13971199999999998,
+      "116": 43.828287999999986,
+      "118": 1.0270080000000004,
+      "119": 4.337343999999996,
+      "120": 42.66460799999998
+    },
+    "limits": [
+      "Measured compute-task durations only; signaling, transport and dispatch relaxed to zero.",
+      "No global absolute clock alignment.",
+      "Release-store signal end marks issue, not a proven visibility upper bound. Readiness/detection-latency attribution intentionally omitted."
+    ]
+  }
+]

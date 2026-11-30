@@ -1,0 +1,41 @@
+{
+  "pairs": 8,
+  "holdout_processes": 16,
+  "measured_holdout_invocations": 480,
+  "checked_rank_trials": 2720,
+  "bad_rank_trials": 0,
+  "identical_graph_checks": 68,
+  "reference_process_medians_ms": [
+    155.06633758544922,
+    155.08087921142578,
+    156.26412200927734,
+    156.39244842529297,
+    157.8497085571289,
+    156.4862060546875,
+    154.9240493774414,
+    158.3753433227539
+  ],
+  "candidate_process_medians_ms": [
+    154.63922882080078,
+    156.2053451538086,
+    155.47698974609375,
+    154.37979125976562,
+    156.93368530273438,
+    155.75089263916016,
+    155.34230041503906,
+    155.42992401123047
+  ],
+  "reference_mean_of_process_medians_ms": 156.30488681793213,
+  "candidate_mean_of_process_medians_ms": 155.5197696685791,
+  "reference_median_of_process_medians_ms": 156.32828521728516,
+  "candidate_median_of_process_medians_ms": 155.4534568786621,
+  "primary_mean_paired_reduction_ms": 0.7851171493530273,
+  "primary_paired_t_95ci_ms": [
+    -0.2825306851335545,
+    1.8527649838396092
+  ],
+  "relative_reduction_of_mean_process_medians_percent": 0.5022985303508467,
+  "candidate_faster_pairs": 6,
+  "interpretation": "inconclusive: paired interval includes zero",
+  "limits": "One Qwen3-8B prompt, batch 1, four A100s, same task graph. Paired t interval assumes independent pairs and a suitable mean-difference sampling model. No universal scheduler speedup is established."
+}

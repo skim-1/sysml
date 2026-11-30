@@ -1,0 +1,9 @@
+{
+  "cpu_only": true,
+  "counter_updates": 2036396,
+  "matched_control_events": 136,
+  "passes": 17,
+  "ranks": 4,
+  "all_other_events_empty": true,
+  "control_sequences_equal": true
+}

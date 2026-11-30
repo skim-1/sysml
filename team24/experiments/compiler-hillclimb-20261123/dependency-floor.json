@@ -1,0 +1,14 @@
+[
+  {
+    "case": "worker-capacity-20261122-20",
+    "dependency_bound_ns": 159532256
+  },
+  {
+    "case": "dynamic-unified-20261123-24",
+    "dependency_bound_ns": 159423936
+  },
+  {
+    "case": "chunked-lending-20261123-25",
+    "dependency_bound_ns": 162267936
+  }
+]

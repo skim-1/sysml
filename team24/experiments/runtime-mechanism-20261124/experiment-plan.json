@@ -1,0 +1,19 @@
+{
+  "objective": "Locate the source of the zero-lending FIFO runtime gain and tune runtime implementation without changing tensor math or graph order",
+  "workload": "Qwen3-8B, 115 formatted input tokens, 3 generated tokens, batch 1, 17 graph passes, four A100s on one node",
+  "fixed": "100 workers, eight scheduler CTAs, 100 head partitions, two receive buffers, local-reduction guard, exact task graph and FIFO queues",
+  "reason_controls": "Nsight Systems traces of cached original FIFO, FIFO plus prepare synchronization only, and the validated zero-lending split path. Three fresh process blocks, three measured invocations after ten warmups. Separate actual persistent-kernel duration from the CUDA-event invocation interval; do not label the entire residual host overhead.",
+  "new_candidates": {
+    "compile-identity": "Rebuild of the validated zero-lending path, cap 16; source/build control, not eligible to win",
+    "compile-prune": "Compile out the unreachable lending entry when borrowed blocks are zero; retain allocations, prepare reset, endpoint publication, worker state and host synchronization",
+    "compile-prefetch4": "FIFO descriptor preload cap 4",
+    "compile-prefetch8": "FIFO descriptor preload cap 8",
+    "compile-prefetch20": "FIFO descriptor preload cap 20, subject to reserved shared-memory limit"
+  },
+  "selection": "Minimum screening median of max-rank CUDA-event duration among the four new candidates after numerical and cache/config checks. Selection data excluded from confirmation.",
+  "confirmation": "Six fresh counterbalanced pairs against the previously validated zero-lending path, not merely against original FIFO. Ten warmups, 30 measured invocations per process.",
+  "validation": "Selected active-row tensor bitwise agreement, event counters, partial argmax, reduction sums and tokens, exact graph identity, zero lending role counters, compiled effective prefetch capacity/entry, independent fresh timing",
+  "tracing": "Nsight Systems CUDA/NVTX capture for host/kernel timing; assigned SM profiler unchanged, final candidate versus validated zero-lending baseline if allocation time permits, otherwise follow-up allocation",
+  "limitations": "No global optimality claimed. Static instruction/stack counts do not measure executed spill/cache cost. Nsight timings are instrumented observations, separate from bare comparisons. One model/prompt/batch.",
+  "sources": ["https://docs.nvidia.com/nsight-systems/UserGuide/index.html#handling-application-launchers-mpirun-deepspeed-etc", "https://docs.nvidia.com/nvshmem/api/latest/api/launch.html"]
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Same long-prompt four-A100 workload and incumbent as study34; only explicit address space for local event counter operations.",
+  "masks": {
+    "0": "original generic addressing",
+    "1": "explicit-global local completion atomic; release.gpu unchanged",
+    "2": "explicit-global local dependency and local-reduction guard loads; acquire.sys unchanged",
+    "3": "both"
+  },
+  "host_validation": "cudaPointerGetAttributes proves device allocation and8byte alignment before enabling specialization; no new GPU allocations",
+  "screening": "Three screen processes per control/variant; lowest mean of three candidate medians selects holdout; library masks and memory-type proof checked in every trial.",
+  "confirmation": {
+    "pairs": 12,
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference"
+    ],
+    "warmups": 10,
+    "measured": 30,
+    "criterion": "Positive lower descriptive95% t interval; fresh second-allocation replication required before goal completion"
+  },
+  "expected_rank_trial_checks": 6168,
+  "prerequisites": [
+    "Study34 allocation released",
+    "Current incumbent unchanged unless independently replicated",
+    "CPU preflight4cases pass; inspect generated code before GPU tests"
+  ],
+  "preserved": [
+    "FIFO and worker mapping",
+    "NVSHMEM signal/wait APIs",
+    "release/acquire semantics and scope",
+    "Atomic return value and completion accounting",
+    "Model/math/attention/tiles and data allocation sizes"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Same four-A100 dense-model workload, incumbent, FIFO order and task mapping. Function boundaries for scheduler/lender runtime only.",
+  "hypothesis": "Persistent entry contains a duplicated worker path through a lender branch unreachable with zero borrowers. Outlining cold lender code may reduce entry footprint without changing the entry policy. Outlining permanent scheduler code adds one lifetime call per scheduler CTA, not one call per task. Instruction-cache improvement is a hypothesis, not measured evidence.",
+  "masks": {
+    "0": "Original force-inlined role helpers",
+    "1": "No-inline lender helper",
+    "2": "No-inline permanent scheduler helper",
+    "3": "Both"
+  },
+  "diagnostic": "CPU-only previous-static-entry compilation for comparison; not a new GPU candidate.",
+  "preserved": [
+    "Original entry branch policy",
+    "Task graph and worker mapping",
+    "All tensor task source and tile shapes",
+    "All memory ordering/atomics/NVSHMEM",
+    "RuntimeConfig and TaskDesc layout",
+    "No extra GPU buffers"
+  ],
+  "selection": "Three screening processes per distinct variant, twelve fresh paired holdouts. Positive fresh interval plus independent allocation replication required for new gain.",
+  "GPU_launch": "Not yet; prioritize39positive-result replication before any new GPU study.",
+  "confirmation": {
+    "pairs": 12,
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference"
+    ],
+    "warmups": 10,
+    "measured": 30,
+    "criterion": "Positive lower descriptive95% t interval; fresh second-allocation replication required before goal completion"
+  },
+  "expected_rank_trial_checks": 6168
+}

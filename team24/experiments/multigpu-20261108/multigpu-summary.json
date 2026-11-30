@@ -1,0 +1,499 @@
+{
+  "scope": "Qwen3-8B, batch 1, four A100s on one NVLink node",
+  "cases": {
+    "short": {
+      "baseline_rank_max_gpu_ms": {
+        "mean": 60.810010528564455,
+        "min": 60.76313781738281,
+        "max": 60.834495544433594,
+        "sd": 0.030186041448346308,
+        "values": [
+          60.823585510253906,
+          60.79673767089844,
+          60.832096099853516,
+          60.834495544433594,
+          60.76313781738281
+        ]
+      },
+      "baseline_rank_gpu_ms": {
+        "0": {
+          "mean": 60.797306060791016,
+          "min": 60.74736022949219,
+          "max": 60.82441711425781,
+          "sd": 0.03367701815822145,
+          "values": [
+            60.81622314453125,
+            60.77756881713867,
+            60.820960998535156,
+            60.82441711425781,
+            60.74736022949219
+          ]
+        },
+        "1": {
+          "mean": 60.80524826049805,
+          "min": 60.755455017089844,
+          "max": 60.832096099853516,
+          "sd": 0.03068939680743162,
+          "values": [
+            60.8210563659668,
+            60.79673767089844,
+            60.832096099853516,
+            60.82089614868164,
+            60.755455017089844
+          ]
+        },
+        "2": {
+          "mean": 60.80580596923828,
+          "min": 60.76313781738281,
+          "max": 60.834495544433594,
+          "sd": 0.03290376213750662,
+          "values": [
+            60.823585510253906,
+            60.777793884277344,
+            60.83001708984375,
+            60.834495544433594,
+            60.76313781738281
+          ]
+        },
+        "3": {
+          "mean": 60.79194869995117,
+          "min": 60.74070358276367,
+          "max": 60.820735931396484,
+          "sd": 0.035277541999250074,
+          "values": [
+            60.807838439941406,
+            60.770240783691406,
+            60.820735931396484,
+            60.82022476196289,
+            60.74070358276367
+          ]
+        }
+      },
+      "profiled_rank_max_gpu_ms": {
+        "mean": 76.85504760742188,
+        "min": 74.48016357421875,
+        "max": 86.24275207519531,
+        "sd": 5.2479530945786665,
+        "values": [
+          86.24275207519531,
+          74.48844909667969,
+          74.54774475097656,
+          74.51612854003906,
+          74.48016357421875
+        ]
+      },
+      "profiled_rank_gpu_ms": {
+        "0": {
+          "mean": 76.85380554199219,
+          "min": 74.48016357421875,
+          "max": 86.24275207519531,
+          "sd": 5.248653929534774,
+          "values": [
+            86.24275207519531,
+            74.48223876953125,
+            74.54774475097656,
+            74.51612854003906,
+            74.48016357421875
+          ]
+        },
+        "1": {
+          "mean": 76.83511810302734,
+          "min": 74.47529602050781,
+          "max": 86.18816375732422,
+          "sd": 5.228548713245469,
+          "values": [
+            86.18816375732422,
+            74.48844909667969,
+            74.52877044677734,
+            74.49491119384766,
+            74.47529602050781
+          ]
+        },
+        "2": {
+          "mean": 76.84531097412109,
+          "min": 74.47561645507812,
+          "max": 86.23900604248047,
+          "sd": 5.251272305988526,
+          "values": [
+            86.23900604248047,
+            74.47932434082031,
+            74.52102661132812,
+            74.51158142089844,
+            74.47561645507812
+          ]
+        },
+        "3": {
+          "mean": 76.81768951416015,
+          "min": 74.44764709472656,
+          "max": 86.1764144897461,
+          "sd": 5.231752541921587,
+          "values": [
+            86.1764144897461,
+            74.45833587646484,
+            74.51331329345703,
+            74.49273681640625,
+            74.44764709472656
+          ]
+        }
+      },
+      "trace_means_by_rank": {
+        "0": {
+          "graph_executions": 7,
+          "actor_span_ms": 76.7172096,
+          "task_work_bound_ms": 32.391870866666665,
+          "span_minus_work_bound_ms": 44.32533873333333,
+          "queue_load_ms_per_worker": 0.7374680666666666,
+          "dependency_poll_ms_per_worker": 35.269819866666666,
+          "block_barrier_ms_per_worker": 0.6659964666666667,
+          "completion_signal_ms_per_worker": 1.987426,
+          "compute_ms_per_worker": 24.565115266666666,
+          "communication_task_ms_per_worker": 7.8267556,
+          "other_ms_per_worker": 5.6646283333333285
+        },
+        "1": {
+          "graph_executions": 7,
+          "actor_span_ms": 76.6988544,
+          "task_work_bound_ms": 31.058706933333333,
+          "span_minus_work_bound_ms": 45.64014746666667,
+          "queue_load_ms_per_worker": 0.6963036666666667,
+          "dependency_poll_ms_per_worker": 37.01874153333333,
+          "block_barrier_ms_per_worker": 0.6432474666666667,
+          "completion_signal_ms_per_worker": 1.9209951333333333,
+          "compute_ms_per_worker": 23.7045956,
+          "communication_task_ms_per_worker": 7.354111333333334,
+          "other_ms_per_worker": 5.360859666666667
+        },
+        "2": {
+          "graph_executions": 7,
+          "actor_span_ms": 76.7112256,
+          "task_work_bound_ms": 31.648068066666667,
+          "span_minus_work_bound_ms": 45.06315753333333,
+          "queue_load_ms_per_worker": 0.7259218,
+          "dependency_poll_ms_per_worker": 35.90200506666667,
+          "block_barrier_ms_per_worker": 0.6759374666666667,
+          "completion_signal_ms_per_worker": 2.0135253333333334,
+          "compute_ms_per_worker": 24.05250613333333,
+          "communication_task_ms_per_worker": 7.595561933333333,
+          "other_ms_per_worker": 5.745767866666668
+        },
+        "3": {
+          "graph_executions": 7,
+          "actor_span_ms": 76.6890624,
+          "task_work_bound_ms": 30.93361373333333,
+          "span_minus_work_bound_ms": 45.755448666666666,
+          "queue_load_ms_per_worker": 0.6867843333333333,
+          "dependency_poll_ms_per_worker": 37.07610293333333,
+          "block_barrier_ms_per_worker": 0.6391966,
+          "completion_signal_ms_per_worker": 1.9098911333333333,
+          "compute_ms_per_worker": 23.683766933333334,
+          "communication_task_ms_per_worker": 7.2498468,
+          "other_ms_per_worker": 5.44347366666666
+        }
+      },
+      "task_work_bound_all_384_workers_ms": {
+        "mean": 31.5080649,
+        "min": 31.271471,
+        "max": 32.404826,
+        "sd": 0.5014476564082236,
+        "values": [
+          32.404826,
+          31.2778835,
+          31.282716,
+          31.303428,
+          31.271471
+        ]
+      },
+      "task_work_bound_max_rank_ms": {
+        "mean": 32.47460853333333,
+        "min": 32.090266666666665,
+        "max": 33.89618333333333,
+        "sd": 0.7951165566516921,
+        "values": [
+          33.89618333333333,
+          32.09898866666667,
+          32.155876,
+          32.131728,
+          32.090266666666665
+        ]
+      },
+      "one_gpu_control_baseline_gpu_ms": {
+        "mean": 98.38738098144532,
+        "sd": 0.018978671655320706,
+        "min": 98.37245178222656,
+        "max": 98.41923522949219,
+        "values": [
+          98.39008331298828,
+          98.37884521484375,
+          98.41923522949219,
+          98.37628936767578,
+          98.37245178222656
+        ]
+      },
+      "one_gpu_control_profiled_gpu_ms": {
+        "mean": 107.28014831542968,
+        "sd": 0.02101461680202637,
+        "min": 107.25753784179688,
+        "max": 107.31417846679688,
+        "values": [
+          107.28092956542969,
+          107.25753784179688,
+          107.27072143554688,
+          107.31417846679688,
+          107.27737426757812
+        ]
+      },
+      "one_to_four_baseline_latency_ratio": 1.6179471130864143
+    },
+    "long": {
+      "baseline_rank_max_gpu_ms": {
+        "mean": 155.40801391601562,
+        "min": 155.36349487304688,
+        "max": 155.46377563476562,
+        "sd": 0.04159169253497215,
+        "values": [
+          155.39117431640625,
+          155.46377563476562,
+          155.38316345214844,
+          155.36349487304688,
+          155.43846130371094
+        ]
+      },
+      "baseline_rank_gpu_ms": {
+        "0": {
+          "mean": 155.40801391601562,
+          "min": 155.36349487304688,
+          "max": 155.46377563476562,
+          "sd": 0.04159169253497215,
+          "values": [
+            155.39117431640625,
+            155.46377563476562,
+            155.38316345214844,
+            155.36349487304688,
+            155.43846130371094
+          ]
+        },
+        "1": {
+          "mean": 155.39443969726562,
+          "min": 155.35690307617188,
+          "max": 155.44915771484375,
+          "sd": 0.04252149940731559,
+          "values": [
+            155.37759399414062,
+            155.44915771484375,
+            155.35690307617188,
+            155.3585968017578,
+            155.42994689941406
+          ]
+        },
+        "2": {
+          "mean": 155.39874267578125,
+          "min": 155.3544921875,
+          "max": 155.45126342773438,
+          "sd": 0.041779764017476365,
+          "values": [
+            155.38339233398438,
+            155.45126342773438,
+            155.37062072753906,
+            155.3544921875,
+            155.43394470214844
+          ]
+        },
+        "3": {
+          "mean": 155.38375854492188,
+          "min": 155.33558654785156,
+          "max": 155.45114135742188,
+          "sd": 0.05072216002662598,
+          "values": [
+            155.3606719970703,
+            155.45114135742188,
+            155.34768676757812,
+            155.33558654785156,
+            155.4237060546875
+          ]
+        }
+      },
+      "profiled_rank_max_gpu_ms": {
+        "mean": 189.41004333496093,
+        "min": 189.3209991455078,
+        "max": 189.49407958984375,
+        "sd": 0.06456782563959745,
+        "values": [
+          189.3209991455078,
+          189.4138946533203,
+          189.49407958984375,
+          189.43951416015625,
+          189.38172912597656
+        ]
+      },
+      "profiled_rank_gpu_ms": {
+        "0": {
+          "mean": 189.37953186035156,
+          "min": 189.28160095214844,
+          "max": 189.48495483398438,
+          "sd": 0.0827470392770486,
+          "values": [
+            189.31971740722656,
+            189.28160095214844,
+            189.48495483398438,
+            189.43516540527344,
+            189.376220703125
+          ]
+        },
+        "1": {
+          "mean": 189.40848083496093,
+          "min": 189.3131866455078,
+          "max": 189.49407958984375,
+          "sd": 0.06729814264990326,
+          "values": [
+            189.3131866455078,
+            189.4138946533203,
+            189.49407958984375,
+            189.43951416015625,
+            189.38172912597656
+          ]
+        },
+        "2": {
+          "mean": 189.38115844726562,
+          "min": 189.2775115966797,
+          "max": 189.49314880371094,
+          "sd": 0.08619600505908484,
+          "values": [
+            189.3209991455078,
+            189.2775115966797,
+            189.49314880371094,
+            189.4342041015625,
+            189.3799285888672
+          ]
+        },
+        "3": {
+          "mean": 189.36971130371094,
+          "min": 189.27545166015625,
+          "max": 189.4864044189453,
+          "sd": 0.08265047476505244,
+          "values": [
+            189.31382751464844,
+            189.27545166015625,
+            189.4864044189453,
+            189.41030883789062,
+            189.36256408691406
+          ]
+        }
+      },
+      "trace_means_by_rank": {
+        "0": {
+          "graph_executions": 17,
+          "actor_span_ms": 189.2443904,
+          "task_work_bound_ms": 79.7741502,
+          "span_minus_work_bound_ms": 109.47024019999999,
+          "queue_load_ms_per_worker": 1.6333742666666666,
+          "dependency_poll_ms_per_worker": 88.6634062,
+          "block_barrier_ms_per_worker": 1.5544591333333333,
+          "completion_signal_ms_per_worker": 4.647275333333333,
+          "compute_ms_per_worker": 59.966461599999995,
+          "communication_task_ms_per_worker": 19.8076886,
+          "other_ms_per_worker": 12.971725266666652
+        },
+        "1": {
+          "graph_executions": 17,
+          "actor_span_ms": 189.24842239999998,
+          "task_work_bound_ms": 77.2017366,
+          "span_minus_work_bound_ms": 112.04668579999999,
+          "queue_load_ms_per_worker": 1.6595348666666667,
+          "dependency_poll_ms_per_worker": 91.18851513333333,
+          "block_barrier_ms_per_worker": 1.5514249333333334,
+          "completion_signal_ms_per_worker": 4.643399799999999,
+          "compute_ms_per_worker": 58.14869293333333,
+          "communication_task_ms_per_worker": 19.053043666666667,
+          "other_ms_per_worker": 13.003811066666662
+        },
+        "2": {
+          "graph_executions": 17,
+          "actor_span_ms": 189.25095679999998,
+          "task_work_bound_ms": 77.60207946666667,
+          "span_minus_work_bound_ms": 111.64887733333333,
+          "queue_load_ms_per_worker": 1.6476341333333333,
+          "dependency_poll_ms_per_worker": 90.83450413333334,
+          "block_barrier_ms_per_worker": 1.5515980666666667,
+          "completion_signal_ms_per_worker": 4.6414988,
+          "compute_ms_per_worker": 58.31739786666667,
+          "communication_task_ms_per_worker": 19.2846816,
+          "other_ms_per_worker": 12.9736422
+        },
+        "3": {
+          "graph_executions": 17,
+          "actor_span_ms": 189.2365952,
+          "task_work_bound_ms": 76.9882852,
+          "span_minus_work_bound_ms": 112.24831,
+          "queue_load_ms_per_worker": 1.6479041333333333,
+          "dependency_poll_ms_per_worker": 91.42664880000001,
+          "block_barrier_ms_per_worker": 1.5517299333333332,
+          "completion_signal_ms_per_worker": 4.638692266666666,
+          "compute_ms_per_worker": 58.02620653333334,
+          "communication_task_ms_per_worker": 18.962078666666667,
+          "other_ms_per_worker": 12.983334866666667
+        }
+      },
+      "task_work_bound_all_384_workers_ms": {
+        "mean": 77.89156286666666,
+        "min": 77.87811466666666,
+        "max": 77.90121016666667,
+        "sd": 0.010795982702014909,
+        "values": [
+          77.89549258333334,
+          77.88209533333333,
+          77.90121016666667,
+          77.90090158333334,
+          77.87811466666666
+        ]
+      },
+      "task_work_bound_max_rank_ms": {
+        "mean": 79.7741502,
+        "min": 79.70126133333333,
+        "max": 79.84132733333334,
+        "sd": 0.05214414225735868,
+        "values": [
+          79.75678433333333,
+          79.70126133333333,
+          79.84132733333334,
+          79.80122333333333,
+          79.77015466666666
+        ]
+      },
+      "one_gpu_control_baseline_gpu_ms": {
+        "mean": 247.02033386230468,
+        "sd": 0.7716909997722077,
+        "min": 246.6444549560547,
+        "max": 248.39987182617188,
+        "values": [
+          248.39987182617188,
+          246.66668701171875,
+          246.72076416015625,
+          246.6444549560547,
+          246.66989135742188
+        ]
+      },
+      "one_gpu_control_profiled_gpu_ms": {
+        "mean": 268.4683471679688,
+        "sd": 0.02436137617980088,
+        "min": 268.4363098144531,
+        "max": 268.50335693359375,
+        "values": [
+          268.4363098144531,
+          268.45867919921875,
+          268.50335693359375,
+          268.4734191894531,
+          268.469970703125
+        ]
+      },
+      "one_to_four_baseline_latency_ratio": 1.5894954683340685
+    }
+  },
+  "limitations": [
+    "Matching one-GPU controls use the same CUDA 12.9 / GCC 13 / OpenMPI 5 / NVSHMEM 3.5.21 installation. One GPU uses split worker/scheduler kernels, four GPUs use the combined NVSHMEM kernel. Earlier November 5 controls used CUDA 12.4 and remain a separate dataset.",
+    "GPU clocks are not assumed synchronized. Actor spans and work bounds are rank-local.",
+    "No multi-GPU critical-path bound or causal scheduler-overhead attribution has been established.",
+    "Communication-task durations include device-initiated communication and any waiting inside the task.",
+    "For this captured A100 path, put, quiet and remote signal execute inside task301. Local task107 reduction calls quiet and arithmetic inside the compute timer. Polling is separate. No pure wire-time or causal communication-wait estimate is established."
+  ],
+  "validated_output_comparison": "Both GPU counts, both modes, all ranks and all trials match the three generated token IDs per prompt. This is not full numerical validation."
+}

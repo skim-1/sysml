@@ -1,0 +1,8 @@
+{
+  "actual_paths_checked": 5,
+  "synthetic_global_dag": "passed",
+  "backward_zero_slack": "passed",
+  "duration_sensitivity_monotonicity": "passed",
+  "selected_examples": 4,
+  "timestamp_subtraction_across_gpus": false
+}

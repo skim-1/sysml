@@ -1,0 +1,7 @@
+{
+  "untraced_processes": 19,
+  "nsight_processes": 9,
+  "fresh_pairs": 6,
+  "measured_confirmation_invocations": 360,
+  "planned_bare_and_nsight_runs_completed": true
+}

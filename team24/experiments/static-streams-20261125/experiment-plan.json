@@ -1,0 +1,44 @@
+{
+  "status": "CPU/CUDApreflights and source audit pass;GPU protocol prepared,not launched.",
+  "modes": {
+    "0": "Original rotating-root FIFO",
+    "1": "Stable-root FIFO control, original scheduler queues",
+    "2": "Stable-root task streams read task IDs directly, original counter/dependency/math protocol"
+  },
+  "scope": "Exact audited29948task TP4 graph,100workers/8scheduler launchslots,oneoffline request; CUDAgraph launch shape and RuntimeConfig layout unchanged.",
+  "safety": [
+    "Each worker drains its own epoch before next-root/stop admission; do not treat END as all-task fence.",
+    "ROOT is reacquired after observing STOP so a stale early ROOT read cannot omit already-published epochs.",
+    "Existing local/system acquire operations,local-reduction guard,remote NVSHMEM waits,task execution and completion increments preserved.",
+    "Global scheduler producer cursor reused as stop epoch only in mode2,where no scheduler runs or consumes/publishes events. Prepare kernel resets it each invocation.",
+    "No new buffer allocation or RuntimeConfig fields; existing shared cursors privately aliased.",
+    "Original physical108block grid retained;eightscheduler slots return in mode2.",
+    "Mode2 queue/load marker currently includes epoch admission and batch preparation; do not interpret it as pure descriptor queue dwell."
+  ],
+  "validation_required": [
+    "CPUportablehelper taskcoverage pass; fullcontrol replay includes root and logicaltermination; these are not numericalGPUproofs.",
+    "Full CUDApreflight and sourcehash audit",
+    "Correctness versus incumbent for every warmup/measured invocation onfourGPUs",
+    "Stable-root-only control to separate assignment change from queue removal",
+    "All17iterations/alltaskexecutions and expected perworker order; safe completion and no counter overrun",
+    "Fresh paired uninstrumented comparisons and independent allocation replication before any gain claim"
+  ],
+  "control_placement": "Synthetic first root onworker0, then worker37 because ENDproducerworker45 routes to scheduler11; complete17-epoch stable-root queue replay matches.",
+  "protocol": {
+    "candidates": [
+      "stable:1",
+      "stream:2"
+    ],
+    "screening": "Three separate process medians per variant;selectlowestmean;exclude these from confirmation.",
+    "confirmation": "12fresh counterbalanced process pairs vs exact cached incumbent;retain all valid observations.",
+    "bare_processes": 35,
+    "profile_cases": [
+      "profile-reference",
+      "profile-stable",
+      "profile-candidate"
+    ],
+    "expected_rank_trial_checks": 5732,
+    "independent_replication": "Only if first completed result positive;49newallocation,exactcachedlibraries,12reversedpairs,4000checks.",
+    "launch_order": "Onlyafter52negativeandcomplete/released;positive52requires53replicationfirst."
+  }
+}

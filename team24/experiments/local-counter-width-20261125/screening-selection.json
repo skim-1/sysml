@@ -1,0 +1,15 @@
+{
+  "selected": "compile-narrow",
+  "candidates": [
+    {
+      "candidate": "compile-narrow",
+      "process_medians_ms": [
+        152.85482788085938,
+        152.85294342041016,
+        154.24124908447266
+      ],
+      "mean_process_median_ms": 153.31634012858072
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

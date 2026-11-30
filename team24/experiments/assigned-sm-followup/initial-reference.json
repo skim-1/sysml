@@ -1,0 +1,21 @@
+{
+  "recorded_span_ms": 105.168864,
+  "work_bound_ms": 68.104711,
+  "critical_path_bound_ms": 97.015616,
+  "span_minus_tighter_bound_ms": 8.153248,
+  "definite_coexistence_runs": {
+    "count": 1535,
+    "median_ns": 1888,
+    "max_ns": 17600,
+    "total_ns": 5765280
+  },
+  "guaranteed_backlog_with_definitely_blocked_workers": {
+    "elapsed_with_ready_backlog_and_dependency_wait_ns": 5765280,
+    "dependency_wait_worker_ns_with_ready_backlog": 288843328,
+    "elapsed_with_ready_backlog_and_queue_phase_ns": 1738496,
+    "potential_pairing_worker_ns": 66864672,
+    "max_ready_backlog": 96
+  },
+  "units": "Coexistence is union elapsed wall time. Other readiness overlap fields explicitly named worker_ns are worker-time.",
+  "source_evidence_url": "https://drive.google.com/file/d/1RXVjSyUD8JH1oOLA0zsqR0iSen92O5V7/view"
+}

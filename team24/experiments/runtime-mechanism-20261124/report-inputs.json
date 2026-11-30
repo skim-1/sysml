@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-11-24T16:11:39.910214-05:00",
+  "sha256": {
+    "README.md": "7741b9d06bf2b22cbd3f798245ece10d4a48d024be06a0cde3a9e567b63c6b83",
+    "write-report.py": "12c2a944af5ed616591973b6a9d006c45687cf90dfad4f80f7c817d7b7eba01b",
+    "plot-timelines.py": "1fbfb00a9e45aa399e970d3666d312879555f8738298101770677fceb2ec7a99",
+    "holdout-summary.json": "3c7d301f8ff6fcb5dc49ceb9240769fea6ac7a93ac38fde614cc0044d81be84e",
+    "runtime-config-validation.json": "92e60b3327458c31a4eb5cdbcfb32507d98d5aed23de842354fe2f6ccf743c63",
+    "source-sha256.json": "441489e08b4b52f1e0b447bf312b2f6015798eaec48e35c014dd9fd824156179",
+    "profile-accounting.json": "278f57a603dad81782ac51c29b8244861c0804772f447f74cf9be1bc5adafcc0",
+    "wait-causes-and-global-bounds.json": "476c178adc42811d0d8b252970636ca339e20f916a6472f45bf3de82dfa9c552",
+    "profile-ownership-validation.json": "393c7290ef6f148ce6f7bd16d28efc007a74bd70a2c812f6d7be80a387d11950",
+    "nsight-mechanism.json": "6ac26b6524b6b4ad576b856bdaff4284fe67b93654f9a48b851d9d0ad00a25be"
+  }
+}

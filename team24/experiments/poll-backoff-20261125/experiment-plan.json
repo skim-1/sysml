@@ -1,0 +1,23 @@
+{
+  "scope": "Same four-A100 long-prompt workload. Only sleeps after failed ordinary local dependency checks change. No GPU allocation/layout/math/tiling/FIFO changes.",
+  "modes": {
+    "0": "Original10ns sleep after each read including success",
+    "1": "No failed-check sleep; original successful10ns sleep retained",
+    "2": "50ns failed sleep; original successful10ns sleep retained",
+    "3": "200ns failed sleep; original successful10ns sleep retained",
+    "4": "Progress reset to10ns, stagnant reads double up to200ns; original successful10ns sleep retained"
+  },
+  "preserved": [
+    "Every original acquire load and scope",
+    "Original successful-check sleep",
+    "Local-reduction guard loop",
+    "Remote NVSHMEM signal/wait operations",
+    "CTA barriers and counters",
+    "All task math, graph and worker mapping"
+  ],
+  "hypothesis": "Waiting workers repeatedly issue acquire loads. Changing their failed-check cadence may trade detection delay for less polling interference. Existing traces show long local waits but do not establish request contention or a speedup.",
+  "validation": "Actual CPU/CUDA helper tested for delay progression/reset/cap; scope/cache guards; full-model CUDA preflight then numerical snapshots and compiled mode/initial/cap witnesses.",
+  "selection": "3screens per distinct variant;12freshpairedholdouts;positiveindependentallocationreplication required for new gain.",
+  "expected_rank_trial_checks": 6648,
+  "GPU_launch": "Not yet; prioritize42and any positive-result replication."
+}

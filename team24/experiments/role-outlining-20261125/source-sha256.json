@@ -1,0 +1,875 @@
+{
+  "source": {
+    "demo/qwen3/demo.py": "fe13f87e46b83d6831e24d64d33dce5fb4de2e22f04ec5c45851112c02c63070",
+    "demo/qwen3/assigned_sm_adapter.py": "76914a295d95bdfb81bb99faf72ce8dcb848d01bc00081cc37f6d9aa8f39d8f3",
+    "include/mirage/persistent_kernel/persistent_kernel.cuh": "86e7ec70a2f778a8af303874ff5808cca75f94daedc8570affdcbceccce9173e",
+    "include/mirage/persistent_kernel/runtime_header.h": "72c989a4d9ab27cef12d61be83dc2987da00ba75b7e5f4e4a6deccd660168484",
+    "include/mirage/persistent_kernel/dynamic_roles.cuh": "c5e545cabec0bbb0c01c1eb8f47a5745bbedb6267d911df44c3687ac5b88f78c",
+    "include/mirage/persistent_kernel/mpk_atoms.cuh": "aefad1c4112b36a613e5a12d8933b79f6edfbbeb92c91bf710970d5c6de1636d",
+    "include/mirage/persistent_kernel/queue_policy.h": "a480fdf4584d8333a16caa1e68d050859eeb1ecab5fb4179d637c9baedcaa988",
+    "include/mirage/persistent_kernel/profiler.h": "4cd67b6c11bd8d409f158686cf9b5887513177bb712697a522678671b695bedf",
+    "include/mirage/persistent_kernel/assigned_sm_hooks.cuh": "b9675297dcfc6456c94fb1a10221f57287d926c28599a07a47619d4fdd4dafab",
+    "python/mirage/mpk/persistent_kernel.py": "e018790e7f710acb9d9fd292442cd27103bd5703cb38de415fc1b037c00eff3e",
+    "python/mirage/mpk/profiler_persistent.py": "6e9d6928a82efbcc28d8ec778c513564616e8090e6bf585019013a0ad5d97082",
+    "python/mirage/mpk/dispatch_order.py": "053d1b8a56f5fa1e02699192f46838407cf02ae484d6f0085c243fa15479e5bf",
+    "python/mirage/_cython/core.pyx": "2b43d73efd15384185fab838c6cafb7fd50bf56f55a5adba48cfe06efddd82af",
+    "include/mirage/persistent_kernel/unified_lending.cuh": "2ba698ed03c00a06a0c8b87677454d0ba5989cb06a5a124e6a47e9a1adfb2949",
+    "include/mirage/persistent_kernel/chunked_lending.cuh": "dede6a21608e65aad178cfbac2f84dcba75c1a9be9dcdd7bbe3a3b9836b677ce",
+    "include/mirage/persistent_kernel/queue_ring_index.h": "f194283c16f68ec28487a96cf90c2597f09f975fc5189908021be42e6c8a9b85",
+    "include/mirage/persistent_kernel/single_store_proof.h": "31ccc4137c483952cb2c9618df485ae685d7b8a9b5686c9dce42c6e5f8bd4bff"
+  },
+  "drivers": {
+    "executed-driver.sh": "8e963158c772205e5493dae818309eb9a18b39d879aed856742637d20178be83",
+    "run-study.sh": "8e963158c772205e5493dae818309eb9a18b39d879aed856742637d20178be83",
+    "execution-context.json": "08e36e1609cd1af4d19be49b516345e6378536ffb1abc6f03dda478bc5d3f7bd",
+    "experiment-plan.json": "214410c51d84ab4de990734f8b6b2654d2d6da6f4d7415f908d06a7b06ca26d8",
+    "run-allocation.sh": "9f67ef651c8b451a6a80227a070f54a8aca67af3dbe783d535af543fd830b31f"
+  },
+  "libraries": [
+    {
+      "case": "compile-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b195788e247043dbf1971fbd72f0df9b641d58122962f558f7cc6be9d7227039"
+    },
+    {
+      "case": "compile-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6fe6b4ac0a5714b4425b0fb47952bb3bde8602e962936100197ffc7b01a31b7a"
+    },
+    {
+      "case": "compile-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ae34ca4f878a9dc26e599eb22ea19e3e82c0c56a028f4feb93dee57d522a7a02"
+    },
+    {
+      "case": "compile-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a7b01702579c625b0c88e2e1d4863b4381534dab827f0f225cab961650a38f1e"
+    },
+    {
+      "case": "compile-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "9dc853f4ac3549b407678570620b240f47efb6118111a693ec6c51d86f65b1fa"
+    },
+    {
+      "case": "compile-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "9efd02ce92ed35c93828b51e0b7fabd5fd8382d7f7551200f26dd60708af25d1"
+    },
+    {
+      "case": "compile-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "957ac270c03b75f4ffb252409e8f7bfea0f01a0e8a4d84a25e989ca6d9ac7526"
+    },
+    {
+      "case": "compile-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e09ff04fb8568bad546e58ce8a67859aa503dcdcffcbf88e077e7f06b11e9cb"
+    },
+    {
+      "case": "compile-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "0d10eddb3ac12b57a7ac3ac15ecc20a022c8daed6ccab5e37e279389015e72ad"
+    },
+    {
+      "case": "compile-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d42ee61c3e05778d6340716efc02e2409888f54ac915a0227959abe75b6c593d"
+    },
+    {
+      "case": "compile-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "815d40b0eb22aec69340193a79721b2f2eda6b9407af4b98d8699c640a2d51bf"
+    },
+    {
+      "case": "compile-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "993acca904b158ecc4d6e4b1d9e347ea66609c7efe2d53531f60912410f181bd"
+    },
+    {
+      "case": "compile-parent",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "compile-parent",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "compile-parent",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "compile-parent",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "compile-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "compile-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "compile-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "compile-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "mechanism-1-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "9dc853f4ac3549b407678570620b240f47efb6118111a693ec6c51d86f65b1fa"
+    },
+    {
+      "case": "mechanism-1-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "9efd02ce92ed35c93828b51e0b7fabd5fd8382d7f7551200f26dd60708af25d1"
+    },
+    {
+      "case": "mechanism-1-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "957ac270c03b75f4ffb252409e8f7bfea0f01a0e8a4d84a25e989ca6d9ac7526"
+    },
+    {
+      "case": "mechanism-1-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e09ff04fb8568bad546e58ce8a67859aa503dcdcffcbf88e077e7f06b11e9cb"
+    },
+    {
+      "case": "mechanism-2-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "0d10eddb3ac12b57a7ac3ac15ecc20a022c8daed6ccab5e37e279389015e72ad"
+    },
+    {
+      "case": "mechanism-2-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d42ee61c3e05778d6340716efc02e2409888f54ac915a0227959abe75b6c593d"
+    },
+    {
+      "case": "mechanism-2-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "815d40b0eb22aec69340193a79721b2f2eda6b9407af4b98d8699c640a2d51bf"
+    },
+    {
+      "case": "mechanism-2-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "993acca904b158ecc4d6e4b1d9e347ea66609c7efe2d53531f60912410f181bd"
+    },
+    {
+      "case": "mechanism-3-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "mechanism-3-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "mechanism-3-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "mechanism-3-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "mechanism-4-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b195788e247043dbf1971fbd72f0df9b641d58122962f558f7cc6be9d7227039"
+    },
+    {
+      "case": "mechanism-4-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6fe6b4ac0a5714b4425b0fb47952bb3bde8602e962936100197ffc7b01a31b7a"
+    },
+    {
+      "case": "mechanism-4-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ae34ca4f878a9dc26e599eb22ea19e3e82c0c56a028f4feb93dee57d522a7a02"
+    },
+    {
+      "case": "mechanism-4-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a7b01702579c625b0c88e2e1d4863b4381534dab827f0f225cab961650a38f1e"
+    },
+    {
+      "case": "mechanism-5-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b195788e247043dbf1971fbd72f0df9b641d58122962f558f7cc6be9d7227039"
+    },
+    {
+      "case": "mechanism-5-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6fe6b4ac0a5714b4425b0fb47952bb3bde8602e962936100197ffc7b01a31b7a"
+    },
+    {
+      "case": "mechanism-5-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ae34ca4f878a9dc26e599eb22ea19e3e82c0c56a028f4feb93dee57d522a7a02"
+    },
+    {
+      "case": "mechanism-5-both",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-both/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a7b01702579c625b0c88e2e1d4863b4381534dab827f0f225cab961650a38f1e"
+    },
+    {
+      "case": "mechanism-6-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "mechanism-6-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "mechanism-6-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "mechanism-6-scheduler",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "mechanism-7-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "0d10eddb3ac12b57a7ac3ac15ecc20a022c8daed6ccab5e37e279389015e72ad"
+    },
+    {
+      "case": "mechanism-7-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d42ee61c3e05778d6340716efc02e2409888f54ac915a0227959abe75b6c593d"
+    },
+    {
+      "case": "mechanism-7-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "815d40b0eb22aec69340193a79721b2f2eda6b9407af4b98d8699c640a2d51bf"
+    },
+    {
+      "case": "mechanism-7-lender",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-lender/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "993acca904b158ecc4d6e4b1d9e347ea66609c7efe2d53531f60912410f181bd"
+    },
+    {
+      "case": "mechanism-8-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "9dc853f4ac3549b407678570620b240f47efb6118111a693ec6c51d86f65b1fa"
+    },
+    {
+      "case": "mechanism-8-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "9efd02ce92ed35c93828b51e0b7fabd5fd8382d7f7551200f26dd60708af25d1"
+    },
+    {
+      "case": "mechanism-8-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "957ac270c03b75f4ffb252409e8f7bfea0f01a0e8a4d84a25e989ca6d9ac7526"
+    },
+    {
+      "case": "mechanism-8-control",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-control/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e09ff04fb8568bad546e58ce8a67859aa503dcdcffcbf88e077e7f06b11e9cb"
+    },
+    {
+      "case": "profile-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "7e629ae605fd61da7d1f1a5144550327c2bed514f2442c03516a050ddbcd322d"
+    },
+    {
+      "case": "profile-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "c075d1f5453a24738ca55d784564c54b8187224eda84b6ad7b8ede25c8eb7a79"
+    },
+    {
+      "case": "profile-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "c42552f5b782b3b4201e5355941e17b57c27a143a35b7a852732074248a999e4"
+    },
+    {
+      "case": "profile-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "7ae202df1a8948b8542538278a22934f37dbae69b6894c1a4320d623a8ec3015"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/zero-split-confirmation-20261123-28/profile-candidate/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b97c0f4b7c1628d28a22fc5ae2fc0d5e9de860a9d1e96d7e136964980e9f389e"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/zero-split-confirmation-20261123-28/profile-candidate/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "76bea5413947c14dc717a9a089302b0fee1315026eb769e0104413ab03256395"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/zero-split-confirmation-20261123-28/profile-candidate/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3b2e8f63f9925d839196aa6acb9ec65211075a5fc0bdc19e058d16f59a46de59"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/zero-split-confirmation-20261123-28/profile-candidate/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "09f3e5f21cd0fe7e7bd5064193abc27f1decb110b7864b1db9cdb3ba15755acf"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-10-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-10-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-10-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-10-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-11-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-11-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-11-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-11-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-13-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-13-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-13-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-13-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-14-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-14-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-14-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-14-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-15-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-15-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-15-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-15-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-16-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-16-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-16-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-16-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-17-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-17-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-17-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-17-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-18-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-18-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-18-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-18-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-19-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-19-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-19-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-19-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-2-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-2-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-2-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-2-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-20-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-20-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-20-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-20-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-21-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-21-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-21-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-21-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-22-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-22-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-22-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-22-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-23-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-23-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-23-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-23-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-24-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-24-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-24-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-24-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-3-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-3-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-3-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-3-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-4-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-4-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-4-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-4-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-5-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-5-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-5-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-5-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-6-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-6-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-6-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-6-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-7-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4e658e53ccfced065e946c5838619d5532a77c0b21b8d417ef0f64b7f0b60368"
+    },
+    {
+      "case": "repeat-7-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "746190f2222b28cb8df7891ae9238aba3953836bbb3f8b4cef3e7ca3fa2520d4"
+    },
+    {
+      "case": "repeat-7-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d2c286d679de0a9fb1d3f24822b0750c3c8faef8349b736faf9636f52e5ce88f"
+    },
+    {
+      "case": "repeat-7-candidate",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/compile-scheduler/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "73be4db0539534fb3a15168a97eb24276a785485a81ca9c44fabd161080a4c2b"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-9-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-9-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-9-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-9-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    }
+  ],
+  "raw_assigned_profiler_csv": [
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/assigned.rank0.trial-00.csv",
+      "bytes": 201565777,
+      "sha256": "feec4c005853af9f90e47a7b7a1b0f1adf12917e6e600a4cc4c0439ac7660947"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/assigned.rank1.trial-00.csv",
+      "bytes": 201573745,
+      "sha256": "c5add8138f6879ac5d99315e8f218322e979418be27f4b2e9973c39c2fc1a460"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/assigned.rank2.trial-00.csv",
+      "bytes": 201583199,
+      "sha256": "c96f0bc976f3b8be293781c0ab3709c336dfc33fe81cc3aaee71aa36280aa1ff"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-candidate/assigned.rank3.trial-00.csv",
+      "bytes": 201573353,
+      "sha256": "fd866558e962021147b836b84af817ffeb5328e3b0742d2ea0101a90dd0e6d80"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-reference/assigned.rank0.trial-00.csv",
+      "bytes": 201587376,
+      "sha256": "7427f715c7318bdd85896cba31e82bd5fec4b2a0764d7389e034d645de6bc5a5"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-reference/assigned.rank1.trial-00.csv",
+      "bytes": 201601176,
+      "sha256": "9859fc7d68a65f3bcad37f530a196ddd6bff0044690d334e7bb65c485d913ed2"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-reference/assigned.rank2.trial-00.csv",
+      "bytes": 201597605,
+      "sha256": "ee2827cb892ce4f7fc7ffe02994335c96482b197ecd9b0250adfb490b414d0d3"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/role-outlining-20261125-42/profile-reference/assigned.rank3.trial-00.csv",
+      "bytes": 201600206,
+      "sha256": "0729badf908af1a9335ccd74c8f4e359f5768cbe20e6e93df9e0689b4d7e8ce0"
+    }
+  ],
+  "nsight_reports": [],
+  "assigned_profiler_commit": "71fb1c1629ded75ada34422951f264aa2f3a0832",
+  "assigned_profiler_git_status": ""
+}

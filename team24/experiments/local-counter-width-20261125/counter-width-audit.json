@@ -1,0 +1,53 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/trigger-metadata-20261125-34/compile-control/compiled",
+  "mixed_width_writer_keys": [],
+  "local_read_keys_with_wrong_or_absent_writer_class": [],
+  "remote_read_keys_with_wrong_or_absent_writer_class": [],
+  "local_reduction_guard_keys": 18432,
+  "ranks": [
+    {
+      "rank": 0,
+      "local_writer_events": 6729,
+      "remote_writer_events": 4608,
+      "maximum_local_triggers": 100,
+      "epoch_bound": 119,
+      "maximum_local_count_bound": 11900,
+      "fits_uint32": true
+    },
+    {
+      "rank": 1,
+      "local_writer_events": 6729,
+      "remote_writer_events": 4608,
+      "maximum_local_triggers": 100,
+      "epoch_bound": 119,
+      "maximum_local_count_bound": 11900,
+      "fits_uint32": true
+    },
+    {
+      "rank": 2,
+      "local_writer_events": 6729,
+      "remote_writer_events": 4608,
+      "maximum_local_triggers": 100,
+      "epoch_bound": 119,
+      "maximum_local_count_bound": 11900,
+      "fits_uint32": true
+    },
+    {
+      "rank": 3,
+      "local_writer_events": 6729,
+      "remote_writer_events": 4608,
+      "maximum_local_triggers": 100,
+      "epoch_bound": 119,
+      "maximum_local_count_bound": 11900,
+      "fits_uint32": true
+    }
+  ],
+  "prerequisites_pass": true,
+  "limits": [
+    "This audits graph identities and a119epoch bound only,not all runtime accesssites or PTX memoryordering.",
+    "A futureimplementation mustchange EVERYconcurrent localcounter load and atomic update to32bits together;64-bitremoteNVSHMEM and32-bitlocalupdates mustnever overlap one physical counter.",
+    "Physical slots canremain64bits with upperhalfzeroed before persistentexecution,and64-bitdiagnosticcopies onlyafter execution finishes.",
+    "Hostguard mustverify the epoch/trigger bound for everyactualgraph;no wraparound assumptions from this example alone.",
+    "NoGPUimplementation or speedup measurement exists."
+  ]
+}

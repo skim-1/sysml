@@ -1,0 +1,55 @@
+{
+  "scope": "Same long-prompt four-A100 workload and incumbent as studies34/36; only runtime configuration parameter storage changes.",
+  "screening": "Three process screens per distinct generated-code candidate; smallest mean of three medians selects twelve fresh holdout pairs. Exact compiled storage mode/reference/grid/sizeof witness checked every trial. Preflight removes grid-only (identical to control) and both (identical to byref); only byref is retained.",
+  "confirmation": {
+    "pairs": 12,
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference"
+    ],
+    "warmups": 10,
+    "measured": 30,
+    "criterion": "Positive lower descriptive95% t interval; fresh second-allocation replication required before goal completion"
+  },
+  "expected_rank_trial_checks": 5208,
+  "prerequisites": [
+    "Study36 allocation released and no positive candidate awaiting replication",
+    "CPU full-model preflight4cases pass and generated-code audit completed",
+    "Prepared source/parent hash freeze,118 task headers unchanged"
+  ],
+  "preserved": [
+    "FIFO order and worker mapping",
+    "NVSHMEM signal/wait APIs",
+    "All local atomic/load memory ordering and scope",
+    "RuntimeConfig field layout and sizeof",
+    "Model/math/attention/tiles/data allocation sizes"
+  ],
+  "storage_modes": {
+    "0": "original value helpers/kernel",
+    "1": "device helpers receive RuntimeConfig const&",
+    "2": "const __grid_constant__ kernel parameter; helpers by value",
+    "3": "both"
+  }
+}

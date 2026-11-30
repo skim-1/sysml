@@ -103,3 +103,16 @@ benchmark/microbench/sync_primitives
 benchmark/microbench/tma_bandwidth
 benchmark/microbench/.build_flags
 benchmark/microbench/*.json
+
+# Team 24 generated runs and local credentials
+.env
+.env.*
+*.orig
+*.nsys-rep
+*.sqlite
+*.npz
+*.pt
+/runs/
+/team24/generated/
+
+!/team24/figures/*.png

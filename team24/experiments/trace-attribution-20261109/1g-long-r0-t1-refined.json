@@ -1,0 +1,23 @@
+{
+  "gpus": 1,
+  "case": "long",
+  "rank": 0,
+  "trial": 1,
+  "local_unfinished_by_producer_type_ms": {
+    "101": 0.14726966666666666,
+    "119": 37.454861666666666,
+    "120": 0.3253666666666667,
+    "116": 31.094188666666668,
+    "108": 9.929000666666665,
+    "118": 4.914770666666667,
+    "110": 0.001835
+  },
+  "already_ready_at_poll_start_ms": 0.2999616666666667,
+  "confirmed_ready_tail_ms": 1.000364,
+  "became_definitely_ready_during_poll_count": 181405,
+  "became_ready_detection_tail_ms": 0.5884133333333333,
+  "became_ready_detection_tail_p50_us": 0.32,
+  "became_ready_detection_tail_p95_us": 0.608,
+  "became_ready_detection_tail_p99_us": 0.768,
+  "largest_same_queue_examples": []
+}

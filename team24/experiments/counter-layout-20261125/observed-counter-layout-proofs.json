@@ -1,0 +1,178 @@
+[
+  {
+    "case": "control",
+    "rank": 0,
+    "mode": 0,
+    "logical_events": 11338,
+    "physical_capacity": 11338,
+    "counter_array_bytes": 90704,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "control",
+    "rank": 1,
+    "mode": 0,
+    "logical_events": 11338,
+    "physical_capacity": 11338,
+    "counter_array_bytes": 90704,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "control",
+    "rank": 2,
+    "mode": 0,
+    "logical_events": 11338,
+    "physical_capacity": 11338,
+    "counter_array_bytes": 90704,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "control",
+    "rank": 3,
+    "mode": 0,
+    "logical_events": 11338,
+    "physical_capacity": 11338,
+    "counter_array_bytes": 90704,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "shuffle",
+    "rank": 0,
+    "mode": 1,
+    "logical_events": 11338,
+    "physical_capacity": 11520,
+    "counter_array_bytes": 92160,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "shuffle",
+    "rank": 1,
+    "mode": 1,
+    "logical_events": 11338,
+    "physical_capacity": 11520,
+    "counter_array_bytes": 92160,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "shuffle",
+    "rank": 2,
+    "mode": 1,
+    "logical_events": 11338,
+    "physical_capacity": 11520,
+    "counter_array_bytes": 92160,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "shuffle",
+    "rank": 3,
+    "mode": 1,
+    "logical_events": 11338,
+    "physical_capacity": 11520,
+    "counter_array_bytes": 92160,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad32",
+    "rank": 0,
+    "mode": 2,
+    "logical_events": 11338,
+    "physical_capacity": 45352,
+    "counter_array_bytes": 362816,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad32",
+    "rank": 1,
+    "mode": 2,
+    "logical_events": 11338,
+    "physical_capacity": 45352,
+    "counter_array_bytes": 362816,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad32",
+    "rank": 2,
+    "mode": 2,
+    "logical_events": 11338,
+    "physical_capacity": 45352,
+    "counter_array_bytes": 362816,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad32",
+    "rank": 3,
+    "mode": 2,
+    "logical_events": 11338,
+    "physical_capacity": 45352,
+    "counter_array_bytes": 362816,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad128",
+    "rank": 0,
+    "mode": 3,
+    "logical_events": 11338,
+    "physical_capacity": 181408,
+    "counter_array_bytes": 1451264,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad128",
+    "rank": 1,
+    "mode": 3,
+    "logical_events": 11338,
+    "physical_capacity": 181408,
+    "counter_array_bytes": 1451264,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad128",
+    "rank": 2,
+    "mode": 3,
+    "logical_events": 11338,
+    "physical_capacity": 181408,
+    "counter_array_bytes": 1451264,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  },
+  {
+    "case": "pad128",
+    "rank": 3,
+    "mode": 3,
+    "logical_events": 11338,
+    "physical_capacity": 181408,
+    "counter_array_bytes": 1451264,
+    "storage_field_bytes": 8,
+    "runtime_config_bytes": 392,
+    "base_offset_mod128": 0
+  }
+]

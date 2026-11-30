@@ -1,0 +1,176 @@
+--- base/python/mirage/mpk/persistent_kernel.py
++++ candidate/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,16 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _ring_index_mask():
++    v=os.environ.get("MPK_RING_INDEX_MASK","0")
++    if v not in ("0","1","2","3"):raise ValueError("Invalid ring index mask")
++    if v!="0":
++        if os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":raise ValueError("Ring experiment requires FIFO")
++        if os.environ.get("MPK_RUNTIME_POLICY","fifo")!="fifo" and _identity_control()!="zero_split":
++            raise ValueError("Ring experiment requires FIFO or zero_split")
++    return int(v)
+ 
+ 
+ def _single_local_queue():
+@@ -332,6 +342,9 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  PyObject *ring=PyLong_FromLong(MPK_RING_INDEX_MASK);
++  PyDict_SetItemString(result,"compiled_ring_index_mask",ring);
++  Py_DECREF(ring);
+   int single_queue = 0, skip_epoch = 0, cold_tail = 0;
+ #ifdef MPK_SINGLE_LOCAL_QUEUE
+   single_queue = 1;
+@@ -518,6 +531,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+         *(["-DMPK_RUNTIME_CONFIG_COLD_TAIL"] if _runtime_config_cold_tail() else []),
+         *(["-DMPK_SINGLE_LOCAL_QUEUE"] if _single_local_queue() else []),
+         *(["-DMPK_SKIP_UNUSED_EPOCH_WORK"] if _skip_unused_epoch_work() else []),
+@@ -947,6 +961,7 @@
+             "unified_lending": _unified_lending(),
+             "identity_control": _identity_control(),
+             "queue_prefetch_cap": _queue_prefetch_cap(),
++            "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+             "skip_unused_epoch_work": _skip_unused_epoch_work(),
+@@ -985,6 +1000,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("ring_index_mask",0)!=_ring_index_mask():
++            errors.append("ring_index_mask: compiled queue index mismatch")
+         if saved.get("runtime_config_cold_tail",0)!=_runtime_config_cold_tail():
+             errors.append("runtime_config_cold_tail: compiled layout mismatch")
+         if saved.get("single_local_queue",0)!=_single_local_queue():
+--- base/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ candidate/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -123,6 +123,13 @@
+     _execute_task(TaskDesc const *task_desc,
+                   RuntimeConfig const &runtime_config);
+ 
++#ifndef MPK_RING_INDEX_MASK
++#define MPK_RING_INDEX_MASK 0
++#endif
++#if MPK_RING_INDEX_MASK < 0 || MPK_RING_INDEX_MASK > 3
++#error "Invalid ring index scope mask"
++#endif
++#include "queue_ring_index.h"
+ __device__ __forceinline__ bool is_termination_event(size_t event_loc,
+                                                      EventDesc e) {
+   return (event_loc == 0);
+@@ -934,7 +941,7 @@
+     size_t last_event_id =
+         atom_add_release_gpu_u64(&config.sched_queue_next_free_event_id[i], 1);
+     st_relaxed_gpu_u64(
+-        &config.sched_queues[i][last_event_id % config.per_sched_queue_len], 0);
++        &config.sched_queues[i][mpk_ring::index<(MPK_RING_INDEX_MASK&2)!=0>(last_event_id,config.per_sched_queue_len)], 0);
+     // Use st.relaxed to make sure sched_queue updates are visible to scheduler
+     // CTAs before incrementing its last_ready_event_id
+     size_t old;
+@@ -1173,8 +1180,7 @@
+       // Load task ids
+       if (threadIdx.x < num_loaded_tasks) {
+         task_ids[threadIdx.x] = ld_relaxed_gpu_u64(
+-            &worker_queues[queue_idx][(next_task_pos[queue_idx] + threadIdx.x) %
+-                                      config.per_worker_queue_len]);
++            &worker_queues[queue_idx][mpk_ring::index<(MPK_RING_INDEX_MASK&1)!=0>(next_task_pos[queue_idx]+threadIdx.x, config.per_worker_queue_len)]);
+       }
+       __syncthreads();
+       if (threadIdx.x == 0) {
+@@ -1509,8 +1515,7 @@
+             size_t last_event_pos = atom_add_release_gpu_u64(
+                 &config.sched_queue_next_free_event_id[sched_id], 1);
+             st_relaxed_gpu_u64(
+-                &config.sched_queues[sched_id][last_event_pos %
+-                                               config.per_sched_queue_len],
++                &config.sched_queues[sched_id][mpk_ring::index<(MPK_RING_INDEX_MASK&2)!=0>(last_event_pos,config.per_sched_queue_len)],
+                 event_index);
+             // Use st.relaxed to make sure that the updated event_index is
+             // visible to the scheduler CTA before updating its
+@@ -1704,7 +1709,7 @@
+       // Use ld.acquire to read latest events
+       EventId event_id = ld_relaxed_gpu_u64(
+           &sched_queues[queue_idx]
+-                       [cur_event_pos[queue_idx] % config.per_sched_queue_len]);
++                       [mpk_ring::index<(MPK_RING_INDEX_MASK&2)!=0>(cur_event_pos[queue_idx],config.per_sched_queue_len)]);
+       EventDesc e = config.all_events[event_id];
+       if (is_termination_event(event_id, e)) {
+         // terminate all workers
+@@ -1713,8 +1718,7 @@
+             size_t last_task_id =
+                 worker_queue_next_free_task_pos[i - my_first_worker]++;
+             st_relaxed_gpu_u64(
+-                &config.worker_queues[i][last_task_id %
+-                                         config.per_worker_queue_len],
++                &config.worker_queues[i][mpk_ring::index<(MPK_RING_INDEX_MASK&1)!=0>(last_task_id,config.per_worker_queue_len)],
+                 0);
+             publish_worker_tail(config, i, last_task_id + 1, true);
+           }
+@@ -1755,7 +1759,7 @@
+               worker_queue_next_free_task_pos[next_worker - my_first_worker]++;
+           st_relaxed_gpu_u64(
+               &config.worker_queues[next_worker]
+-                                   [last_task_id % config.per_worker_queue_len],
++                                   [mpk_ring::index<(MPK_RING_INDEX_MASK&1)!=0>(last_task_id,config.per_worker_queue_len)],
+               compute_task_id(iteration_num + 1, 1 /*begin_task_graph*/));
+           // Use st.relaxed to make sure writes to worker_queues is visible to
+           // worker CTAs before we increase its last_ready_task_id
+@@ -1795,8 +1799,7 @@
+                                                   my_first_worker]++;
+               st_relaxed_gpu_u64(
+                   &config
+-                       .worker_queues[next_worker][last_task_id %
+-                                                   config.per_worker_queue_len],
++                       .worker_queues[next_worker][mpk_ring::index<(MPK_RING_INDEX_MASK&1)!=0>(last_task_id,config.per_worker_queue_len)],
+                   compute_task_id(iteration_num,
+ #ifdef MPK_STATIC_DISPATCH_ORDER
+                                   mpk_static_dispatch_order[position_index]
+@@ -1855,7 +1858,7 @@
+               worker_queue_next_free_task_pos[next_worker - my_first_worker]++;
+           st_relaxed_gpu_u64(
+               &config.worker_queues[next_worker]
+-                                   [last_task_id % config.per_worker_queue_len],
++                                   [mpk_ring::index<(MPK_RING_INDEX_MASK&1)!=0>(last_task_id,config.per_worker_queue_len)],
+               compute_task_id(iteration_num, i));
+           // Use st.relaxed to make sure writes to worker_queues is visible to
+           // worker CTAs before we increase its last_ready_task_id
+@@ -2246,6 +2249,11 @@
+   // enough at 21 layers × multiple iters. Bump to 8192.
+   global_runtime_config.per_worker_queue_len = 8192;
+   global_runtime_config.per_sched_queue_len = 4096;
++#if MPK_RING_INDEX_MASK
++  if(!mpk_ring::power_of_two(global_runtime_config.per_worker_queue_len) ||
++     !mpk_ring::power_of_two(global_runtime_config.per_sched_queue_len))
++    throw std::invalid_argument("Ring masking requires power-of-two queue capacities");
++#endif
+   global_runtime_config.num_gpus = npes;
+   global_runtime_config.my_gpu_id = mype;
+   global_runtime_config.num_graphs = 1;
+--- base/include/mirage/persistent_kernel/queue_ring_index.h
++++ candidate/include/mirage/persistent_kernel/queue_ring_index.h
+@@ -0,0 +1,15 @@
++#pragma once
++#ifdef __CUDACC__
++#define MPK_RING_HD __host__ __device__ __forceinline__
++#else
++#define MPK_RING_HD inline
++#endif
++namespace mpk_ring {
++using U64=unsigned long long;
++MPK_RING_HD bool power_of_two(U64 capacity) {return capacity && !(capacity & (capacity-1));}
++template<bool Masked> MPK_RING_HD U64 index(U64 position,U64 capacity) {
++ if constexpr(Masked)return position&(capacity-1);
++ else return position%capacity;
++}
++}
++#undef MPK_RING_HD

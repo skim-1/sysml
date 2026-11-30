@@ -37,6 +37,11 @@ MAX_SAVE_TOKENS = 100
 # torch.set_printoptions(threshold=2000)
 
 def grid_for_rmsnorm_linear_layer(size: int, use_cutlass_kernel: bool = True):
+    # CUTLASS requires at least 64 output columns for this Ampere tile.
+    # Tensor parallelism can shrink QKV to 1536 columns: 96 tasks would
+    # incorrectly request a 16-column tile. Keep valid 64-column tiles.
+    if use_cutlass_kernel and size < 96 * 64 and size % 64 == 0:
+        return size // 64
     # 96 and 64 are enough to cover all Qwen3 model? Please update the method
     # if you meet any incompatibility.
     if size % 64 == 0 and not use_cutlass_kernel:
@@ -154,7 +159,46 @@ if __name__ == "__main__":
     )
 
     parser.add_argument("--split-kv-cache", action="store_true", help="Use split-kv cache")
+    parser.add_argument("--assigned-sm-profiler", action="store_true")
+    parser.add_argument("--assigned-save-all-trials", action="store_true")
+    parser.add_argument("--benchmark-warmup", type=int, default=0)
+    parser.add_argument("--benchmark-repeats", type=int, default=1)
+    parser.add_argument("--queue-policy", choices=["fifo", "ready", "ready_priority", "published_bitmap", "static_control", "static_critical"],
+                        default=os.environ.get("MPK_QUEUE_POLICY", "fifo"),
+                        help="Experimental worker-buffer or precomputed dispatch ordering policy")
+    parser.add_argument("--runtime-policy", choices=["fifo", "coordinator_fifo", "dynamic", "dynamic_sync", "dynamic_state", "hierarchical"], default="fifo")
+    parser.add_argument("--lending-blocks", type=int, default=4)
+    parser.add_argument("--communication-buffers", type=int, choices=[1, 2], default=1,
+                        help="Separate attention/MLP communication storage to protect receiver buffer lifetimes")
+    parser.add_argument("--snapshot-dir", type=str, default=None)
+    parser.add_argument("--diagnose-output", action="store_true",
+                        help="Diagnostic only: preserve mismatching trials and continue; never use for speed claims")
+    parser.add_argument("--sync-before-reset", action="store_true",
+                        help="Diagnostic: synchronize MPI ranks before resetting each request")
+    parser.add_argument("--scheduler-blocks", type=int, default=None,
+                        help="Static scheduler CTA count; each contains four scheduler warps")
+    parser.add_argument("--worker-blocks", type=int, default=None,
+                        help="Static worker CTA count; may change worker-dependent task tiling")
+    parser.add_argument("--lm-head-partitions", type=int, default=None,
+                        help="Keep greedy LM-head/argmax tiling fixed while varying runtime workers")
+    parser.add_argument("--load-compiled", default=None,
+                        help="Load a matching saved kernel instead of recompiling")
     args = parser.parse_args()
+    os.environ["MPK_QUEUE_POLICY"] = args.queue_policy
+    os.environ["MPK_RUNTIME_POLICY"] = args.runtime_policy
+    os.environ["MPK_LENDING_BLOCKS"] = str(args.lending_blocks)
+    os.environ["MPK_COMMUNICATION_BUFFERS"] = str(args.communication_buffers)
+    from mirage.mpk.persistent_kernel import _identity_control
+    identity_control=_identity_control()
+    minimum_loans=0 if identity_control.startswith("zero_") else 1
+    if args.runtime_policy != "fifo" and args.queue_policy != "fifo":
+        parser.error("Runtime alternatives require --queue-policy fifo")
+    if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state", "hierarchical") and args.lending_blocks < minimum_loans:
+        parser.error("Positive lending-blocks required")
+    if args.assigned_sm_profiler and (args.profiling or not args.use_mirage):
+        parser.error("Assigned profiler requires --use-mirage and excludes --profiling")
+    if args.benchmark_warmup < 0 or args.benchmark_repeats < 1:
+        parser.error("benchmark counts must be nonnegative warmup and positive repeats")
     if args.do_sample and args.temperature <= 0.0:
         parser.error("--do-sample needs --temperature > 0 "
                      "(temperature 0 is greedy decoding, i.e. no --do-sample)")
@@ -166,10 +210,13 @@ if __name__ == "__main__":
         os.environ["RANK"] = str(rank)
         os.environ["WORLD_SIZE"] = str(world_size)
         os.environ["MASTER_ADDR"] = "localhost"
-        os.environ["MASTER_PORT"] = "12355"
+        os.environ["MASTER_PORT"] = os.environ.get("TEAM24_MASTER_PORT", "12355")
     except ImportError:
         world_size = 1
         rank = 0
+
+    if world_size > 1 and args.trace_name:
+        args.trace_name += f".rank{rank}"
 
     if args.save_tokens:
         if args.save_tokens == "auto":
@@ -187,6 +234,7 @@ if __name__ == "__main__":
     if rank != 0:
         print = lambda *_, **__: None
 
+    print(f"MPK queue policy: {args.queue_policy}")
     print("Input arguments:", args)
     print(f"world_size({world_size}) rank({rank})")
     model_name = args.model
@@ -326,7 +374,7 @@ if __name__ == "__main__":
 
         if args.profiling:
             profiler_tensor = torch.zeros(
-                3000 * 128, dtype=torch.uint64, device="cuda"
+                2 * 1024 * 1024, dtype=torch.uint64, device="cuda"
             ).contiguous()
         else:
             profiler_tensor = None
@@ -338,6 +386,39 @@ if __name__ == "__main__":
         )
             
         num_workers, num_schedulers = mi.get_configurations_from_gpu(rank)
+        if args.worker_blocks is not None: num_workers = args.worker_blocks
+        if args.scheduler_blocks is not None: num_schedulers = 4 * args.scheduler_blocks
+        sm_count = torch.cuda.get_device_properties(rank).multi_processor_count
+        if num_workers <= 0 or num_schedulers <= 0 or num_schedulers % 4:
+            raise ValueError("Positive workers and a positive whole number of scheduler blocks required")
+        dynamic = args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state")
+        if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state", "hierarchical") and world_size < 2:
+            raise ValueError("Runtime experiments require multiple GPUs")
+        if dynamic and not (minimum_loans <= args.lending_blocks < num_schedulers // 4):
+            raise ValueError("Keep at least one permanent scheduler block")
+        physical_blocks = num_workers + num_schedulers // 4 - (args.lending_blocks if dynamic else 0)
+        if physical_blocks > sm_count:
+            raise ValueError("Worker plus scheduler blocks exceed the GPU SM budget")
+        if num_workers < num_schedulers:
+            raise ValueError("Each scheduler warp needs at least one worker")
+        lm_head_partitions = args.lm_head_partitions if args.lm_head_partitions is not None else num_workers
+        if args.lm_head_partitions is not None and (args.do_sample or args.spec_decode):
+            raise ValueError("Fixed head partitions currently support greedy non-speculative decoding")
+        if lm_head_partitions < 1 or vocab_size % lm_head_partitions or (vocab_size // lm_head_partitions) % 64:
+            raise ValueError("Choose positive compatible LM-head partitions")
+        if args.lm_head_partitions is not None and (vocab_size // lm_head_partitions) % 128:
+            raise ValueError("Explicit LM-head partitions require aligned 128-column tiles")
+        os.environ["MPK_LM_HEAD_PARTITIONS"] = str(lm_head_partitions)
+        print(f"RESOURCE_CONFIG workers={num_workers} scheduler_blocks={num_schedulers // 4}")
+        assigned_profiles = None
+        if args.assigned_sm_profiler:
+            if os.environ.get("TEAM24_ASSIGNED_SM_PROFILER") != "1":
+                raise RuntimeError("Assigned-profiler compiler flag/environment missing")
+            from assigned_sm_adapter import create_profiles
+            assigned_profiles = create_profiles(num_workers, num_schedulers // 4, combined=world_size > 1,
+                physical_workers=physical_blocks if dynamic else None,
+                scheduler_offset=num_workers-args.lending_blocks if dynamic else None)
+            profiler_tensor = assigned_profiles[2]
         # Create auxiliary buffers for paged (with kv_plan builder) KV and QO
         qo_indptr_buffer = torch.empty(
             args.max_num_batched_requests + 1, dtype=torch.int32, device="cuda")
@@ -442,6 +523,14 @@ if __name__ == "__main__":
             name="all_reduce_buf",
             io_category="nvshmem_tensor" if world_size > 1 else "cuda_tensor",
         )
+        mlp_allreduce_buf = allreduce_buf
+        if args.communication_buffers == 2:
+            mlp_allreduce_buf = mpk.new_tensor(
+                dims=(world_size, args.max_num_batched_tokens, hidden_size),
+                dtype=mi.bfloat16,
+                name="all_reduce_buf_alt",
+                io_category="nvshmem_tensor" if world_size > 1 else "cuda_tensor",
+            )
         attn_allreduce_out = mpk.new_tensor(
             dims=(args.max_num_batched_tokens, hidden_size),
             dtype=mi.bfloat16,
@@ -479,13 +568,13 @@ if __name__ == "__main__":
             io_category="cuda_tensor",
         )
         argmax_part_value = mpk.new_tensor(
-            dims=(args.max_num_batched_tokens, mpk.num_workers),
+            dims=(args.max_num_batched_tokens, lm_head_partitions),
             dtype=mi.bfloat16,
             name="argmax_part_value",
             io_category="cuda_tensor",
         )
         argmax_part_index = mpk.new_tensor(
-            dims=(args.max_num_batched_tokens, mpk.num_workers),
+            dims=(args.max_num_batched_tokens, lm_head_partitions),
             dtype=mi.int64,
             name="argmax_part_index",
             io_category="cuda_tensor",
@@ -496,14 +585,14 @@ if __name__ == "__main__":
         if args.do_sample:
             sampling_part_value = mpk.new_tensor(
                 dims=(args.max_num_batched_tokens,
-                      mpk.num_workers * (args.sampling_topk_max + 2)),
+                      lm_head_partitions * (args.sampling_topk_max + 2)),
                 dtype=mi.float32,
                 name="sampling_part_value",
                 io_category="cuda_tensor",
             )
             sampling_part_index = mpk.new_tensor(
                 dims=(args.max_num_batched_tokens,
-                      mpk.num_workers * args.sampling_topk_max),
+                      lm_head_partitions * args.sampling_topk_max),
                 dtype=mi.int64,
                 name="sampling_part_index",
                 io_category="cuda_tensor",
@@ -767,7 +856,7 @@ if __name__ == "__main__":
             if world_size > 1:
                 mpk.allreduce_layer(
                     input=mlp_out,
-                    buffer=allreduce_buf,
+                    buffer=mlp_allreduce_buf,
                     output=mlp_final,
                     grid_dim=(hidden_size // 64, 1, 1),
                     block_dim=(128, 1, 1),
@@ -790,7 +879,7 @@ if __name__ == "__main__":
             input=rmsnorm_out,
             weight=w_proj,
             output=argmax_in,
-            grid_dim=(mpk.num_workers, 1, 1),
+            grid_dim=(lm_head_partitions, 1, 1),
             block_dim=(128, 1, 1),
         )
         #mpk.rmsnorm_linear_layer(
@@ -806,7 +895,7 @@ if __name__ == "__main__":
             mpk.sampling_partial_layer(
                 input=argmax_in,
                 output=(sampling_part_value, sampling_part_index),
-                grid_dim=(mpk.num_workers, 1, 1),
+                grid_dim=(lm_head_partitions, 1, 1),
                 block_dim=(128, 1, 1),
                 vocab_size=model.config.vocab_size,
                 topk_max=args.sampling_topk_max,
@@ -829,7 +918,7 @@ if __name__ == "__main__":
                                            1)
                 argmax_reduce_grid_dim = (1, spec_decode_config.spec_length + 1, 1)
             else:
-                argmax_partial_grid_dim = (mpk.num_workers, 1, 1)
+                argmax_partial_grid_dim = (lm_head_partitions, 1, 1)
                 argmax_reduce_grid_dim = (1, 1, 1)
             mpk.argmax_partial_layer(
                 input=argmax_in,
@@ -859,7 +948,10 @@ if __name__ == "__main__":
         with open(f"kernel_{rank}.cu", "w") as f:
             f.write(results["cuda_code"])
 
-        mpk.compile(output_dir=args.output_dir)
+        if args.load_compiled:
+            mpk.load_mpk_kernel(args.load_compiled)
+        else:
+            mpk.compile(output_dir=args.output_dir)
 
     # g = torch.cuda.CUDAGraph()
     stream = torch.cuda.Stream()
@@ -909,6 +1001,8 @@ if __name__ == "__main__":
                 break
             if cur_pos == prompt_len + warmup:
                 torch.cuda.synchronize()
+                if world_size > 1:
+                    comm.Barrier()
                 starter.record()
 
         ender.record()
@@ -936,6 +1030,7 @@ if __name__ == "__main__":
                 "token_ids": token_ids,
                 "text": tokenizer.decode(tokens[0, :end_idx], skip_special_tokens=True),
                 "latency_ms_per_token": per_tok_ms,
+                "gpu_elapsed_ms": run_time,
                 "prompt_length": prompt_len,
                 "generate_length": tokens_generated,
                 "mode": "torch",
@@ -945,11 +1040,94 @@ if __name__ == "__main__":
             print(f"Saved tokens to {save_path}")
 
     else:
-        starter.record()
-        mpk()
-        ender.record()
-        torch.cuda.synchronize()
-        run_time = starter.elapsed_time(ender)
+        # Export only after timing. CPU trace serialization must not inflate
+        # the GPU elapsed time between the two CUDA events.
+        trace_buffer = mpk.profiler_tensor
+        mpk.profiler_tensor = None
+        capture_nsys = os.environ.get("MPK_NSYS_CAPTURE") == "1"
+        benchmark_trials = []
+        assigned_trial_snapshots = []
+        expected_trial_tokens = None
+        capture_started = False
+        try:
+            for trial in range(args.benchmark_warmup + args.benchmark_repeats):
+                # Reinitialize page allocation, request admission, and steps;
+                # launch_persistent_kernel separately resets task/event queues.
+                if args.sync_before_reset and world_size > 1:
+                    comm.Barrier()
+                mpk.init_request_func()
+                if args.assigned_sm_profiler:
+                    for profiler in assigned_profiles[:2]:
+                        profiler.init_buffer()
+                elif trace_buffer is not None:
+                    trace_buffer.zero_()
+                torch.cuda.synchronize()
+                measured = trial >= args.benchmark_warmup
+                if capture_nsys and measured and not capture_started:
+                    torch.cuda.cudart().cudaProfilerStart()
+                    capture_started = True
+                if capture_nsys and measured:
+                    torch.cuda.nvtx.range_push(f"MPK measured trial {trial - args.benchmark_warmup}")
+                if world_size > 1:
+                    comm.Barrier()
+                starter.record()
+                mpk()
+                ender.record()
+                torch.cuda.synchronize()
+                run_time = starter.elapsed_time(ender)
+                if capture_nsys and measured:
+                    torch.cuda.nvtx.range_pop()
+                trial_tokens = [tokens[r, prompt_lengths[r].item():step[r].item()+1].tolist()
+                                for r in range(total_num_requests)]
+                mismatch = expected_trial_tokens is not None and trial_tokens != expected_trial_tokens
+                if expected_trial_tokens is None:
+                    expected_trial_tokens = trial_tokens
+                benchmark_trials.append({"trial": trial, "measured": measured,
+                                         "matches_first_trial": not mismatch,
+                                         "gpu_elapsed_ms": run_time,
+                                         "token_ids_by_request": trial_tokens,
+                                         "runtime_stats": mpk.experimental_stats_func()})
+                if args.snapshot_dir:
+                    from pathlib import Path
+                    if world_size > 1: comm.Barrier()
+                    if mpk.snapshot_tensor_func is None: raise RuntimeError("snapshot extension missing")
+                    target = Path(args.snapshot_dir); target.mkdir(parents=True, exist_ok=True)
+                    snapshots = {}
+                    snapshot_names = ["argmax_in", "argmax_part_value", "argmax_part_index", "rmsnorm_out", "mlp_final", "attn_allreduce_out", "attn_proj_out", "mlp_out", "all_reduce_buf", "__event_counters", "__output_tokens", "__input_tokens"]
+                    if args.communication_buffers == 2: snapshot_names.append("all_reduce_buf_alt")
+                    for name in snapshot_names:
+                        data = mpk.snapshot_tensor_func(name)
+                        path = target / f"rank{rank}-trial{trial:02d}-{name}.bin"
+                        path.write_bytes(data); snapshots[name] = str(path)
+                    benchmark_trials[-1]["snapshots"] = snapshots
+                with open(f"rank{rank}.trials.json", "w") as metric_file:
+                    json.dump({"rank": rank, "world_size": world_size, "trials": benchmark_trials}, metric_file, indent=2)
+                if mismatch:
+                    print(f"OUTPUT_MISMATCH rank={rank} trial={trial} expected={expected_trial_tokens} actual={trial_tokens}", flush=True)
+                    if not args.diagnose_output:
+                        raise RuntimeError(f"Output changed in benchmark trial {trial}: expected {expected_trial_tokens}, actual {trial_tokens}")
+                print(f"BENCHMARK trial={trial} measured={measured} gpu_elapsed_ms={run_time:.6f}", flush=True)
+                if args.assigned_sm_profiler and args.assigned_save_all_trials and measured:
+                    from assigned_sm_adapter import snapshot_profiles
+                    assigned_trial_snapshots.append(snapshot_profiles(assigned_profiles))
+                    benchmark_trials[-1]['trace_stem'] = (args.trace_name or "assigned") + f".trial-{len(assigned_trial_snapshots)-1:02d}"
+        finally:
+            if capture_started:
+                torch.cuda.cudart().cudaProfilerStop()
+            mpk.profiler_tensor = trace_buffer
+        if args.assigned_sm_profiler:
+            from assigned_sm_adapter import export_profiles
+            if args.assigned_save_all_trials:
+                for index, snapshot in enumerate(assigned_trial_snapshots):
+                    export_profiles(snapshot, (args.trace_name or "assigned") + f".trial-{index:02d}",
+                                    full_json=index == len(assigned_trial_snapshots)-1)
+            else:
+                export_profiles(assigned_profiles, args.trace_name or "assigned")
+        elif trace_buffer is not None:
+            from mirage.mpk.profiler_persistent import export_to_csv, export_to_perfetto_trace
+            stem = args.trace_name or f"mirage_{rank}"
+            export_to_csv(trace_buffer, stem + ".csv")
+        print(f"GPU elapsed (prefill and decode): {run_time:.3f} ms")
 
         print("tokens.shape = ", tokens.shape)
         for r in range(total_num_requests):
@@ -981,9 +1159,22 @@ if __name__ == "__main__":
                 "token_ids": token_ids,
                 "text": response_text,
                 "latency_ms_per_token": per_tok_ms,
+                "gpu_elapsed_ms": run_time,
                 "prompt_length": prompt_len,
                 "generate_length": tokens_generated,
                 "mode": "mpk",
+                "queue_policy": args.queue_policy,
+                "runtime_policy": args.runtime_policy,
+                "communication_buffers": args.communication_buffers,
+                "diagnostic_only": args.diagnose_output,
+                "sync_before_reset": args.sync_before_reset,
+                "lending_blocks": args.lending_blocks if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state") else 0,
+                "physical_blocks": physical_blocks,
+                "num_workers": num_workers,
+                "lm_head_partitions": lm_head_partitions,
+                "num_scheduler_blocks": num_schedulers // 4,
+                "benchmark_trials": benchmark_trials,
+                "timing_scope": "prefill plus decode; resets excluded",
             }
             with open(save_path, "w") as f:
                 json.dump(out, f, indent=2)

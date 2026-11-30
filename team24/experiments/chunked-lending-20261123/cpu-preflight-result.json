@@ -1,0 +1,4 @@
+{
+  "exit_code": 0,
+  "scope": "Generated rank-0 task source, new runtime, 16-row chunks, A100 sm_80 target, compile-only on login CPU; no GPU execution/device-link/numerical validation"
+}

@@ -1,0 +1,273 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "functions": [
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21288,
+          "normalized_instruction_sha256": "5a970a756d38619a0c549eaf4ee4822fec7529269e8389eeec8d727501923db0",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "846d1cd8ebb0422fb5270025763306954ba4b6919f4f21644add06ab908bf861",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "value",
+      "mask": 1,
+      "functions": [
+        {
+          "symbol": "_Z17execute_schedulerN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 3480,
+          "normalized_instruction_sha256": "5416d263ef2f0889792593ce0308bf3ff8c7bd83ea31b0c7260633e197cf7e2d",
+          "static_opcode_counts": {
+            "STL": 28,
+            "LDL": 124,
+            "ULDC": 138,
+            "CALL": 43
+          },
+          "local_load_examples": [
+            "LDL.64 R6, [R32+0x98] ;",
+            "LDL R3, [R32+0x4] ;",
+            "LDL R41, [R32+0x8] ;",
+            "LDL.64 R42, [R32] ;",
+            "LDL R0, [R32] ;",
+            "LDL R0, [R32+0x8] ;",
+            "LDL R3, [R32+0x4] ;",
+            "LDL.64 R4, [R32+0x98] ;",
+            "LDL.64 R48, [R32] ;",
+            "LDL.64 R4, [R32+0x38] ;",
+            "LDL R7, [R0+0x10] ;",
+            "LDL.64 R6, [R0+0x30] ;"
+          ]
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 18104,
+          "normalized_instruction_sha256": "623c9cdb8d7dfc26f93afafbfe6ce265eedb27bc59ecd6fcadcaf9f87a2d169c",
+          "static_opcode_counts": {
+            "CALL": 308,
+            "STL": 216,
+            "ULDC": 416,
+            "LDL": 198,
+            "LDG": 130,
+            "LDC": 3,
+            "STG": 3
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x190] ;",
+            "LDL R4, [R4+0x30] ;",
+            "LDL.64 R6, [R63] ;",
+            "LDL.LU R20, [R1+0x41c] ;",
+            "LDL.64 R34, [R3+0x10] ;",
+            "LDL.64 R34, [R7+0x10] ;",
+            "LDL.64 R34, [R7+0x10] ;",
+            "LDL.64 R36, [R7+0x10] ;",
+            "LDL.64 R36, [R7+0x10] ;",
+            "LDL.64 R36, [R7+0x10] ;",
+            "LDL.64 R34, [R7+0x10] ;",
+            "LDL R3, [R1+0x41c] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17execute_schedulerN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:157 STACK:0 SHARED:0 LOCAL:0 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:1264 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "310896aea6e288cedbf0804d66b737cefb3b6913dddf8b4fd52cbfcb6e6f124c",
+      "same_stream_as": null,
+      "diagnostic_only": true
+    },
+    {
+      "case": "reference",
+      "mask": 2,
+      "functions": [
+        {
+          "symbol": "_Z17execute_schedulerRKN6mirage7runtime13RuntimeConfigEi$93",
+          "instructions": 3888,
+          "normalized_instruction_sha256": "5a7818f77c6c8d1b5c608482bdadcc23944d84b71897af811b86023e577212a8",
+          "static_opcode_counts": {
+            "STL": 28,
+            "LDL": 309,
+            "ULDC": 147,
+            "CALL": 43
+          },
+          "local_load_examples": [
+            "LDL.64 R8, [R83+0x98] ;",
+            "LDL R35, [R83+0x4] ;",
+            "LDL R51, [R83+0x8] ;",
+            "LDL R32, [R83] ;",
+            "LDL R32, [R83] ;",
+            "LDL.64 R4, [R83+0x38] ;",
+            "LDL R3, [R3+0x10] ;",
+            "LDL.64 R8, [R0+0x30] ;",
+            "LDL.64 R64, [R0+0x20] ;",
+            "LDL.64 R6, [R83+0x28] ;",
+            "LDL.64 R6, [R83+0x28] ;",
+            "LDL.64 R114, [R114] ;"
+          ]
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 18072,
+          "normalized_instruction_sha256": "cfb627dfd8da1b20f9a52958484c5569948655021dde3f16ec59bfc0c5477037",
+          "static_opcode_counts": {
+            "STL": 260,
+            "CALL": 308,
+            "LDL": 323,
+            "ULDC": 401,
+            "LDC": 2,
+            "LDG": 4
+          },
+          "local_load_examples": [
+            "LDL R2, [R1+0x4] ;",
+            "LDL R3, [R1+0x8] ;",
+            "LDL R18, [R1] ;",
+            "LDL.64 R8, [R1+0x4a8] ;",
+            "LDL.64 R4, [R1+0x38] ;",
+            "LDL R0, [R1+0x4] ;",
+            "LDL.64 R68, [R1+0x188] ;",
+            "LDL R6, [R6+0x1b8] ;",
+            "LDL.64 R8, [R0+0x188] ;",
+            "LDL.64 R4, [R1+0x98] ;",
+            "LDL.64 R6, [R1+0x28] ;",
+            "LDL.64 R6, [R1+0x88] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17execute_schedulerRKN6mirage7runtime13RuntimeConfigEi$93:",
+          "usage": "REG:139 STACK:0 SHARED:0 LOCAL:0 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:1416 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "36643227eddeb427b465ada83b7571dc22fa450e4cbc6c54483de7dd9ca42158",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "gridreference",
+      "mask": 3,
+      "functions": [
+        {
+          "symbol": "_Z17execute_schedulerRKN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 3920,
+          "normalized_instruction_sha256": "5ea2ed9112b9ecf8d225c301c29137aaeef68783d1a4a51d69e5f258d9a7e286",
+          "static_opcode_counts": {
+            "STL": 28,
+            "ULDC": 176,
+            "CALL": 43,
+            "LDL": 32
+          },
+          "local_load_examples": [
+            "LDL R3, [R3+0x10] ;",
+            "LDL.64 R8, [R0+0x30] ;",
+            "LDL.64 R66, [R0+0x20] ;",
+            "LDL.64 R120, [R120] ;",
+            "LDL.64 R4, [R122+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;",
+            "LDL.64 R4, [R3+0x40] ;"
+          ]
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 18000,
+          "normalized_instruction_sha256": "a8888bad6920886dc2f4dd7317599cbd6d5ea9af64966eee318375d1d75ec458",
+          "static_opcode_counts": {
+            "CALL": 308,
+            "ULDC": 420,
+            "STL": 184,
+            "LDL": 197,
+            "LDG": 130,
+            "LDC": 2,
+            "STG": 3
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1] ;",
+            "LDL R4, [R4+0x30] ;",
+            "LDL.64 R6, [R63] ;",
+            "LDL.LU R20, [R1+0x28c] ;",
+            "LDL.64 R34, [R3+0x10] ;",
+            "LDL.64 R34, [R7+0x10] ;",
+            "LDL.64 R34, [R7+0x10] ;",
+            "LDL.64 R36, [R7+0x10] ;",
+            "LDL.64 R36, [R7+0x10] ;",
+            "LDL.64 R36, [R7+0x10] ;",
+            "LDL.64 R34, [R7+0x10] ;",
+            "LDL R3, [R1+0x28c] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17execute_schedulerRKN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:139 STACK:0 SHARED:0 LOCAL:0 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:864 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "cbbc7d787f4b6f3db61a6071846d146fed0e6796595df1770362761262c6f9bd",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    }
+  ],
+  "eligible_candidates": [
+    {
+      "name": "argreference",
+      "mask": 2
+    },
+    {
+      "name": "gridreference",
+      "mask": 3
+    }
+  ],
+  "rule": "Hash entry and outlined scheduler streams. Value mode is a CPU-only diagnostic already tested in study42. Keep distinct reference variants; no GPU timings used. Static counts do not prove executed cost or speedup."
+}

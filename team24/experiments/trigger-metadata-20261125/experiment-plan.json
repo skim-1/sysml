@@ -1,0 +1,64 @@
+{
+  "candidate_modes": {
+    "0": "original; control",
+    "1": "hoist immutable trigger-count load; original atomic handling",
+    "2": "cached single-producer predicate; atomic EMPTY fast path",
+    "3": "same cached predicate; proven single-producer store",
+    "4": "hoist with read-only metadata load; original atomic handling"
+  },
+  "fixed": {
+    "model": "Qwen/Qwen3-8B",
+    "gpus": 4,
+    "workers": 100,
+    "scheduler_blocks": 8,
+    "prompt_tokens": 115,
+    "generated_tokens": 3,
+    "passes": 17,
+    "communication_buffers": 2,
+    "FIFO": true,
+    "head_partitions": 100
+  },
+  "screening": {
+    "compile_and_two_reuse_processes_per_mode": true,
+    "selection": "Smallest mean of three process medians; modes1..4 eligible; legacy store diagnostic excluded"
+  },
+  "confirmation": {
+    "pairs": 12,
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference"
+    ],
+    "warmups": 10,
+    "measured": 30,
+    "criterion": "Mean paired benefit lower descriptive95% t interval >0, df11",
+    "screening_excluded": true,
+    "replication_required_for_goal": "Fresh second allocation comparison against unchanged incumbent"
+  },
+  "expected_rank_trial_checks": 6808,
+  "limits": [
+    "No math, attention, tiling, task order, worker assignment or GPU allocation layout changes.",
+    "Mode3 store endpoints are issue, not a visibility upper bound; use compute-only bounds for both arms."
+  ]
+}

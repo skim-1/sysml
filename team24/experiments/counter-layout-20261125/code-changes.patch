@@ -1,0 +1,200 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,14 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++#if MPK_COUNTER_LAYOUT>0
++#if !defined(MPK_ALLOW_ZERO_LENDING) || MPK_LENDING_BLOCKS!=0 || !defined(MPK_EXPLICIT_WORKER_STATE) || MPK_QUEUE_POLICY!=0 || defined(MPK_ZERO_STATIC_ENTRY) || defined(MPK_STABLE_ROOT_ASSIGNMENT) || !defined(MPK_LOCAL_REDUCE_READY)
++#error "Counter layout experiment requires original zero-lending guarded FIFO"
++#endif
++#if !defined(MODE_OFFLINE) || !defined(USE_NVSHMEM)
++#error "Counter layout experiment supports offline NVSHMEM only"
++#endif
++#endif
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -2515,7 +2523,7 @@
+   //            cudaMemcpyHostToDevice);
+   //  Initialize all event counters
+   global_runtime_config.all_event_counters =
+-      gpu_malloc<EventCounter>(all_events.size() * sizeof(EventCounter));
++      gpu_malloc<EventCounter>(mpk_counter::capacity(all_events.size()) * sizeof(EventCounter));
+   global_runtime_config.all_event_num_triggers =
+       gpu_malloc<int>(all_events.size() * sizeof(int));
+   std::vector<int> host_all_event_counters;
+--- a/include/mirage/persistent_kernel/runtime_header.h
++++ b/include/mirage/persistent_kernel/runtime_header.h
+@@ -18,6 +18,7 @@
+ #include "mirage/config.h"
+ #include <cuda_runtime.h>
+ #include "queue_policy.h"
++#include "counter_layout.h"
+ 
+ #ifdef USE_NVSHMEM
+ #include <nvshmem.h>
+@@ -404,7 +405,7 @@
+   unsigned long long int *worker_queue_last_ready_task_id;
+   unsigned long long int *sched_queue_last_ready_event_id;
+   unsigned long long int *sched_queue_next_free_event_id;
+-  EventCounter *all_event_counters;
++  mpk_counter::Storage all_event_counters;
+ #if MPK_QUEUE_POLICY == 3
+   unsigned long long *ready_event_bits;
+   size_t ready_words_per_epoch;
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,18 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _counter_layout_mode():
++    raw=os.environ.get("MPK_COUNTER_LAYOUT","0")
++    if raw not in ("0","1","2","3"):raise ValueError("Invalid counter_layout_mode")
++    mode=int(raw)
++    if mode:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":
++            raise ValueError("counter_layout_mode requires zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll() or _skip_ready_sleep() or _stable_root_assignment() or _zero_static_entry():
++            raise ValueError("counter_layout_mode cannot mix with ordering,entry or polling experiments")
++    return mode
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -195,6 +207,7 @@
+ 
+ HARD_CODE = """
+ #include <Python.h>
++#include <cstring>
+ #include <cstdint>
+ #include <cuda_runtime.h>
+ #include <string>
+@@ -368,6 +381,12 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  PyObject *counter_layout_proof=Py_BuildValue("(iiKKKK)",MPK_COUNTER_LAYOUT,global_runtime_config.num_events,
++      static_cast<unsigned long long>(mpk_counter::capacity(global_runtime_config.num_events)),
++      static_cast<unsigned long long>(sizeof(mpk_counter::Storage)),
++      static_cast<unsigned long long>(sizeof(RuntimeConfig)),
++      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(mpk_counter::raw(global_runtime_config.all_event_counters))%128));
++  PyDict_SetItemString(result,"compiled_counter_layout",counter_layout_proof);Py_DECREF(counter_layout_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -438,8 +457,21 @@
+   if (!PyArg_ParseTuple(args, "s", &name)) return NULL;
+   void *pointer = nullptr; size_t bytes = 0;
+   if (std::string(name) == "__event_counters") {
++#if MPK_COUNTER_LAYOUT!=0
++    // Untimed diagnostic export retains logical event ordering for the same
++    // counter oracle used by the original implementation.
++    const size_t count=global_runtime_config.num_events;
++    std::vector<mpk_counter::Counter> physical(mpk_counter::capacity(count));
++    cudaError_t error=cudaMemcpy(physical.data(),mpk_counter::raw(global_runtime_config.all_event_counters),physical.size()*sizeof(mpk_counter::Counter),cudaMemcpyDeviceToHost);
++    if(error!=cudaSuccess) {PyErr_SetString(PyExc_RuntimeError,cudaGetErrorString(error));return NULL;}
++    PyObject *data=PyBytes_FromStringAndSize(NULL,count*sizeof(mpk_counter::Counter));
++    if(!data) return NULL;
++    for(size_t i=0;i<count;++i) std::memcpy(PyBytes_AS_STRING(data)+i*sizeof(mpk_counter::Counter),&physical[mpk_counter::index(i)],sizeof(mpk_counter::Counter));
++    return data;
++#else
+     pointer = global_runtime_config.all_event_counters;
+     bytes = global_runtime_config.num_events * sizeof(unsigned long long);
++#endif
+   } else if (std::string(name) == "__output_tokens") {
+     pointer = global_runtime_config.output_tokens;
+     bytes = MPK_MAX_NUM_BATCHED_TOKENS * sizeof(long long);
+@@ -570,6 +602,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_COUNTER_LAYOUT="+str(_counter_layout_mode()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1037,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "counter_layout_mode": _counter_layout_mode(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1077,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("counter_layout_mode",0)!=_counter_layout_mode():
++            errors.append("counter_layout_mode: incompatible physical event counter indexing")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():
+--- a/include/mirage/persistent_kernel/counter_layout.h
++++ b/include/mirage/persistent_kernel/counter_layout.h
+@@ -0,0 +1,63 @@
++#pragma once
++#include <cstddef>
++#include <cstdint>
++#include <type_traits>
++#ifndef MPK_COUNTER_LAYOUT
++#define MPK_COUNTER_LAYOUT 0
++#endif
++#if MPK_COUNTER_LAYOUT<0 || MPK_COUNTER_LAYOUT>3
++#error "Invalid event counter layout"
++#endif
++#ifdef __CUDACC__
++#define MPK_COUNTER_INLINE __host__ __device__ __forceinline__
++#else
++#define MPK_COUNTER_INLINE inline
++#endif
++namespace mpk_counter {
++using Counter=unsigned long long;
++constexpr int mode=MPK_COUNTER_LAYOUT;
++MPK_COUNTER_INLINE constexpr std::size_t index(std::size_t logical) {
++#if MPK_COUNTER_LAYOUT==1
++ return (logical&~std::size_t(255))|((logical&15)<<4)|((logical>>4)&15);
++#elif MPK_COUNTER_LAYOUT==2
++ return logical*4;
++#elif MPK_COUNTER_LAYOUT==3
++ return logical*16;
++#else
++ return logical;
++#endif
++}
++MPK_COUNTER_INLINE constexpr std::size_t capacity(std::size_t logical_count) {
++#if MPK_COUNTER_LAYOUT==1
++ return (logical_count+255)&~std::size_t(255);
++#elif MPK_COUNTER_LAYOUT==2
++ return logical_count*4;
++#elif MPK_COUNTER_LAYOUT==3
++ return logical_count*16;
++#else
++ return logical_count;
++#endif
++}
++struct View {
++ Counter *data;
++ MPK_COUNTER_INLINE Counter &operator[](std::size_t logical) const {return data[index(logical)];}
++ MPK_COUNTER_INLINE operator Counter*() const {return data;}
++ MPK_COUNTER_INLINE View &operator=(Counter *pointer) {data=pointer;return *this;}
++};
++static_assert(sizeof(Counter)==8,"Counter width must remain64bits");
++static_assert(sizeof(View)==sizeof(Counter*) && alignof(View)==alignof(Counter*),"Counter view must preserve pointer layout");
++static_assert(std::is_trivially_copyable<View>::value,"Counter view must support raw RuntimeConfig copy");
++#if MPK_COUNTER_LAYOUT==0
++using Storage=Counter*;
++#else
++using Storage=View;
++#endif
++MPK_COUNTER_INLINE Counter *raw(Storage const &storage) {
++#if MPK_COUNTER_LAYOUT==0
++ return storage;
++#else
++ return storage.data;
++#endif
++}
++}
++#undef MPK_COUNTER_INLINE

@@ -1,0 +1,86 @@
+[
+  {
+    "family": "math",
+    "iterations": 2000,
+    "evaluated": 1957,
+    "accepted": 417,
+    "moved_slots": 1962,
+    "seed": 20261123,
+    "baseline_ns": [
+      171865120,
+      172470016,
+      174131616
+    ],
+    "candidate_ns": [
+      171841920,
+      172443712,
+      174104032
+    ],
+    "modeled_reduction_ms": [
+      0.0232,
+      0.026304,
+      0.027584
+    ],
+    "modeled_reduction_percent": [
+      0.01349895778736121,
+      0.015251346645672736,
+      0.015840891294549575
+    ]
+  },
+  {
+    "family": "communication",
+    "iterations": 2000,
+    "evaluated": 1980,
+    "accepted": 404,
+    "moved_slots": 3470,
+    "seed": 20261124,
+    "baseline_ns": [
+      171865120,
+      172470016,
+      174131616
+    ],
+    "candidate_ns": [
+      171807872,
+      172413408,
+      174073216
+    ],
+    "modeled_reduction_ms": [
+      0.057248,
+      0.056608,
+      0.0584
+    ],
+    "modeled_reduction_percent": [
+      0.03330984204357179,
+      0.03282193700265834,
+      0.033537849898546135
+    ]
+  },
+  {
+    "family": "reductions",
+    "iterations": 2500,
+    "evaluated": 2464,
+    "accepted": 311,
+    "moved_slots": 4914,
+    "seed": 20261125,
+    "baseline_ns": [
+      171865120,
+      172470016,
+      174131616
+    ],
+    "candidate_ns": [
+      171786944,
+      172391904,
+      174052928
+    ],
+    "modeled_reduction_ms": [
+      0.078176,
+      0.078112,
+      0.078688
+    ],
+    "modeled_reduction_percent": [
+      0.04548683293038591,
+      0.04529019119473565,
+      0.045188807068785586
+    ]
+  }
+]

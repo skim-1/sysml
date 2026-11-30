@@ -1,0 +1,27 @@
+import fs from 'node:fs/promises';
+import {Workbook,SpreadsheetFile}from '@oai/artifact-tool';
+const R=new URL('./',import.meta.url);const data=JSON.parse(await fs.readFile(new URL('multigpu-summary.json',R),'utf8')).cases;
+const control=JSON.parse(await fs.readFile(new URL('one-gpu-control-phases.json',R),'utf8')).means;
+const wb=Workbook.create(),s=wb.worksheets.add('Chart data');s.showGridLines=false;
+s.getRange('A1:H28').format.font={name:'Arial',size:11,color:'#222222'};
+s.getRange('A1').values=[['MPK: one- and four-GPU measurements']];s.getRange('A1').format.font={name:'Arial',size:16,bold:true};
+s.getRange('A2').values=[['Qwen3-8B, batch 1, five measured trials. Latencies in ms. Existing scheduler.']];
+s.getRange('A4:E4').values=[['Input tokens','1 GPU baseline','4 GPU baseline','1 GPU traced','4 GPU traced']];
+s.getRange('A5:A6').values=[['36 tokens'],['115 tokens']];
+s.getRange('A9:H9').values=[['Short prompt','Compute task','Communication task','Dependency poll','Block barrier','Queue/load','Signaling','Other']];
+const keys=['compute','communication_task','dependency_poll','block_barrier','queue_load','completion_signal','other'];
+s.getRange('A10:H11').values=[['1 GPU',...keys.map(k=>control.short[k])],['4 GPUs',...keys.map(k=>Object.values(data.short.trace_means_by_rank).reduce((a,r)=>a+r[k+'_ms_per_worker'],0)/4)]];
+s.getRange('A13').values=[['Worker phase sums /96 per GPU. Four-GPU row averages all ranks and trials.']];
+s.getRange('A15:F15').values=[['Input tokens','Trial','1 GPU baseline','4 GPU baseline','1 GPU traced','4 GPU traced']];
+const rows=[];for(const [c,n]of [['short',36],['long',115]])for(let i=0;i<5;i++){const d=data[c];rows.push([n,i+1,d.one_gpu_control_baseline_gpu_ms.values[i],d.baseline_rank_max_gpu_ms.values[i],d.one_gpu_control_profiled_gpu_ms.values[i],d.profiled_rank_max_gpu_ms.values[i]]);}
+s.getRange('A16:F25').values=rows;
+s.getRange('B5:E6').formulas=[['=AVERAGE(C16:C20)','=AVERAGE(D16:D20)','=AVERAGE(E16:E20)','=AVERAGE(F16:F20)'],['=AVERAGE(C21:C25)','=AVERAGE(D21:D25)','=AVERAGE(E21:E25)','=AVERAGE(F21:F25)']];
+s.getRange('A27').values=[['Sources: multigpu-summary.json, one-gpu-control-phases.json and latency-comparison-trials.csv.']];
+s.getRange('A28').values=[['Four-GPU latency is the maximum rank-local CUDA-event duration in each trial.']];
+for(const a of ['A4:E4','A9:H9','A15:F15'])s.getRange(a).format={fill:'#A93210',font:{name:'Arial',size:11,color:'#FFFFFF',bold:true},rowHeight:30};
+s.getRange('A1:H28').format.rowHeight=24;s.getRange('A:A').format.columnWidthPx=190;s.getRange('B:H').format.columnWidthPx=155;
+for(const a of ['B5:E6','B10:H11','C16:F25'])s.getRange(a).setNumberFormat('0.000');
+s.getRange('A16:B25').setNumberFormat('0');
+wb.recalculate();console.log((await wb.inspect({kind:'table',range:'Chart data!A4:E6',include:'values,formulas',tableMaxRows:3,tableMaxCols:5,maxChars:1500})).ndjson);
+const img=await wb.render({sheetName:'Chart data',range:'A4:H11',scale:1.3,format:'png'});await fs.writeFile(new URL('chart-data-preview.png',R),new Uint8Array(await img.arrayBuffer()));
+await(await SpreadsheetFile.exportXlsx(wb)).save(new URL('chart-data.xlsx',R).pathname);

@@ -19,6 +19,103 @@ from .multigpu import (
 from typing import Optional
 from .kv_planner import KVGroupSpec
 
+def _gpu_local_poll():
+    setting = os.environ.get("MPK_GPU_LOCAL_POLL", "0")
+    if setting not in ("0", "1"):
+        raise ValueError("MPK_GPU_LOCAL_POLL must be 0 or 1")
+    return setting == "1"
+
+
+def _fast_empty_signals():
+    setting = os.environ.get("MPK_FAST_EMPTY_SIGNALS", "0")
+    if setting not in ("0", "1"):
+        raise ValueError("MPK_FAST_EMPTY_SIGNALS must be 0 or 1")
+    return setting == "1"
+
+
+def _skip_ready_sleep():
+    setting = os.environ.get("MPK_SKIP_READY_SLEEP", "0")
+    if setting not in ("0", "1"):
+        raise ValueError("MPK_SKIP_READY_SLEEP must be 0 or 1")
+    return setting == "1"
+
+
+def _stable_root_assignment():
+    setting = os.environ.get("MPK_STABLE_ROOT_ASSIGNMENT", "0")
+    if setting not in ("0", "1"):
+        raise ValueError("MPK_STABLE_ROOT_ASSIGNMENT must be 0 or 1")
+    return setting == "1"
+
+
+def _queue_publish_batch():
+    value = os.environ.get("MPK_QUEUE_PUBLISH_BATCH", "0")
+    if value not in ("0", "1", "4", "16"):
+        raise ValueError("MPK_QUEUE_PUBLISH_BATCH must be 0, 1, 4 or 16")
+    return int(value)
+
+
+def _assigned_profiler_scope():
+    setting=os.environ.get("TEAM24_SM_SCHEDULER_ONLY","0")
+    if setting not in ("0","1"):
+        raise ValueError("TEAM24_SM_SCHEDULER_ONLY must be 0 or 1")
+    enabled=os.environ.get("TEAM24_ASSIGNED_SM_PROFILER")=="1"
+    if setting=="1" and not enabled:
+        raise ValueError("Scheduler-only scope requires the assigned profiler")
+    return "scheduler" if setting=="1" else "full" if enabled else "off"
+
+
+def _identity_control():
+    mode=os.environ.get("MPK_IDENTITY_CONTROL","none")
+    if mode not in ("none","sync","state","zero_split","zero_unified"):
+        raise ValueError("Invalid MPK_IDENTITY_CONTROL")
+    if mode=="none": return mode
+    if os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo" or os.environ.get("MPK_LEND_CHUNK_ROWS","0")!="0":
+        raise ValueError("Identity controls require FIFO and no chunking")
+    if os.environ.get("MPK_LENDING_BLOCKS","0")!="0":
+        raise ValueError("Identity controls require zero lending blocks")
+    expected="dynamic_state" if mode.startswith("zero_") else "fifo"
+    if os.environ.get("MPK_RUNTIME_POLICY","fifo")!=expected:
+        raise ValueError("Identity control runtime policy mismatch")
+    unified="1" if mode=="zero_unified" else "0"
+    if os.environ.get("MPK_UNIFIED_LENDING","0")!=unified:
+        raise ValueError("Identity control worker path mismatch")
+    return mode
+
+
+def _lending_chunk_rows():
+    setting=os.environ.get("MPK_LEND_CHUNK_ROWS", "0")
+    if not setting.isdigit() or str(int(setting))!=setting or not 0<=int(setting)<=1024:
+        raise ValueError("MPK_LEND_CHUNK_ROWS must be an integer from 0 to 1024")
+    rows=int(setting)
+    if rows and not _unified_lending():
+        raise ValueError("Chunked lending requires MPK_UNIFIED_LENDING=1")
+    return rows
+
+
+def _unified_lending():
+    setting = os.environ.get("MPK_UNIFIED_LENDING", "0")
+    if setting not in ("0", "1"):
+        raise ValueError("MPK_UNIFIED_LENDING must be 0 or 1")
+    enabled = setting == "1"
+    if enabled and os.environ.get("MPK_RUNTIME_POLICY", "fifo") != "dynamic_state":
+        raise ValueError("Unified lending requires dynamic_state")
+    return enabled
+
+
+def _local_reduce_ready_enabled():
+    """Dynamic roles require local as well as remote reduction readiness.
+
+    The override supports matched FIFO controls and reproduction of old runs.
+    """
+    setting = os.environ.get("MPK_LOCAL_REDUCE_READY")
+    if setting is None:
+        return os.environ.get("MPK_RUNTIME_POLICY", "fifo") in (
+            "dynamic", "dynamic_sync", "dynamic_state")
+    if setting not in ("0", "1"):
+        raise ValueError("MPK_LOCAL_REDUCE_READY must be 0 or 1")
+    return setting == "1"
+
+
 HARD_CODE = """
 #include <Python.h>
 #include <cstdint>
@@ -192,7 +289,55 @@ static PyObject *store_i32_release(PyObject *self, PyObject *args) {
   Py_RETURN_NONE;
 }
 
+static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+  PyObject *result = PyDict_New();
+#ifdef MPK_DYNAMIC_ROLES
+  std::vector<unsigned long long> stats(2 * global_runtime_config.num_workers);
+  cudaError_t err = cudaMemcpy(stats.data(), global_runtime_config.dynamic_role_stats,
+                               stats.size() * sizeof(unsigned long long), cudaMemcpyDeviceToHost);
+  if (err != cudaSuccess) { Py_DECREF(result); PyErr_SetString(PyExc_RuntimeError, cudaGetErrorString(err)); return NULL; }
+  PyObject *values = PyList_New(stats.size());
+  for (size_t i = 0; i < stats.size(); ++i) PyList_SET_ITEM(values, i, PyLong_FromUnsignedLongLong(stats[i]));
+  PyDict_SetItemString(result, "dynamic_worker_role_and_task_counts", values); Py_DECREF(values);
+#endif
+#ifdef MPK_HIERARCHICAL
+  unsigned long long stats[2];
+  cudaError_t err = cudaMemcpy(stats, global_runtime_config.hierarchy_stats,
+                               sizeof(stats), cudaMemcpyDeviceToHost);
+  if (err != cudaSuccess) { Py_DECREF(result); PyErr_SetString(PyExc_RuntimeError, cudaGetErrorString(err)); return NULL; }
+  PyObject *values = Py_BuildValue("(KK)", stats[0], stats[1]);
+  PyDict_SetItemString(result, "hierarchy_admissions_and_last_epoch", values); Py_DECREF(values);
+#endif
+  return result;
+}
+
+static PyObject *snapshot_tensor_func(PyObject *self, PyObject *args) {
+  char const *name;
+  if (!PyArg_ParseTuple(args, "s", &name)) return NULL;
+  void *pointer = nullptr; size_t bytes = 0;
+  if (std::string(name) == "__event_counters") {
+    pointer = global_runtime_config.all_event_counters;
+    bytes = global_runtime_config.num_events * sizeof(unsigned long long);
+  } else if (std::string(name) == "__output_tokens") {
+    pointer = global_runtime_config.output_tokens;
+    bytes = MPK_MAX_NUM_BATCHED_TOKENS * sizeof(long long);
+  } else if (std::string(name) == "__input_tokens") {
+    pointer = global_runtime_config.input_tokens;
+    bytes = MPK_MAX_NUM_BATCHED_TOKENS * sizeof(long long);
+  } else {
+    auto it = team24_debug_buffers.find(name);
+    if (it == team24_debug_buffers.end()) { PyErr_SetString(PyExc_KeyError, name); return NULL; }
+    pointer = it->second.first; bytes = it->second.second;
+  }
+  PyObject *data = PyBytes_FromStringAndSize(NULL, bytes);
+  if (!data) return NULL;
+  cudaError_t error = cudaMemcpy(PyBytes_AS_STRING(data), pointer, bytes, cudaMemcpyDeviceToHost);
+  if (error != cudaSuccess) { Py_DECREF(data); PyErr_SetString(PyExc_RuntimeError, cudaGetErrorString(error)); return NULL; }
+  return data;
+}
 static PyMethodDef ModuleMethods[] = {
+  {"snapshot_tensor_func", snapshot_tensor_func, METH_VARARGS, "copy named diagnostic buffers after timing"},
+  {"experimental_stats_func", experimental_stats_func, METH_NOARGS, "read experiment counters outside timing"},
   {"init_func", init_func, METH_VARARGS, "initialize persistent kernel"},
   {"init_request_func", init_request_func, METH_VARARGS, "initialize request resources"},
   {"launch_func", launch_func, METH_VARARGS, "launch persistent kernel"},
@@ -267,6 +412,20 @@ def get_compile_command(
     use_cutlass_kernel=True,
     test_mode=False,
 ):
+    queue_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
+    policy_codes = {"fifo": 0, "ready": 1, "ready_priority": 2, "published_bitmap": 3, "static_control": 0, "static_critical": 0}
+    if queue_policy not in policy_codes:
+        raise ValueError(f"Invalid MPK_QUEUE_POLICY: {queue_policy}")
+    runtime_policy = os.environ.get("MPK_RUNTIME_POLICY", "fifo")
+    runtime_defines = {"fifo": [], "coordinator_fifo": ["-DMPK_COORDINATOR_FIFO"],
+                       "dynamic": ["-DMPK_DYNAMIC_ROLES", "-DMPK_LENDING_BLOCKS=" + os.environ.get("MPK_LENDING_BLOCKS", "4")],
+                       "dynamic_sync": ["-DMPK_DYNAMIC_ROLES", "-DMPK_SYNC_PREPARE", "-DMPK_LENDING_BLOCKS=" + os.environ.get("MPK_LENDING_BLOCKS", "4")],
+                       "dynamic_state": ["-DMPK_DYNAMIC_ROLES", "-DMPK_SYNC_PREPARE", "-DMPK_EXPLICIT_WORKER_STATE", "-DMPK_LENDING_BLOCKS=" + os.environ.get("MPK_LENDING_BLOCKS", "4")],
+                       "hierarchical": ["-DMPK_HIERARCHICAL"]}
+    if runtime_policy not in runtime_defines:
+        raise ValueError(f"Invalid MPK_RUNTIME_POLICY: {runtime_policy}")
+    if runtime_policy != "fifo" and queue_policy != "fifo":
+        raise ValueError("runtime alternatives require FIFO worker queues")
     max_worker_per_scheduler = 128
     if num_workers != None and num_local_schedulers != None and num_remote_schedulers != None:
         min_schedulers = 0
@@ -287,6 +446,21 @@ def get_compile_command(
         # "per-thread",
         file_name,
         "-O3",
+        f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+        *runtime_defines[runtime_policy],
+        *(["-DTEAM24_SM_SCHEDULER_ONLY"] if _assigned_profiler_scope()=="scheduler" else []),
+        *({"none":[], "sync":["-DMPK_SYNC_PREPARE"],
+           "state":["-DMPK_EXPLICIT_WORKER_STATE"],
+           "zero_split":["-DMPK_ALLOW_ZERO_LENDING"],
+           "zero_unified":["-DMPK_ALLOW_ZERO_LENDING"]}[_identity_control()]),
+        *(["-DMPK_UNIFIED_LENDING"] if _unified_lending() else []),
+        *([f"-DMPK_LEND_CHUNK_ROWS={_lending_chunk_rows()}"] if _lending_chunk_rows() else []),
+        *(["-DMPK_GPU_LOCAL_POLL"] if _gpu_local_poll() else []),
+        *(["-DMPK_FAST_EMPTY_SIGNALS"] if _fast_empty_signals() else []),
+        *(["-DMPK_SKIP_READY_SLEEP"] if _skip_ready_sleep() else []),
+        *(["-DMPK_STABLE_ROOT_ASSIGNMENT"] if _stable_root_assignment() else []),
+        *(["-DMPK_QUEUE_PUBLISH_BATCH=" + str(_queue_publish_batch())] if _queue_publish_batch() else []),
+        *(["-DMPK_LOCAL_REDUCE_READY"] if _local_reduce_ready_enabled() else []),
         # Use following flags when debugging
         # "-O0",
         # "-g",
@@ -381,7 +555,7 @@ def get_compile_command(
             "-arch=native",
         ]
     
-    if profiling:
+    if profiling and os.environ.get("TEAM24_ASSIGNED_SM_PROFILER") != "1":
         flags = flags + ["-DMPK_ENABLE_PROFILING"]
 
     return common_cmd + specific_cmd + flags
@@ -693,6 +867,24 @@ class PersistentKernel:
         """Save kernel config for validation when loading."""
         metadata = {
             "mode": self.mode,
+            "queue_policy": os.environ.get("MPK_QUEUE_POLICY", "fifo"),
+            "local_reduce_ready": _local_reduce_ready_enabled(),
+            "unified_lending": _unified_lending(),
+            "identity_control": _identity_control(),
+            "assigned_profiler_scope": _assigned_profiler_scope(),
+            "lending_chunk_rows": _lending_chunk_rows(),
+            "queue_publish_batch": _queue_publish_batch(),
+            "stable_root_assignment": _stable_root_assignment(),
+            "skip_ready_sleep": _skip_ready_sleep(),
+            "fast_empty_signals": _fast_empty_signals(),
+            "gpu_local_poll": _gpu_local_poll(),
+            "runtime_policy": os.environ.get("MPK_RUNTIME_POLICY", "fifo"),
+            "communication_buffers": int(os.environ.get("MPK_COMMUNICATION_BUFFERS", "1")),
+            "lending_blocks": int(os.environ.get("MPK_LENDING_BLOCKS", "4")) if os.environ.get("MPK_RUNTIME_POLICY") in ("dynamic", "dynamic_sync", "dynamic_state") else 0,
+            "num_workers": self.num_workers,
+            "lm_head_partitions": int(os.environ.get("MPK_LM_HEAD_PARTITIONS", str(self.num_workers))),
+            "num_local_schedulers": self.num_local_schedulers,
+            "num_remote_schedulers": self.num_remote_schedulers,
             "max_seq_length": self.max_seq_length,
             "max_num_batched_requests": self.max_num_batched_requests,
             "max_num_batched_tokens": self.max_num_batched_tokens,
@@ -713,6 +905,44 @@ class PersistentKernel:
             saved = json.load(f)
         
         errors = []
+        if saved.get("assigned_profiler_scope","off")!=_assigned_profiler_scope():
+            errors.append("assigned_profiler_scope: compiled instrumentation mismatch")
+        if saved.get("identity_control","none")!=_identity_control():
+            errors.append("identity_control: compiled diagnostic mismatch")
+        if saved.get("lending_chunk_rows", 0)!=_lending_chunk_rows():
+            errors.append("lending_chunk_rows: compiled chunk size mismatch")
+        if saved.get("unified_lending", False) != _unified_lending():
+            errors.append("unified_lending: compiled role implementation mismatch")
+        if "MPK_LM_HEAD_PARTITIONS" in os.environ:
+            requested_parts = int(os.environ["MPK_LM_HEAD_PARTITIONS"])
+            if saved.get("lm_head_partitions", saved.get("num_workers")) != requested_parts:
+                errors.append("lm_head_partitions: compiled head task graph mismatch")
+        if saved.get("gpu_local_poll", False) != _gpu_local_poll():
+            errors.append("gpu_local_poll: compiled local dependency scope mismatch")
+        if saved.get("fast_empty_signals", False) != _fast_empty_signals():
+            errors.append("fast_empty_signals: compiled completion protocol mismatch")
+        if saved.get("skip_ready_sleep", False) != _skip_ready_sleep():
+            errors.append("skip_ready_sleep: compiled polling policy mismatch")
+        if saved.get("stable_root_assignment", False) != _stable_root_assignment():
+            errors.append("stable_root_assignment: compiled placement policy mismatch")
+        if saved.get("queue_publish_batch", 0) != _queue_publish_batch():
+            errors.append("queue_publish_batch: compiled queue protocol mismatch")
+        if bool(saved.get("local_reduce_ready", False)) != _local_reduce_ready_enabled():
+            errors.append("local_reduce_ready: compiled kernel readiness check mismatch")
+        # Metadata predating this experiment describes the FIFO baseline.
+        current_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
+        if saved.get("queue_policy", "fifo") != current_policy:
+            errors.append("queue_policy: compiled kernel does not match requested policy")
+        if saved.get("communication_buffers", 1) != int(os.environ.get("MPK_COMMUNICATION_BUFFERS", "1")):
+            errors.append("communication_buffers: compiled kernel storage configuration mismatch")
+        requested_runtime = os.environ.get("MPK_RUNTIME_POLICY", "fifo")
+        if saved.get("runtime_policy", "fifo") != requested_runtime:
+            errors.append("runtime_policy: compiled kernel does not match requested runtime")
+        if requested_runtime in ("dynamic", "dynamic_sync", "dynamic_state") and saved.get("lending_blocks") != int(os.environ.get("MPK_LENDING_BLOCKS", "4")):
+            errors.append("lending_blocks: compiled kernel role configuration mismatch")
+        for key in ("num_workers", "num_local_schedulers", "num_remote_schedulers"):
+            if key in saved and saved[key] != getattr(self, key):
+                errors.append(f"{key}: compiled kernel resource configuration mismatch")
         checks = [
             ("mode", self.mode),
             ("max_seq_length", self.max_seq_length),
@@ -3226,6 +3456,34 @@ class PersistentKernel:
         os.makedirs(tempdir, exist_ok=True)
         results = self.kn_graph.generate_task_graph(num_gpus=self.world_size, my_gpu_id=self.mpi_rank)
 
+        dispatch_audit = None
+        dispatch_mapping = None
+        dispatch_prefix = ""
+        policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
+        if policy in ("static_control", "static_critical"):
+            if self.mode != "offline" or self.total_num_requests != 1:
+                raise ValueError("static dispatch experiment supports one offline request")
+            from .dispatch_order import prepare_dispatch_code
+            profile_path = os.environ.get("MPK_PRIORITY_PROFILE")
+            if not profile_path:
+                raise ValueError("MPK_PRIORITY_PROFILE is required for static dispatch")
+            dispatch_prefix, dispatch_audit, dispatch_mapping = prepare_dispatch_code(
+                json.loads(results["json_file"]), self.mpi_rank, self.world_size,
+                self.num_workers, policy, profile_path)
+
+        # Host-only registration for a frozen correctness diagnostic.
+        import re
+        src = results["cuda_code"]
+        allocs = dict(re.findall(r"cudaMalloc\(&([A-Za-z_][A-Za-z_0-9]*),\s*(\d+)\)", src))
+        allocs.update(dict(re.findall(r"void \*([A-Za-z_][A-Za-z_0-9]*) = nvshmem_malloc\((\d+)\)", src)))
+        names = ["argmax_in", "argmax_part_value", "argmax_part_index", "rmsnorm_out", "mlp_final", "attn_allreduce_out"]
+        if not all(name in allocs for name in names):
+            raise ValueError("diagnostic buffer allocation size unavailable")
+        names += [name for name in ["attn_proj_out", "mlp_out", "all_reduce_buf", "all_reduce_buf_alt"] if name in allocs]
+        registration = "\n".join('  team24_debug_buffers["'+name+'"] = {all_tensors.at("'+name+'"), '+allocs[name]+'};' for name in names) + "\n"
+        anchor = "  construct_task_graph(num_gpus, my_gpu_id, all_tasks, all_events, first_tasks, all_tensors);"
+        if src.count(anchor) != 1: raise ValueError("diagnostic graph registration anchor missing")
+        results["cuda_code"] = src.replace(anchor, registration+anchor)
         cuda_code_path = os.path.join(tempdir, "test.cu")
         so_path = os.path.join(tempdir, "test" + sysconfig.get_config_var("EXT_SUFFIX"))
         # check json file
@@ -3236,10 +3494,13 @@ class PersistentKernel:
             f.write(results["json_file"])
         hard_code = HARD_CODE
         with open(cuda_code_path, "w") as f:
-            f.write(results["cuda_code"] + hard_code)
+            f.write(dispatch_prefix + results["cuda_code"] + hard_code)
             
         if output_dir is not None:
             os.makedirs(output_dir, exist_ok=True)
+            if dispatch_audit is not None:
+                with open(os.path.join(output_dir, f"dispatch_audit_rank{self.mpi_rank}.json"), "w") as audit_file:
+                    json.dump(dict(dispatch_audit, dispatch_mapping=dispatch_mapping), audit_file, indent=2)
             shutil.copy(cuda_code_path, os.path.join(output_dir, f"test_rank{self.mpi_rank}.cu"))
             shutil.copy(json_file_path, os.path.join(output_dir, f"task_graph_rank{self.mpi_rank}.json"))
             so_output_path = os.path.join(output_dir, f"mpk_launcher_rank{self.mpi_rank}.cpython-{sys.version_info.major}{sys.version_info.minor}-x86_64-linux-gnu.so")
@@ -3373,9 +3634,12 @@ class PersistentKernel:
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         self.init_func = getattr(mod, "init_func")
+        self.init_request_func = getattr(mod, "init_request_func")
         self.launch_func = getattr(mod, "launch_func")
         self.wait_func = getattr(mod, "wait_func")
         self.finalize_func = getattr(mod, "finalize_func")
+        self.experimental_stats_func = getattr(mod, "experimental_stats_func", lambda: {})
+        self.snapshot_tensor_func = getattr(mod, "snapshot_tensor_func", None)
         self.load_i32_acquire = getattr(mod, "load_i32_acquire")
         self.store_i32_release = getattr(mod, "store_i32_release")
         print("Finished megakernel compilation...")
@@ -3506,10 +3770,13 @@ class PersistentKernel:
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         self.init_func = getattr(mod, "init_func")
+        self.init_request_func = getattr(mod, "init_request_func")
         self.launch_func = getattr(mod, "launch_func")
         self.init_request_func = getattr(mod, "init_request_func")
         self.wait_func = getattr(mod, "wait_func")
         self.finalize_func = getattr(mod, "finalize_func")
+        self.experimental_stats_func = getattr(mod, "experimental_stats_func", lambda: {})
+        self.snapshot_tensor_func = getattr(mod, "snapshot_tensor_func", None)
         self.load_i32_acquire = getattr(mod, "load_i32_acquire")
         self.store_i32_release = getattr(mod, "store_i32_release")
         

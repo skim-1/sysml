@@ -1,0 +1,27 @@
+[
+  {
+    "case": "compile-reference",
+    "function": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+    "resources": "REG:255 STACK:368 SHARED:2256 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:712 TEXTURE:0 SURFACE:0 SAMPLER:0"
+  },
+  {
+    "case": "compile-static104",
+    "function": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+    "resources": "REG:255 STACK:400 SHARED:2256 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:712 TEXTURE:0 SURFACE:0 SAMPLER:0"
+  },
+  {
+    "case": "compile-static106",
+    "function": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+    "resources": "REG:255 STACK:448 SHARED:2256 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:712 TEXTURE:0 SURFACE:0 SAMPLER:0"
+  },
+  {
+    "case": "compile-dynamic104",
+    "function": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+    "resources": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+  },
+  {
+    "case": "compile-dynamic102",
+    "function": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+    "resources": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+  }
+]

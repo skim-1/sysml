@@ -1,0 +1,20 @@
+{
+  "source_report": "outputs/zero-split-confirmation-20261123/README.md",
+  "source_summary": "outputs/zero-split-confirmation-20261123/holdout-summary.json",
+  "raw_rank_trials_recomputed": true,
+  "process_pairs": 6,
+  "reference_median_ms": 156.33332061767578,
+  "candidate_median_ms": 153.81359100341797,
+  "median_latency_reduction_percent": 1.6117674749709932,
+  "mean_paired_benefit_ms": 2.1620966593424478,
+  "descriptive_95pct_t_interval_ms": [
+    0.8401870166165986,
+    3.484006302068297
+  ],
+  "all_six_pairs_positive": true,
+  "existing_numerical_records_inspected": 2328,
+  "same_graph_and_worker_assignments_in_saved_profiles": true,
+  "no_dynamic_lending_in_winning_configuration": true,
+  "mechanism_isolated": false,
+  "later_two_positive_twelve_pair_gate_satisfied": false
+}

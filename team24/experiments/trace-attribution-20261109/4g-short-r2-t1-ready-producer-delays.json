@@ -1,0 +1,110 @@
+{
+  "gpus": 4,
+  "case": "short",
+  "rank": 2,
+  "trial": 1,
+  "ready_to_start": {
+    "count": 7063,
+    "median_us": 2.4,
+    "p95_us": 3.552,
+    "max_us": 16.832
+  },
+  "ready_before_own_poll": {
+    "count": 7063,
+    "median_us": 0.0,
+    "p95_us": 0.0,
+    "max_us": 14.624
+  },
+  "fraction_ready_before_own_poll": 0.0361036386804474,
+  "mean_own_poll_after_ready_us": 0.29004332436641656,
+  "mean_own_barrier_after_ready_us": 0.37498400113266317,
+  "overlap_per_producer": {
+    "count": 7063,
+    "median_us": 2.4,
+    "p95_us": 3.52,
+    "max_us": 11.232
+  },
+  "overlap_union_wall_ms": 5.617408,
+  "normalized_consumer_wait_ms": 2.2729723333333336,
+  "examples": [
+    {
+      "iteration": 3,
+      "producer_task": 2,
+      "producer_type": 101,
+      "assigned_worker": 1,
+      "guaranteed_ready_to_start_us": 16.832,
+      "time_with_polling_consumers_us": 2.848,
+      "waiting_consumer_count": 8,
+      "ready_before_own_poll_us": 14.624,
+      "own_poll_after_ready_us": 0.416,
+      "own_barrier_after_ready_us": 0.384,
+      "ready_ms_from_first_graph": 26.816256,
+      "start_ms_from_first_graph": 26.833088
+    },
+    {
+      "iteration": 6,
+      "producer_task": 2,
+      "producer_type": 101,
+      "assigned_worker": 1,
+      "guaranteed_ready_to_start_us": 16.832,
+      "time_with_polling_consumers_us": 2.848,
+      "waiting_consumer_count": 7,
+      "ready_before_own_poll_us": 14.624,
+      "own_poll_after_ready_us": 0.416,
+      "own_barrier_after_ready_us": 0.384,
+      "ready_ms_from_first_graph": 65.316384,
+      "start_ms_from_first_graph": 65.333216
+    },
+    {
+      "iteration": 1,
+      "producer_task": 2,
+      "producer_type": 101,
+      "assigned_worker": 1,
+      "guaranteed_ready_to_start_us": 16.448,
+      "time_with_polling_consumers_us": 2.848,
+      "waiting_consumer_count": 6,
+      "ready_before_own_poll_us": 13.376,
+      "own_poll_after_ready_us": 0.416,
+      "own_barrier_after_ready_us": 0.384,
+      "ready_ms_from_first_graph": 0.0,
+      "start_ms_from_first_graph": 0.016448
+    },
+    {
+      "iteration": 4,
+      "producer_task": 2,
+      "producer_type": 101,
+      "assigned_worker": 1,
+      "guaranteed_ready_to_start_us": 16.384,
+      "time_with_polling_consumers_us": 2.464,
+      "waiting_consumer_count": 8,
+      "ready_before_own_poll_us": 14.176,
+      "own_poll_after_ready_us": 0.416,
+      "own_barrier_after_ready_us": 0.384,
+      "ready_ms_from_first_graph": 40.238432,
+      "start_ms_from_first_graph": 40.254816
+    },
+    {
+      "iteration": 5,
+      "producer_task": 2,
+      "producer_type": 101,
+      "assigned_worker": 1,
+      "guaranteed_ready_to_start_us": 16.096,
+      "time_with_polling_consumers_us": 2.4,
+      "waiting_consumer_count": 7,
+      "ready_before_own_poll_us": 13.92,
+      "own_poll_after_ready_us": 0.416,
+      "own_barrier_after_ready_us": 0.384,
+      "ready_ms_from_first_graph": 53.658016,
+      "start_ms_from_first_graph": 53.674112
+    }
+  ],
+  "producer_type_counts": {
+    "101": 7,
+    "119": 511,
+    "120": 504,
+    "116": 252,
+    "108": 5535,
+    "118": 252,
+    "110": 2
+  }
+}

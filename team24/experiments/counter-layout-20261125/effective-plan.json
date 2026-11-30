@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "name": "shuffle",
+      "mask": 1
+    },
+    {
+      "name": "pad32",
+      "mask": 2
+    },
+    {
+      "name": "pad128",
+      "mask": 3
+    }
+  ],
+  "screen_order": [
+    {
+      "name": "control",
+      "mask": 0
+    },
+    {
+      "name": "shuffle",
+      "mask": 1
+    },
+    {
+      "name": "pad32",
+      "mask": 2
+    },
+    {
+      "name": "pad128",
+      "mask": 3
+    },
+    {
+      "name": "pad128",
+      "mask": 3
+    },
+    {
+      "name": "pad32",
+      "mask": 2
+    },
+    {
+      "name": "shuffle",
+      "mask": 1
+    },
+    {
+      "name": "control",
+      "mask": 0
+    }
+  ],
+  "untraced_processes": 38,
+  "expected_rank_trial_checks": 6168,
+  "filter": "Only preflight instruction-stream equivalence used; no timing data used. Rank-zero compilation audit used to prioritize distinct candidates."
+}

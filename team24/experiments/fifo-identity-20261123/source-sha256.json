@@ -1,0 +1,608 @@
+{
+  "source": {
+    "demo/qwen3/demo.py": "fe13f87e46b83d6831e24d64d33dce5fb4de2e22f04ec5c45851112c02c63070",
+    "demo/qwen3/assigned_sm_adapter.py": "76914a295d95bdfb81bb99faf72ce8dcb848d01bc00081cc37f6d9aa8f39d8f3",
+    "include/mirage/persistent_kernel/persistent_kernel.cuh": "2a6d260cc0edacf9bc994b19d0761453f4e78951f2ee38984b53b58a4c0d4048",
+    "include/mirage/persistent_kernel/runtime_header.h": "5822dbda541a1005b98beb4c21553ef99125c55c6cb0248368147ced889b23d6",
+    "include/mirage/persistent_kernel/dynamic_roles.cuh": "b36bf01569ce2bf23072bfe7fec18aac5f1c1bd4db93db8802689f39142129f5",
+    "include/mirage/persistent_kernel/mpk_atoms.cuh": "aefad1c4112b36a613e5a12d8933b79f6edfbbeb92c91bf710970d5c6de1636d",
+    "include/mirage/persistent_kernel/queue_policy.h": "a480fdf4584d8333a16caa1e68d050859eeb1ecab5fb4179d637c9baedcaa988",
+    "include/mirage/persistent_kernel/profiler.h": "4cd67b6c11bd8d409f158686cf9b5887513177bb712697a522678671b695bedf",
+    "include/mirage/persistent_kernel/assigned_sm_hooks.cuh": "b9675297dcfc6456c94fb1a10221f57287d926c28599a07a47619d4fdd4dafab",
+    "python/mirage/mpk/persistent_kernel.py": "0370bc433f81da53ea14a793805f64c13d4a89131c3ec183f127d0946aa56682",
+    "python/mirage/mpk/profiler_persistent.py": "6e9d6928a82efbcc28d8ec778c513564616e8090e6bf585019013a0ad5d97082",
+    "python/mirage/mpk/dispatch_order.py": "053d1b8a56f5fa1e02699192f46838407cf02ae484d6f0085c243fa15479e5bf",
+    "python/mirage/_cython/core.pyx": "2b43d73efd15384185fab838c6cafb7fd50bf56f55a5adba48cfe06efddd82af",
+    "include/mirage/persistent_kernel/unified_lending.cuh": "2ba698ed03c00a06a0c8b87677454d0ba5989cb06a5a124e6a47e9a1adfb2949",
+    "include/mirage/persistent_kernel/chunked_lending.cuh": "dede6a21608e65aad178cfbac2f84dcba75c1a9be9dcdd7bbe3a3b9836b677ce"
+  },
+  "assigned_profiler_commit": "71fb1c1629ded75ada34422951f264aa2f3a0832",
+  "assigned_profiler_git_status": "",
+  "libraries": [
+    {
+      "case": "active-anchor",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4450ede0308f2c5399e2f71a9938b3937a47c97e486b331faf5707a0faf28a33"
+    },
+    {
+      "case": "active-anchor",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ab2182a3fefd9a49bc81f55cf82d3127de948a701b3a3a5ad532d4fb95f349ae"
+    },
+    {
+      "case": "active-anchor",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3e62e9fb194eff15f0306e50fbd579b1e069fdd01f2c6c44cc3fc4d60de3f30"
+    },
+    {
+      "case": "active-anchor",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ad9467b36d4113a518e95138385562dfd2f40c45f97318109c24ebea2a9afd7d"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "compile-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "compile-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "compile-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "compile-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "compile-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b8cf6c80781fb80cee510a4c52888558fc4427ac638b34bab69030077a68b58d"
+    },
+    {
+      "case": "compile-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "c5d9cc66278fe27bde11fa217145d5ead1ef97a1a4f7f872e64b93f4c1e43fa4"
+    },
+    {
+      "case": "compile-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "831753fca6d6bc76b7f750ce1b95003025f31130507da6593fe0bd55f299fb58"
+    },
+    {
+      "case": "compile-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b966b3da50ee3c1a13689e58eca3de60d2d2cb488d0bd029fda96b8b664b05c4"
+    },
+    {
+      "case": "compile-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "06d14b3b8032d4ec9db1a3bd4ff0df783adfb693bf748103cc66d4c2e8e4c39b"
+    },
+    {
+      "case": "compile-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "47fb16125c50c08da901fdc847ea850ac010c349de0cace62b47af33d37596bb"
+    },
+    {
+      "case": "compile-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e880de02bd4e1116e3f0e8350d4553a395ff10e11c17ff8ac074686b05c8c99b"
+    },
+    {
+      "case": "compile-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "54fa43e44ca653fa914858533770855c9dcda0f839497ae8f28a35cf2544f754"
+    },
+    {
+      "case": "compile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "29b51c3e2ebb4aa35e4198ab3de773388e954e7d7c7bffa4efab20cc6e5e60a8"
+    },
+    {
+      "case": "compile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "cc7adc7178316442332ff41b67bd1b91e94b1420a3f57289f31993f7cb69bf6e"
+    },
+    {
+      "case": "compile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e5d874069458258b4c0afcb3e4aa5c74e6e41ecd9057ff3a0749dbaec47e172b"
+    },
+    {
+      "case": "compile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "011cdfac261ff5b7c200c392f30f43df0bc6fad920a3d9cbadab7902365506e9"
+    },
+    {
+      "case": "osprofile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "48c5c523f94bb5c50af5fc53492dcd9cde9fe5e99e22f0dbcad277f5739b447f"
+    },
+    {
+      "case": "osprofile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "58f943a0c76cb82c258e41f81aafad572099c900e6d08e75d65911d4fc95705a"
+    },
+    {
+      "case": "osprofile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b49a1accd1a192af671e123f40ea69909a344ad50a0a712a6fe90e9f8a07d758"
+    },
+    {
+      "case": "osprofile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4bf047b1651f87632195e2c5332db40584d521f61562edca85d94f4ce3c8927c"
+    },
+    {
+      "case": "osprofile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a981704c773eaee3986c636c804155453448749e427a57fd55f05e47ce16d478"
+    },
+    {
+      "case": "osprofile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "0bf846b03067965c61f308d9597f6fb4642ad87f349fc7a0b696ffcb71c9806e"
+    },
+    {
+      "case": "osprofile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "318abefdeb73ca309098323aa6249c35a9ea5a3797bb96c28a3718bb51f31b25"
+    },
+    {
+      "case": "osprofile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d6ea45e981215af086bd7eefbb4181d1e5be6184cac6e72aeb2598f199acabec"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "34029433bdb6df09836c89655329248d0376edfd9a5fecd3086a74b13d650b9d"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2449019cf758097dbaf5f712cc8f406c7b447bf47fa4eff6e40ad5638b1ff548"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "87080bb73efab68fca772a44de7917308f20defbb39f75ac66f8bdf55b94a271"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "cbd4dd7c36a2efa1d57f01ab4249ea448e36e2ea50ba673186a20c2b885f72fb"
+    },
+    {
+      "case": "profile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "aaccc66526b1f2846480117631227dd6243613fc70ef6e0a0f035fd28a3f0f8d"
+    },
+    {
+      "case": "profile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a21d0210ab9d3a574e868ed460b4640f2fcf4320f3b66c10d9e26c332bf27b35"
+    },
+    {
+      "case": "profile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "0ee7872040f1ef810c3c190b59aefee995a319f28bc30d15e307c46afaaef868"
+    },
+    {
+      "case": "profile-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "109064eca50cda5453e57fedad072d7f67c881d720b554ee414359060710c0b4"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-11-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b8cf6c80781fb80cee510a4c52888558fc4427ac638b34bab69030077a68b58d"
+    },
+    {
+      "case": "repeat-11-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "c5d9cc66278fe27bde11fa217145d5ead1ef97a1a4f7f872e64b93f4c1e43fa4"
+    },
+    {
+      "case": "repeat-11-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "831753fca6d6bc76b7f750ce1b95003025f31130507da6593fe0bd55f299fb58"
+    },
+    {
+      "case": "repeat-11-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b966b3da50ee3c1a13689e58eca3de60d2d2cb488d0bd029fda96b8b664b05c4"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-12-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-13-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "29b51c3e2ebb4aa35e4198ab3de773388e954e7d7c7bffa4efab20cc6e5e60a8"
+    },
+    {
+      "case": "repeat-13-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "cc7adc7178316442332ff41b67bd1b91e94b1420a3f57289f31993f7cb69bf6e"
+    },
+    {
+      "case": "repeat-13-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e5d874069458258b4c0afcb3e4aa5c74e6e41ecd9057ff3a0749dbaec47e172b"
+    },
+    {
+      "case": "repeat-13-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "011cdfac261ff5b7c200c392f30f43df0bc6fad920a3d9cbadab7902365506e9"
+    },
+    {
+      "case": "repeat-14-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "06d14b3b8032d4ec9db1a3bd4ff0df783adfb693bf748103cc66d4c2e8e4c39b"
+    },
+    {
+      "case": "repeat-14-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "47fb16125c50c08da901fdc847ea850ac010c349de0cace62b47af33d37596bb"
+    },
+    {
+      "case": "repeat-14-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e880de02bd4e1116e3f0e8350d4553a395ff10e11c17ff8ac074686b05c8c99b"
+    },
+    {
+      "case": "repeat-14-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "54fa43e44ca653fa914858533770855c9dcda0f839497ae8f28a35cf2544f754"
+    },
+    {
+      "case": "repeat-15-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-15-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-15-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-15-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-2-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "06d14b3b8032d4ec9db1a3bd4ff0df783adfb693bf748103cc66d4c2e8e4c39b"
+    },
+    {
+      "case": "repeat-2-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "47fb16125c50c08da901fdc847ea850ac010c349de0cace62b47af33d37596bb"
+    },
+    {
+      "case": "repeat-2-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e880de02bd4e1116e3f0e8350d4553a395ff10e11c17ff8ac074686b05c8c99b"
+    },
+    {
+      "case": "repeat-2-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "54fa43e44ca653fa914858533770855c9dcda0f839497ae8f28a35cf2544f754"
+    },
+    {
+      "case": "repeat-3-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b8cf6c80781fb80cee510a4c52888558fc4427ac638b34bab69030077a68b58d"
+    },
+    {
+      "case": "repeat-3-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "c5d9cc66278fe27bde11fa217145d5ead1ef97a1a4f7f872e64b93f4c1e43fa4"
+    },
+    {
+      "case": "repeat-3-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "831753fca6d6bc76b7f750ce1b95003025f31130507da6593fe0bd55f299fb58"
+    },
+    {
+      "case": "repeat-3-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b966b3da50ee3c1a13689e58eca3de60d2d2cb488d0bd029fda96b8b664b05c4"
+    },
+    {
+      "case": "repeat-4-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-4-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-4-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-4-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-5-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "29b51c3e2ebb4aa35e4198ab3de773388e954e7d7c7bffa4efab20cc6e5e60a8"
+    },
+    {
+      "case": "repeat-5-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "cc7adc7178316442332ff41b67bd1b91e94b1420a3f57289f31993f7cb69bf6e"
+    },
+    {
+      "case": "repeat-5-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e5d874069458258b4c0afcb3e4aa5c74e6e41ecd9057ff3a0749dbaec47e172b"
+    },
+    {
+      "case": "repeat-5-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "011cdfac261ff5b7c200c392f30f43df0bc6fad920a3d9cbadab7902365506e9"
+    },
+    {
+      "case": "repeat-6-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "29b51c3e2ebb4aa35e4198ab3de773388e954e7d7c7bffa4efab20cc6e5e60a8"
+    },
+    {
+      "case": "repeat-6-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "cc7adc7178316442332ff41b67bd1b91e94b1420a3f57289f31993f7cb69bf6e"
+    },
+    {
+      "case": "repeat-6-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e5d874069458258b4c0afcb3e4aa5c74e6e41ecd9057ff3a0749dbaec47e172b"
+    },
+    {
+      "case": "repeat-6-unified",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-unified/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "011cdfac261ff5b7c200c392f30f43df0bc6fad920a3d9cbadab7902365506e9"
+    },
+    {
+      "case": "repeat-7-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ccb60fa7d76b0e85eca24025dec45f44d3bb684292a3bc66fea132e865a4e9d7"
+    },
+    {
+      "case": "repeat-7-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "64dcfede82caa337af56c5f69072a02b9fd5ad52e4a8c35f7e56c15df6dd87ed"
+    },
+    {
+      "case": "repeat-7-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "90ae831f47f7e71e5162138a377628ca697834d12c3bb146517ce3901aa46300"
+    },
+    {
+      "case": "repeat-7-split",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "f04a6e9fabc3bdab518821a13d4ad088bff89852aff8308d38f810a8fdce7ebb"
+    },
+    {
+      "case": "repeat-8-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b8cf6c80781fb80cee510a4c52888558fc4427ac638b34bab69030077a68b58d"
+    },
+    {
+      "case": "repeat-8-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "c5d9cc66278fe27bde11fa217145d5ead1ef97a1a4f7f872e64b93f4c1e43fa4"
+    },
+    {
+      "case": "repeat-8-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "831753fca6d6bc76b7f750ce1b95003025f31130507da6593fe0bd55f299fb58"
+    },
+    {
+      "case": "repeat-8-state",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-state/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b966b3da50ee3c1a13689e58eca3de60d2d2cb488d0bd029fda96b8b664b05c4"
+    },
+    {
+      "case": "repeat-9-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "06d14b3b8032d4ec9db1a3bd4ff0df783adfb693bf748103cc66d4c2e8e4c39b"
+    },
+    {
+      "case": "repeat-9-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "47fb16125c50c08da901fdc847ea850ac010c349de0cace62b47af33d37596bb"
+    },
+    {
+      "case": "repeat-9-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e880de02bd4e1116e3f0e8350d4553a395ff10e11c17ff8ac074686b05c8c99b"
+    },
+    {
+      "case": "repeat-9-sync",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-sync/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "54fa43e44ca653fa914858533770855c9dcda0f839497ae8f28a35cf2544f754"
+    }
+  ],
+  "raw_assigned_profiler_csv": [
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/assigned.rank0.trial-00.csv",
+      "bytes": 119575,
+      "sha256": "8ebb5a47ea87160c6c1c838d5b9d1238df5700b8a5f14960b4154681afe2c1c9"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/assigned.rank1.trial-00.csv",
+      "bytes": 119508,
+      "sha256": "5844ded0e1782c11b5cd47e1304f618ad8a7a3132d2c018cf8837a4848eb8a26"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/assigned.rank2.trial-00.csv",
+      "bytes": 119520,
+      "sha256": "e6131d5dc6ebe8274edb787e8de2f8f20f14cb477ff8261dba8b87ec83eecb50"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-reference/assigned.rank3.trial-00.csv",
+      "bytes": 119509,
+      "sha256": "4b9779a295e4944e930d4ce26562967009717ff0eb1041580e07079a5e652ac1"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/assigned.rank0.trial-00.csv",
+      "bytes": 119577,
+      "sha256": "cb1bce5d132bf5d88cd18d9a691b3ee39348cb4da559acc3df5b245e1dd5ed0b"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/assigned.rank1.trial-00.csv",
+      "bytes": 119577,
+      "sha256": "aced5804735306208edaa9ca2166da7fa3b21c152e843cb3c1cb56c0cdf4095d"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/assigned.rank2.trial-00.csv",
+      "bytes": 119580,
+      "sha256": "21b6ea284478aeffc7b331104c3b62a8123efbfac1c9745efe91ec65493aa61b"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/osprofile-unified/assigned.rank3.trial-00.csv",
+      "bytes": 119578,
+      "sha256": "5eaaae373db1a6cd900a6dd2971b1093504c9499ca23fe9466c5b18f9b65fc93"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/assigned.rank0.trial-00.csv",
+      "bytes": 201602098,
+      "sha256": "f615e2260e0482456376512e6390300aac6404e31d02a56a112d04ff319c4f97"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/assigned.rank1.trial-00.csv",
+      "bytes": 201587680,
+      "sha256": "2fff64e5d52a2df0b2cd6ca3df793e456a999613e022bab4f50f1ca5ef49f3d0"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/assigned.rank2.trial-00.csv",
+      "bytes": 201617891,
+      "sha256": "cf00553b1f866e8df32a786af77589172ab1b4cfaa0fda0261f9123b451608fb"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference/assigned.rank3.trial-00.csv",
+      "bytes": 201587339,
+      "sha256": "49b75a7985049732f81de5975c9a49980e12bc6182bde1639c75f1643d998d13"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/assigned.rank0.trial-00.csv",
+      "bytes": 201617016,
+      "sha256": "169bca2f4f093c6c96b3ec00a43fd3df57af9ca7b5acb8616edfffa378d21642"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/assigned.rank1.trial-00.csv",
+      "bytes": 201607148,
+      "sha256": "e20f72ac97fa098f0942b1ab4daea5d11703af40d820d683c86965131dbba652"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/assigned.rank2.trial-00.csv",
+      "bytes": 201622425,
+      "sha256": "d6402dbd6e771e238dba02fa58b96abfafed4ba5ca4effd9b5419a886b647986"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-unified/assigned.rank3.trial-00.csv",
+      "bytes": 201608791,
+      "sha256": "f25e9cd822b2635979476018e9d08604fd34e8159bb535adbb7f861852476d17"
+    }
+  ],
+  "submitted-script.sh_sha256": "ccbb75d84cbb630e178a7dac3b140d0c1c50a3e8caff39ad8a606d068968089a",
+  "run-identity.sh_sha256": "ccbb75d84cbb630e178a7dac3b140d0c1c50a3e8caff39ad8a606d068968089a",
+  "experiment-plan.json_sha256": "15c562b0a85aa273a6754719a4685e27f7e79fdb4466ee40936b567f47568220"
+}

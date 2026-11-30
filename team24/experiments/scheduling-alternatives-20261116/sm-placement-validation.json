@@ -1,0 +1,226 @@
+[
+  {
+    "case": "baseline",
+    "trace": "assigned.rank3.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank1.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank2.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank1.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank0.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank2.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank0.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "baseline",
+    "trace": "assigned.rank3.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank3.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank1.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank2.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank1.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank0.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank2.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank0.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "fewer-schedulers",
+    "trace": "assigned.rank3.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank3.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank1.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank2.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank1.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank0.trial-01.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank2.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank0.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "published-bitmap",
+    "trace": "assigned.rank3.trial-00.validation.json",
+    "worker_sms": 96,
+    "scheduler_sms": 12,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank3.trial-01.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank1.trial-00.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank2.trial-01.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank1.trial-01.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank0.trial-01.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank2.trial-00.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank0.trial-00.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  },
+  {
+    "case": "static-redistribution",
+    "trace": "assigned.rank3.trial-00.validation.json",
+    "worker_sms": 100,
+    "scheduler_sms": 8,
+    "disjoint": true
+  }
+]

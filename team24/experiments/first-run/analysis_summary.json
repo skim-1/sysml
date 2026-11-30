@@ -1,0 +1,13 @@
+{
+  "worker_count": 96,
+  "total_csv_rows": 116544,
+  "compute_intervals": 100198,
+  "worker_compute_total_ns": 6609924096,
+  "observed_trace_span_ns": 99478656,
+  "work_over_workers_ns": 68853376.0,
+  "gap_ns": 30625280.0,
+  "compute_occupancy": 0.6921422018407647,
+  "baseline_gpu_elapsed_ms": 98.08175659179688,
+  "profiled_gpu_elapsed_ms": 99.64361572265625,
+  "token_ids_match": true
+}

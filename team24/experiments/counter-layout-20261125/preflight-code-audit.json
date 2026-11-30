@@ -1,0 +1,255 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 136,
+          "normalized_instruction_sha256": "1f7de103bc7a7e3f1601a3ba30897a2213b55b570a9acc3ac00e237658e6e0ef",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21288,
+          "normalized_instruction_sha256": "7d29235a3bc8f28feeef99bec0a635838cafc2b78937e1c23f31f7e022859230",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "624898eda94c1034b71e52edacf942bfd7bb65354586c994db5a8aa4b0969d3f",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "shuffle",
+      "mask": 1,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 144,
+          "normalized_instruction_sha256": "4c257d8523ab47819989d6381345987b9f1ee4f6e056e99adc38e97d629dc2d2",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21320,
+          "normalized_instruction_sha256": "faa4fcd18028ce183c3f1494bc5c7c1cb1c48a43030bb471ed6bbeeefb6de60a",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "3c7e133c9ec7c4447d4fa704de2033bf8d020934db934bf6ef0b6bc292e1a56f",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "pad32",
+      "mask": 2,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 136,
+          "normalized_instruction_sha256": "8fd62e852e9e14a6f9d85ded3df187adc645f2fe953426367518a8bcc3a268c4",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21288,
+          "normalized_instruction_sha256": "56dc54740fc382e07accbb3b8ad393750a6a0bf8a6298c5854c5a6cb6aec6bca",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "8611ada7976d645a1a0992cdc5628dbbcd63476cc799cccc1a3bad9d77fc7104",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "pad128",
+      "mask": 3,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 136,
+          "normalized_instruction_sha256": "9022d34c1abf188d7a12f984ed9b7809bf24a1335ff2fb7e8287963e37f8fb87",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21288,
+          "normalized_instruction_sha256": "6cc146148f17a42d1fda8e3800720100b5ba561abcbce434dfa00fb1de3bebcb",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LDL": 227,
+            "LDG": 233,
+            "LDC": 2,
+            "STG": 101
+          },
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "6a919adfee7baa01016d379ac553cad10efc32140b52b4e3cf6cc0d5c2ec56a6",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    }
+  ],
+  "eligible_candidates": [
+    {
+      "name": "shuffle",
+      "mask": 1
+    },
+    {
+      "name": "pad32",
+      "mask": 2
+    },
+    {
+      "name": "pad128",
+      "mask": 3
+    }
+  ],
+  "rule": "Hash persistent entry plus counter-initialization kernel. Keep distinct generated layout variants before timings; static counts are not executed work or speedup proof."
+}

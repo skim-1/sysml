@@ -1,0 +1,74 @@
+[
+  {
+    "case": "profile-candidate",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "maximum_rank_actor_span_ms": 188.034496,
+    "per_rank_work_bounds_ms": [
+      75.86059936,
+      74.93197088,
+      75.53435904000001,
+      75.04997152
+    ],
+    "pooled_work_bound_ms": 75.3442252,
+    "cross_gpu_dependency_chain_bound_ms": 141.513728,
+    "fixed_queue_chain_bound_ms": 151.26624,
+    "additional_bound_from_fixed_queues_ms": 9.752512,
+    "chain_task_count": 7429,
+    "fifo_chain_task_count": 8652,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.8113919999999997,
+      "107": 10.033887999999996,
+      "108": 17.595168000000008,
+      "301": 10.748320000000001,
+      "110": 0.255072,
+      "111": 0.14390399999999998,
+      "116": 45.24998400000001,
+      "118": 1.0064960000000012,
+      "119": 4.529056000000005,
+      "120": 50.14044799999999
+    },
+    "limits": [
+      "Measured compute-task durations only; signaling, transport and dispatch relaxed to zero.",
+      "No global absolute clock alignment.",
+      "Release-store signal end marks issue, not a proven visibility upper bound. Readiness/detection-latency attribution intentionally omitted."
+    ]
+  },
+  {
+    "case": "profile-reference",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "maximum_rank_actor_span_ms": 187.662496,
+    "per_rank_work_bounds_ms": [
+      75.69155904,
+      74.80009728,
+      74.92391168,
+      74.743424
+    ],
+    "pooled_work_bound_ms": 75.039748,
+    "cross_gpu_dependency_chain_bound_ms": 140.729184,
+    "fixed_queue_chain_bound_ms": 150.299424,
+    "additional_bound_from_fixed_queues_ms": 9.57024,
+    "chain_task_count": 7429,
+    "fifo_chain_task_count": 8653,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.804384,
+      "107": 9.929536000000011,
+      "108": 17.725920000000016,
+      "301": 10.550400000000023,
+      "110": 0.253728,
+      "111": 0.14336,
+      "116": 44.737120000000054,
+      "118": 1.0224000000000026,
+      "119": 4.374688000000005,
+      "120": 50.18764799999996
+    },
+    "limits": [
+      "Measured compute-task durations only; signaling, transport and dispatch relaxed to zero.",
+      "No global absolute clock alignment.",
+      "Release-store signal end marks issue, not a proven visibility upper bound. Readiness/detection-latency attribution intentionally omitted."
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "case": "profile-fast",
+    "rank": 0,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 83.42077184,
+    "local_dependency_chain_bound_ms": 151.503968,
+    "local_queue_constrained_chain_ms": 175.173536,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-fast",
+    "rank": 1,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 78.28374784,
+    "local_dependency_chain_bound_ms": 141.282944,
+    "local_queue_constrained_chain_ms": 162.947712,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-fast",
+    "rank": 2,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 81.52214144,
+    "local_dependency_chain_bound_ms": 149.243872,
+    "local_queue_constrained_chain_ms": 172.483552,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-fast",
+    "rank": 3,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 76.61505023999999,
+    "local_dependency_chain_bound_ms": 135.813824,
+    "local_queue_constrained_chain_ms": 156.781632,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 0,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 81.60723424,
+    "local_dependency_chain_bound_ms": 148.352576,
+    "local_queue_constrained_chain_ms": 171.08992,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 1,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 81.20575231999999,
+    "local_dependency_chain_bound_ms": 148.120128,
+    "local_queue_constrained_chain_ms": 171.157216,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 2,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 81.33676288,
+    "local_dependency_chain_bound_ms": 148.104608,
+    "local_queue_constrained_chain_ms": 171.10672,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 3,
+    "passes": 17,
+    "mapped_tasks": 509082,
+    "task_counts_and_types_match_fifo_replay": true,
+    "local_compute_release_order_checks": 509065,
+    "work_bound_ms": 78.06571488,
+    "local_dependency_chain_bound_ms": 139.983776,
+    "local_queue_constrained_chain_ms": 161.624992,
+    "limit": "Remote dependencies are relaxed. Bounds hold measured task durations fixed, omit signaling/dispatch cost, and do not predict uninstrumented speedup. Queue-constrained bound is specific to the observed FIFO assignment, not a universal lower bound."
+  }
+]

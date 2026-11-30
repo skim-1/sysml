@@ -1,0 +1,103 @@
+{
+  "all_six_static_paths_reviewed": true,
+  "source_requires_successful_acquire": true,
+  "rows": [
+    {
+      "case": "ordinary",
+      "loop_start": "0xb4a0",
+      "confirming_load": {
+        "address": "0xb520",
+        "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+      },
+      "cache_control": {
+        "address": "0xb540",
+        "instruction": "CCTL.IVALL ;"
+      },
+      "failed_confirmation_retry": {
+        "address": "0xb570",
+        "instruction": "@!P0 BRA 0xb430 ;"
+      }
+    },
+    {
+      "case": "ordinary",
+      "loop_start": "0x33b50",
+      "confirming_load": {
+        "address": "0x33bd0",
+        "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+      },
+      "cache_control": {
+        "address": "0x33bf0",
+        "instruction": "CCTL.IVALL ;"
+      },
+      "failed_confirmation_retry": {
+        "address": "0x33c20",
+        "instruction": "@!P0 BRA 0x33ae0 ;"
+      }
+    },
+    {
+      "case": "both",
+      "loop_start": "0xaf80",
+      "confirming_load": {
+        "address": "0xb000",
+        "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+      },
+      "cache_control": {
+        "address": "0xb020",
+        "instruction": "CCTL.IVALL ;"
+      },
+      "failed_confirmation_retry": {
+        "address": "0xb040",
+        "instruction": "@!P0 BRA 0xaf00 ;"
+      }
+    },
+    {
+      "case": "both",
+      "loop_start": "0xb580",
+      "confirming_load": {
+        "address": "0xb600",
+        "instruction": "LD.E.64.STRONG.SYS R8, [R4.64] ;"
+      },
+      "cache_control": {
+        "address": "0xb620",
+        "instruction": "CCTL.IVALL ;"
+      },
+      "failed_confirmation_retry": {
+        "address": "0xb650",
+        "instruction": "@!P0 BRA 0xb510 ;"
+      }
+    },
+    {
+      "case": "both",
+      "loop_start": "0x336f0",
+      "confirming_load": {
+        "address": "0x33770",
+        "instruction": "LD.E.64.STRONG.SYS R4, [R10.64] ;"
+      },
+      "cache_control": {
+        "address": "0x33790",
+        "instruction": "CCTL.IVALL ;"
+      },
+      "failed_confirmation_retry": {
+        "address": "0x337b0",
+        "instruction": "@!P0 BRA 0x33670 ;"
+      }
+    },
+    {
+      "case": "both",
+      "loop_start": "0x33cf0",
+      "confirming_load": {
+        "address": "0x33d70",
+        "instruction": "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+      },
+      "cache_control": {
+        "address": "0x33d90",
+        "instruction": "CCTL.IVALL ;"
+      },
+      "failed_confirmation_retry": {
+        "address": "0x33dc0",
+        "instruction": "@!P0 BRA 0x33c80 ;"
+      }
+    }
+  ],
+  "limits": "Static path checks plus source review,not a formal memory-model proof or a performance measurement."
+}

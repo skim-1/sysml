@@ -1,0 +1,42 @@
+{
+  "selected": "compile-spin",
+  "candidates": [
+    {
+      "candidate": "compile-spin",
+      "process_medians_ms": [
+        153.31731414794922,
+        154.66974639892578,
+        154.72254180908203
+      ],
+      "mean_process_median_ms": 154.23653411865234
+    },
+    {
+      "candidate": "compile-fixed50",
+      "process_medians_ms": [
+        154.02852630615234,
+        154.03094482421875,
+        155.4504623413086
+      ],
+      "mean_process_median_ms": 154.50331115722656
+    },
+    {
+      "candidate": "compile-fixed200",
+      "process_medians_ms": [
+        154.27825164794922,
+        154.5559310913086,
+        155.58745574951172
+      ],
+      "mean_process_median_ms": 154.80721282958984
+    },
+    {
+      "candidate": "compile-adaptive",
+      "process_medians_ms": [
+        156.07266998291016,
+        156.04208374023438,
+        154.78884887695312
+      ],
+      "mean_process_median_ms": 155.63453420003256
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

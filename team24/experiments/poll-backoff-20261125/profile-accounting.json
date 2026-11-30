@@ -1,0 +1,338 @@
+[
+  {
+    "case": "profile-candidate",
+    "rank": 0,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 187.819616,
+    "work_bound_ms": 75.16244640000001,
+    "work_bound_gap_ms": 112.65716959999999,
+    "unclassified_ms_per_worker": 12.548376959999993,
+    "phases_ms_per_worker": {
+      "queue_load": 1.6580828799999998,
+      "dependency_poll": 92.47460864,
+      "block_barrier": 1.49300992,
+      "completion_signaling": 4.4830912000000005,
+      "compute": 57.16810464,
+      "communication": 17.99434176,
+      "local_guard_child": 0.9701203199999999
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.303999999999999e-05,
+      "other_local_dependency_poll": 90.55060448,
+      "local_guard": 0.9701203199999999,
+      "remote_reduction_poll": 0.9534448000000001
+    },
+    "scheduler_ms_per_warp": {
+      "4": 187.791341,
+      "5": 174.027742,
+      "6": 13.730513,
+      "7": 0.007105
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.768992,
+      75.209888,
+      76.296
+    ],
+    "worker_last_compute_finish_spread_ms": 0.032896,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-candidate",
+    "rank": 1,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 187.810432,
+    "work_bound_ms": 74.34645888,
+    "work_bound_gap_ms": 113.46397312,
+    "unclassified_ms_per_worker": 12.540272960000008,
+    "phases_ms_per_worker": {
+      "queue_load": 1.70487904,
+      "dependency_poll": 93.25960544,
+      "block_barrier": 1.49214016,
+      "completion_signaling": 4.46707552,
+      "compute": 56.42485472,
+      "communication": 17.92160416,
+      "local_guard_child": 0.97203328
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.336e-05,
+      "other_local_dependency_poll": 90.85815296,
+      "local_guard": 0.97203328,
+      "remote_reduction_poll": 1.4289776
+    },
+    "scheduler_ms_per_warp": {
+      "4": 187.782424,
+      "5": 173.772297,
+      "6": 13.975696,
+      "7": 0.007198
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.199712,
+      74.446992,
+      75.405952
+    ],
+    "worker_last_compute_finish_spread_ms": 0.034848,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-candidate",
+    "rank": 2,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 187.798464,
+    "work_bound_ms": 74.58351008,
+    "work_bound_gap_ms": 113.21495392,
+    "unclassified_ms_per_worker": 12.382734400000006,
+    "phases_ms_per_worker": {
+      "queue_load": 1.65321376,
+      "dependency_poll": 93.2333008,
+      "block_barrier": 1.49118848,
+      "completion_signaling": 4.4545164800000006,
+      "compute": 56.4643296,
+      "communication": 18.11918048,
+      "local_guard_child": 0.9619350400000001
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.175999999999999e-05,
+      "other_local_dependency_poll": 90.74701856,
+      "local_guard": 0.9619350400000001,
+      "remote_reduction_poll": 1.523912
+    },
+    "scheduler_ms_per_warp": {
+      "4": 187.77651,
+      "5": 174.099123,
+      "6": 13.643474,
+      "7": 0.006303
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.242048,
+      74.650784,
+      75.831136
+    ],
+    "worker_last_compute_finish_spread_ms": 0.036608,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-candidate",
+    "rank": 3,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 187.800544,
+    "work_bound_ms": 74.30427648,
+    "work_bound_gap_ms": 113.49626751999999,
+    "unclassified_ms_per_worker": 12.550307200000002,
+    "phases_ms_per_worker": {
+      "queue_load": 1.66191552,
+      "dependency_poll": 93.32192287999999,
+      "block_barrier": 1.49126144,
+      "completion_signaling": 4.470860480000001,
+      "compute": 56.3618496,
+      "communication": 17.94242688,
+      "local_guard_child": 0.9753568
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.368e-05,
+      "other_local_dependency_poll": 90.89045856,
+      "local_guard": 0.9753568,
+      "remote_reduction_poll": 1.45566752
+    },
+    "scheduler_ms_per_warp": {
+      "4": 187.778043,
+      "5": 173.86703,
+      "6": 13.878017,
+      "7": 0.006392
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.064448,
+      74.362768,
+      75.40752
+    ],
+    "worker_last_compute_finish_spread_ms": 0.029376,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 0,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 189.098752,
+    "work_bound_ms": 76.7495072,
+    "work_bound_gap_ms": 112.3492448,
+    "unclassified_ms_per_worker": 12.525438719999999,
+    "phases_ms_per_worker": {
+      "queue_load": 1.6248528,
+      "dependency_poll": 92.23648512000001,
+      "block_barrier": 1.4929888,
+      "completion_signaling": 4.46947936,
+      "compute": 57.571168,
+      "communication": 19.1783392,
+      "local_guard_child": 0.9695849599999999
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.272e-05,
+      "other_local_dependency_poll": 90.31886623999999,
+      "local_guard": 0.9695849599999999,
+      "remote_reduction_poll": 0.94759648
+    },
+    "scheduler_ms_per_warp": {
+      "4": 189.070473,
+      "5": 175.311447,
+      "6": 13.726127,
+      "7": 0.006651
+    },
+    "worker_task_time_ms_min_median_max": [
+      75.378944,
+      76.769136,
+      77.936224
+    ],
+    "worker_last_compute_finish_spread_ms": 0.030848,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 1,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 189.098464,
+    "work_bound_ms": 74.5630112,
+    "work_bound_gap_ms": 114.5354528,
+    "unclassified_ms_per_worker": 12.536919359999999,
+    "phases_ms_per_worker": {
+      "queue_load": 1.65207072,
+      "dependency_poll": 94.39277568000001,
+      "block_barrier": 1.49733248,
+      "completion_signaling": 4.456354559999999,
+      "compute": 56.36770784,
+      "communication": 18.19530336,
+      "local_guard_child": 0.97614816
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.24e-05,
+      "other_local_dependency_poll": 91.37725535999999,
+      "local_guard": 0.97614816,
+      "remote_reduction_poll": 2.038936
+    },
+    "scheduler_ms_per_warp": {
+      "4": 189.06978,
+      "5": 175.04775,
+      "6": 13.987114,
+      "7": 0.006906
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.323744,
+      74.618016,
+      75.663424
+    ],
+    "worker_last_compute_finish_spread_ms": 0.02544,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 2,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 189.088992,
+    "work_bound_ms": 75.06734464,
+    "work_bound_gap_ms": 114.02164736,
+    "unclassified_ms_per_worker": 12.382556480000003,
+    "phases_ms_per_worker": {
+      "queue_load": 1.65053952,
+      "dependency_poll": 94.04814752,
+      "block_barrier": 1.49694528,
+      "completion_signaling": 4.44345856,
+      "compute": 56.47528896,
+      "communication": 18.59205568,
+      "local_guard_child": 0.96926688
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.336e-05,
+      "other_local_dependency_poll": 91.10741312,
+      "local_guard": 0.96926688,
+      "remote_reduction_poll": 1.9710303999999998
+    },
+    "scheduler_ms_per_warp": {
+      "4": 189.0663,
+      "5": 175.377732,
+      "6": 13.654645,
+      "7": 0.006106
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.74,
+      75.10368,
+      76.393952
+    ],
+    "worker_last_compute_finish_spread_ms": 0.032416,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  },
+  {
+    "case": "profile-reference",
+    "rank": 3,
+    "workers": 100,
+    "schedulers": 8,
+    "loans": 0,
+    "passes": 17,
+    "trace_actor_span_ms": 189.086112,
+    "work_bound_ms": 74.54560384,
+    "work_bound_gap_ms": 114.54050816,
+    "unclassified_ms_per_worker": 12.551010879999994,
+    "phases_ms_per_worker": {
+      "queue_load": 1.65759072,
+      "dependency_poll": 94.37411232,
+      "block_barrier": 1.4966496,
+      "completion_signaling": 4.46114464,
+      "compute": 56.32260512,
+      "communication": 18.22299872,
+      "local_guard_child": 0.9805625600000001
+    },
+    "dependency_poll_detail_ms_per_worker": {
+      "control": 6.432e-05,
+      "other_local_dependency_poll": 91.35659072,
+      "local_guard": 0.9805625600000001,
+      "remote_reduction_poll": 2.0365232
+    },
+    "scheduler_ms_per_warp": {
+      "4": 189.062071,
+      "5": 175.128582,
+      "6": 13.899087,
+      "7": 0.006239
+    },
+    "worker_task_time_ms_min_median_max": [
+      73.197312,
+      74.61809600000001,
+      75.75296
+    ],
+    "worker_last_compute_finish_spread_ms": 0.030336,
+    "compute_types_and_counts_match_graph": true,
+    "timeline_sampling_us": 50.0,
+    "limit": "Fixed measured task durations. Parent poll includes child local guard: do not add both. Dispatch ranges overlap worker phases; do not add scheduler time to wall gap. Timelines sample short events; use CSV for exact ranges."
+  }
+]

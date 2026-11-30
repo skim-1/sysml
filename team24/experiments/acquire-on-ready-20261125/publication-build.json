@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/nvidia/hpc_sdk/Linux_x86_64/25.5/cuda/12.9/bin/nvcc",
+    "-std=c++17",
+    "-arch=sm_80",
+    "-O3",
+    "-I/pscratch/sd/r/rb895/team24-mpk/runs/acquire-on-ready-20261125-62/source/include",
+    "/pscratch/sd/r/rb895/team24-mpk/runs/acquire-on-ready-20261125-62/check-publication.cu",
+    "-o",
+    "/pscratch/sd/r/rb895/team24-mpk/runs/acquire-on-ready-20261125-62/check-publication"
+  ],
+  "compile_passed": true,
+  "sha256": {
+    "check-publication.cu": "5fbcb73ee21bd06ff322c02c7281e37a554b2a0511ae788da290ef500e18a37c",
+    "check-publication": "3e150c01aa8327c1459b1dcb8d0f29c880c1bb0da8d25d0cf84f60c574b25b0d",
+    "source/include/mirage/persistent_kernel/mpk_atoms.cuh": "61cfdbd02e214757fd3a5cc745c5ba36d50457099155ea6bec9cc11f82484067"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "method": "Task-type markers identify send (301/event31) and local reduction (107/event14). Each compute range is paired with the immediately preceding dependency poll on that worker. All poll time reconciles. No cross-GPU timestamp subtraction.",
+  "cases": {
+    "short": {
+      "graph_executions": 7,
+      "scheduler_queue_ns": 3475531684.8,
+      "scheduler_processing_ns": 203586017.6,
+      "all_poll_ns": 3486400065.6,
+      "poll_before_graph_control_ns": 34244.8,
+      "other_compute_ns": 2086898406.4,
+      "poll_before_other_compute_ns": 2422455193.6,
+      "send_ns": 720630616,
+      "send_count": 96768,
+      "poll_before_send_ns": 947277326.4,
+      "reduce_ns": 217245208,
+      "reduce_count": 32256,
+      "poll_before_reduce_ns": 116633300.8,
+      "mean_worker_ms": {
+        "all_poll": 36.31666735,
+        "poll_before_graph_control": 0.00035671666666666667,
+        "other_compute": 21.738525066666668,
+        "poll_before_other_compute": 25.233908266666667,
+        "send": 7.506568916666667,
+        "poll_before_send": 9.867472150000001,
+        "reduce": 2.2629709166666667,
+        "poll_before_reduce": 1.2149302166666665
+      },
+      "send_ms_per_worker_per_graph": 1.072366988095238,
+      "reduce_ms_per_worker_per_graph": 0.32328155952380955,
+      "send_task_mean_us": 7.4469929728835975,
+      "reduce_task_mean_us": 6.735032490079365,
+      "scheduler_processing_ms_per_warp": 4.2413753666666665,
+      "scheduler_queue_ms_per_warp": 72.4069101,
+      "poll_before_reduce_fraction": 0.0334537914770053
+    },
+    "long": {
+      "graph_executions": 17,
+      "scheduler_queue_ns": 8601908550.4,
+      "scheduler_processing_ns": 478550528,
+      "all_poll_ns": 8690713782.4,
+      "poll_before_graph_control_ns": 36646.4,
+      "other_compute_ns": 5078766443.2,
+      "poll_before_other_compute_ns": 6076760595.2,
+      "send_ns": 1850579820.8,
+      "send_count": 235008,
+      "poll_before_send_ns": 2470041030.4,
+      "reduce_ns": 548243771.2,
+      "reduce_count": 78336,
+      "poll_before_reduce_ns": 143875510.4,
+      "mean_worker_ms": {
+        "all_poll": 90.52826856666667,
+        "poll_before_graph_control": 0.00038173333333333336,
+        "other_compute": 52.903817116666666,
+        "poll_before_other_compute": 63.29958953333333,
+        "send": 19.276873133333332,
+        "poll_before_send": 25.729594066666667,
+        "reduce": 5.710872616666667,
+        "poll_before_reduce": 1.4987032333333334
+      },
+      "send_ms_per_worker_per_graph": 1.1339337137254901,
+      "reduce_ms_per_worker_per_graph": 0.33593368333333334,
+      "send_task_mean_us": 7.874539678649238,
+      "reduce_task_mean_us": 6.998618402777778,
+      "scheduler_processing_ms_per_warp": 9.969802666666666,
+      "scheduler_queue_ms_per_warp": 179.20642813333333,
+      "poll_before_reduce_fraction": 0.01655508557782325
+    }
+  },
+  "long_over_short_send_time": 2.568000553559606,
+  "long_over_short_send_time_per_graph": 1.0574119926421908,
+  "limitations": [
+    "Send task time includes put operations, quiet/completion handling and signaling. It is not pure NVLink wire time.",
+    "Polling before a local reduction combines remote producer progress, transfer, signaling and detection delay. It is not entirely caused by the network.",
+    "Local reduction timing includes its nvshmem_quiet call and arithmetic.",
+    "One-GPU graphs have zero task301 and task107. A percentage increase from that zero baseline is undefined.",
+    "Summed worker times overlap across workers and GPUs and cannot be subtracted from invocation latency."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "gpus": 4,
+  "case": "short",
+  "rank": 2,
+  "trial": 2,
+  "graph_executions": 7,
+  "mapped_tasks": 209566,
+  "span_ms": 74.328,
+  "work_bound_ms": 31.10182066666667,
+  "gap_to_work_ms": 43.22617933333333,
+  "local_relaxed_chain_ms": 6.446784,
+  "gap_to_local_tighter_bound_ms": 43.22617933333333,
+  "compute_ms": 23.778945,
+  "send_ms": 7.322875666666667,
+  "poll_ms": 34.544623333333334,
+  "poll_local_unfinished_ms": 31.11163,
+  "poll_local_release_envelope_ms": 1.3547076666666666,
+  "poll_confirmed_ready_tail_ms": 1.370346,
+  "poll_remote_unresolved_ms": 0.707568,
+  "poll_root_ms": 2.3666666666666668e-05,
+  "poll_control_ms": 0.000348,
+  "barrier_ms": 0.6389896666666667,
+  "queue_ms": 0.6958326666666667,
+  "signal_ms": 1.9076673333333332,
+  "other_ms": 5.4390663333333285,
+  "last_local_producer_tail_ms": 0.01656533333333333,
+  "last_producer_tail_by_type_ms": {
+    "119": 0.000144,
+    "120": 0.008163666666666666,
+    "116": 0.0030933333333333334,
+    "107": 0.00010933333333333333,
+    "118": 0.004974666666666667,
+    "110": 8.033333333333333e-05
+  },
+  "confirmed_ready_poll_distribution": {
+    "count": 177303,
+    "p50_us": 0.832,
+    "p95_us": 1.568,
+    "p99_us": 1.824,
+    "max_us": 2.976
+  },
+  "confirmed_ready_to_compute_distribution": {
+    "count": 177303,
+    "p50_us": 2.496,
+    "p95_us": 3.328,
+    "p99_us": 3.744,
+    "max_us": 5.6
+  },
+  "local_fanin_finish_spread": {
+    "count": 14126,
+    "p50_us": 1.12,
+    "p95_us": 4.344,
+    "p99_us": 10.84,
+    "max_us": 37.376
+  },
+  "local_fanin_duration_spread": {
+    "count": 14126,
+    "p50_us": 1.056,
+    "p95_us": 3.136,
+    "p99_us": 4.256,
+    "max_us": 16.384
+  },
+  "fanin_max_to_median_duration_p50": 1.0163499779054352,
+  "fanin_max_to_median_duration_p95": 1.125,
+  "latest_finisher_longer_than_cohort_median_fraction": 0.8770352541412997,
+  "local_chain_task_types_ms": {
+    "111": 0.050304,
+    "110": 0.095936,
+    "120": 6.218944,
+    "119": 0.029632,
+    "107": 0.051968
+  },
+  "scheduler_processing_ms_per_warp": 4.141513333333333,
+  "scheduler_queue_ms_per_warp": 70.13108666666668,
+  "ready_with_local_blocked_wall_ms": 5.5792,
+  "ready_blocked_pair_worker_ms": 0.9825983333333334,
+  "coexist_windows": 2172,
+  "coexist_window_median_us": 1.984,
+  "same_queue_hol_intersections": 317,
+  "same_queue_hol_wall_ms": 0.03264
+}

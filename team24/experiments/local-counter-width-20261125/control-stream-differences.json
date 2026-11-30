@@ -1,0 +1,121 @@
+{
+  "instruction_count": 21288,
+  "differences": [
+    {
+      "index": 6,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3f3 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fb ;",
+      "assertion": "assert(gridDim.y == 1);"
+    },
+    {
+      "index": 27,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3f4 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fc ;",
+      "assertion": "assert(gridDim.z == 1);"
+    },
+    {
+      "index": 49,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fa ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x402 ;",
+      "assertion": "assert(num_schedulers % num_schedulers_per_sm == 0);"
+    },
+    {
+      "index": 72,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fb ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x403 ;",
+      "assertion": "assert(gridDim.x =="
+    },
+    {
+      "index": 93,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x401 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x409 ;",
+      "assertion": "assert(config.num_workers <= MAX_NUM_WORKERS);"
+    },
+    {
+      "index": 2629,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x4ae ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x4b6 ;",
+      "assertion": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >"
+    },
+    {
+      "index": 2759,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x54c ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x554 ;",
+      "assertion": "assert(local_event != EVENT_INVALID_ID);"
+    },
+    {
+      "index": 2820,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x55b ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x563 ;",
+      "assertion": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);"
+    },
+    {
+      "index": 9089,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x63d ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x645 ;",
+      "assertion": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);"
+    },
+    {
+      "index": 9115,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x5ba ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x5c2 ;",
+      "assertion": "assert(gpu_id == config.my_gpu_id);"
+    },
+    {
+      "index": 9618,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x6e2 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x6ea ;",
+      "assertion": "assert(cur_event_pos[queue_idx] + config.per_sched_queue_len >"
+    },
+    {
+      "index": 9702,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x76b ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x777 ;",
+      "assertion": "assert(sched_id < config.num_local_schedulers);"
+    },
+    {
+      "index": 10410,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x734 ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x740 ;",
+      "assertion": "assert(sched_id < config.num_local_schedulers);"
+    },
+    {
+      "index": 12333,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x79b ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x7a7 ;",
+      "assertion": "assert(iteration_num < config.dynamic_epochs);"
+    },
+    {
+      "index": 12953,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x4ae ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x4b6 ;",
+      "assertion": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >"
+    },
+    {
+      "index": 13081,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x54c ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x554 ;",
+      "assertion": "assert(local_event != EVENT_INVALID_ID);"
+    },
+    {
+      "index": 13144,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x55b ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x563 ;",
+      "assertion": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);"
+    },
+    {
+      "index": 19366,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x63d ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x645 ;",
+      "assertion": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);"
+    },
+    {
+      "index": 19392,
+      "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x5ba ;",
+      "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x5c2 ;",
+      "assertion": "assert(gpu_id == config.my_gpu_id);"
+    }
+  ],
+  "all_other_normalized_instructions_identical": true,
+  "assertion_source_lines_identical": true
+}

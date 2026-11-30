@@ -1,0 +1,220 @@
+{
+  "cpu_only": true,
+  "dynamic_protocols": [
+    {
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "lending_blocks": 4,
+      "base_worker_blocks": 92,
+      "physical_blocks": 104,
+      "compute_blocks_after_dispatch": 96,
+      "scheduler_blocks_after_dispatch": 8,
+      "passes": 17,
+      "borrowed_workers": {
+        "92": {
+          "role_calls": 17,
+          "executed_tasks": 5287,
+          "per_pass_tasks": [
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311
+          ]
+        },
+        "93": {
+          "role_calls": 17,
+          "executed_tasks": 5287,
+          "per_pass_tasks": [
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311
+          ]
+        },
+        "94": {
+          "role_calls": 17,
+          "executed_tasks": 5287,
+          "per_pass_tasks": [
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311
+          ]
+        },
+        "95": {
+          "role_calls": 17,
+          "executed_tasks": 5287,
+          "per_pass_tasks": [
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311,
+            311
+          ]
+        }
+      },
+      "borrowed_task_total": 21148,
+      "exactly_once": true,
+      "epoch_boundary_prefetch_test": true
+    },
+    {
+      "workers": 100,
+      "scheduler_blocks": 12,
+      "lending_blocks": 4,
+      "base_worker_blocks": 96,
+      "physical_blocks": 108,
+      "compute_blocks_after_dispatch": 100,
+      "scheduler_blocks_after_dispatch": 8,
+      "passes": 17,
+      "borrowed_workers": {
+        "96": {
+          "role_calls": 17,
+          "executed_tasks": 5083,
+          "per_pass_tasks": [
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299
+          ]
+        },
+        "97": {
+          "role_calls": 17,
+          "executed_tasks": 5083,
+          "per_pass_tasks": [
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299
+          ]
+        },
+        "98": {
+          "role_calls": 17,
+          "executed_tasks": 5083,
+          "per_pass_tasks": [
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299
+          ]
+        },
+        "99": {
+          "role_calls": 17,
+          "executed_tasks": 5083,
+          "per_pass_tasks": [
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299,
+            299
+          ]
+        }
+      },
+      "borrowed_task_total": 20332,
+      "exactly_once": true,
+      "epoch_boundary_prefetch_test": true
+    }
+  ],
+  "hierarchy_epochs_checked": 18
+}

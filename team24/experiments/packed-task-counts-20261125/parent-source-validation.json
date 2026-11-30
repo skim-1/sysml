@@ -1,0 +1,11 @@
+{
+  "parent_immutable": true,
+  "files": 17,
+  "changed_files": [
+    "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "include/mirage/persistent_kernel/runtime_header.h",
+    "python/mirage/mpk/persistent_kernel.py"
+  ],
+  "unchanged_task_files": 121,
+  "runtime_header_sha256": "fa1ad4f6595c127f7752f261eada02e6c06a0b8365b853495bbc9a58a38c2e2c"
+}

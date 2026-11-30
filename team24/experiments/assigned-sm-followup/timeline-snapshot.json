@@ -1,0 +1,20 @@
+{
+  "time_ms": 16.346528,
+  "counts": {
+    "worker_dependency_poll": 88,
+    "compute": 8
+  },
+  "guaranteed_ready_unstarted_tasks": 0,
+  "possible_ready_unstarted_tasks": 0,
+  "iteration": 2,
+  "attention_task_ids": [
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+  ]
+}

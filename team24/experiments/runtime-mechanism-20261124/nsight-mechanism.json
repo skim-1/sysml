@@ -1,0 +1,4170 @@
+{
+  "processes": [
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 3,
+          "event_invocation_ms": 155.75926208496094,
+          "same_rank_persistent_ms": 154.916752,
+          "same_rank_prepare_ms": 0.002688,
+          "same_rank_residual_ms": 0.839822084960935,
+          "maximum_rank_persistent_ms": 154.942868
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 1,
+          "event_invocation_ms": 155.1824951171875,
+          "same_rank_persistent_ms": 154.980782,
+          "same_rank_prepare_ms": 0.003136,
+          "same_rank_residual_ms": 0.19857711718749507,
+          "maximum_rank_persistent_ms": 155.001337
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 155.2007293701172,
+          "same_rank_persistent_ms": 155.010901,
+          "same_rank_prepare_ms": 0.003136,
+          "same_rank_residual_ms": 0.18669237011719766,
+          "maximum_rank_persistent_ms": 155.010901
+        }
+      ],
+      "mean_event_ms": 155.38082885742188,
+      "mean_same_rank_persistent_ms": 154.96947833333334,
+      "mean_same_rank_prepare_ms": 0.0029866666666666665,
+      "mean_same_rank_residual_ms": 0.4083638574218759,
+      "median_maximum_rank_persistent_ms": 155.001337
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.8599090576172,
+          "same_rank_persistent_ms": 154.583955,
+          "same_rank_prepare_ms": 0.002816,
+          "same_rank_residual_ms": 0.2731380576171844,
+          "maximum_rank_persistent_ms": 154.595364
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 154.72877502441406,
+          "same_rank_persistent_ms": 154.580708,
+          "same_rank_prepare_ms": 0.003296,
+          "same_rank_residual_ms": 0.14477102441407538,
+          "maximum_rank_persistent_ms": 154.580708
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 1,
+          "event_invocation_ms": 154.6426544189453,
+          "same_rank_persistent_ms": 154.501374,
+          "same_rank_prepare_ms": 0.003136,
+          "same_rank_residual_ms": 0.13814441894531407,
+          "maximum_rank_persistent_ms": 154.501374
+        }
+      ],
+      "mean_event_ms": 154.74377950032553,
+      "mean_same_rank_persistent_ms": 154.55534566666665,
+      "mean_same_rank_prepare_ms": 0.0030826666666666667,
+      "mean_same_rank_residual_ms": 0.18535116699219129,
+      "median_maximum_rank_persistent_ms": 154.580708
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 1,
+          "event_invocation_ms": 154.28012084960938,
+          "same_rank_persistent_ms": 154.028092,
+          "same_rank_prepare_ms": 0.0032,
+          "same_rank_residual_ms": 0.2488288496093883,
+          "maximum_rank_persistent_ms": 154.029274
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.16458129882812,
+          "same_rank_persistent_ms": 153.99865,
+          "same_rank_prepare_ms": 0.003392,
+          "same_rank_residual_ms": 0.16253929882812718,
+          "maximum_rank_persistent_ms": 153.999198
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.09043884277344,
+          "same_rank_persistent_ms": 153.943962,
+          "same_rank_prepare_ms": 0.003392,
+          "same_rank_residual_ms": 0.14308484277343841,
+          "maximum_rank_persistent_ms": 153.943996
+        }
+      ],
+      "mean_event_ms": 154.17838033040366,
+      "mean_same_rank_persistent_ms": 153.99023466666665,
+      "mean_same_rank_prepare_ms": 0.0033280000000000002,
+      "mean_same_rank_residual_ms": 0.18481766373698463,
+      "median_maximum_rank_persistent_ms": 153.999198
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.7972869873047,
+          "same_rank_persistent_ms": 154.181224,
+          "same_rank_prepare_ms": 0.003232,
+          "same_rank_residual_ms": 0.6128309873047014,
+          "maximum_rank_persistent_ms": 154.182159
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.48733520507812,
+          "same_rank_persistent_ms": 154.12548,
+          "same_rank_prepare_ms": 0.002912,
+          "same_rank_residual_ms": 0.3589432050781147,
+          "maximum_rank_persistent_ms": 154.132943
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.32150268554688,
+          "same_rank_persistent_ms": 154.117128,
+          "same_rank_prepare_ms": 0.002912,
+          "same_rank_residual_ms": 0.2014626855468669,
+          "maximum_rank_persistent_ms": 154.117128
+        }
+      ],
+      "mean_event_ms": 154.5353749593099,
+      "mean_same_rank_persistent_ms": 154.14127733333333,
+      "mean_same_rank_prepare_ms": 0.003018666666666667,
+      "mean_same_rank_residual_ms": 0.39107895930989434,
+      "median_maximum_rank_persistent_ms": 154.132943
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 1,
+          "event_invocation_ms": 155.47520446777344,
+          "same_rank_persistent_ms": 154.495237,
+          "same_rank_prepare_ms": 0.003104,
+          "same_rank_residual_ms": 0.9768634677734345,
+          "maximum_rank_persistent_ms": 154.518512
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 154.86282348632812,
+          "same_rank_persistent_ms": 154.459984,
+          "same_rank_prepare_ms": 0.003168,
+          "same_rank_residual_ms": 0.3996714863281335,
+          "maximum_rank_persistent_ms": 154.473856
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 154.7942352294922,
+          "same_rank_persistent_ms": 154.452496,
+          "same_rank_prepare_ms": 0.003296,
+          "same_rank_residual_ms": 0.338443229492191,
+          "maximum_rank_persistent_ms": 154.461765
+        }
+      ],
+      "mean_event_ms": 155.0440877278646,
+      "mean_same_rank_persistent_ms": 154.469239,
+      "mean_same_rank_prepare_ms": 0.003189333333333333,
+      "mean_same_rank_residual_ms": 0.571659394531253,
+      "median_maximum_rank_persistent_ms": 154.473856
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 155.43685913085938,
+          "same_rank_persistent_ms": 154.948359,
+          "same_rank_prepare_ms": 0.003136,
+          "same_rank_residual_ms": 0.48536413085936436,
+          "maximum_rank_persistent_ms": 154.948359
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 155.31036376953125,
+          "same_rank_persistent_ms": 154.939623,
+          "same_rank_prepare_ms": 0.003264,
+          "same_rank_residual_ms": 0.36747676953123837,
+          "maximum_rank_persistent_ms": 154.943267
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 1,
+          "event_invocation_ms": 155.09011840820312,
+          "same_rank_persistent_ms": 154.8883,
+          "same_rank_prepare_ms": 0.003168,
+          "same_rank_residual_ms": 0.19865040820313823,
+          "maximum_rank_persistent_ms": 154.8883
+        }
+      ],
+      "mean_event_ms": 155.27911376953125,
+      "mean_same_rank_persistent_ms": 154.92542733333335,
+      "mean_same_rank_prepare_ms": 0.003189333333333333,
+      "mean_same_rank_residual_ms": 0.3504971028645803,
+      "median_maximum_rank_persistent_ms": 154.943267
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 154.38287353515625,
+          "same_rank_persistent_ms": 154.057357,
+          "same_rank_prepare_ms": 0.003136,
+          "same_rank_residual_ms": 0.32238053515625387,
+          "maximum_rank_persistent_ms": 154.058045
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 3,
+          "event_invocation_ms": 154.7506561279297,
+          "same_rank_persistent_ms": 154.09728,
+          "same_rank_prepare_ms": 0.002752,
+          "same_rank_residual_ms": 0.6506241279296755,
+          "maximum_rank_persistent_ms": 154.104684
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 154.55865478515625,
+          "same_rank_persistent_ms": 154.062792,
+          "same_rank_prepare_ms": 0.003104,
+          "same_rank_residual_ms": 0.49275878515624827,
+          "maximum_rank_persistent_ms": 154.069405
+        }
+      ],
+      "mean_event_ms": 154.5640614827474,
+      "mean_same_rank_persistent_ms": 154.07247633333333,
+      "mean_same_rank_prepare_ms": 0.002997333333333333,
+      "mean_same_rank_residual_ms": 0.4885878160807259,
+      "median_maximum_rank_persistent_ms": 154.069405
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 3,
+          "event_invocation_ms": 154.3614044189453,
+          "same_rank_persistent_ms": 153.903916,
+          "same_rank_prepare_ms": 0.002784,
+          "same_rank_residual_ms": 0.454704418945303,
+          "maximum_rank_persistent_ms": 153.920052
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 3,
+          "event_invocation_ms": 153.8865203857422,
+          "same_rank_persistent_ms": 153.699854,
+          "same_rank_prepare_ms": 0.002848,
+          "same_rank_residual_ms": 0.18381838574219975,
+          "maximum_rank_persistent_ms": 153.711473
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 153.9621124267578,
+          "same_rank_persistent_ms": 153.821493,
+          "same_rank_prepare_ms": 0.003392,
+          "same_rank_residual_ms": 0.1372274267578087,
+          "maximum_rank_persistent_ms": 153.828464
+        }
+      ],
+      "mean_event_ms": 154.07001241048178,
+      "mean_same_rank_persistent_ms": 153.808421,
+      "mean_same_rank_prepare_ms": 0.003008,
+      "mean_same_rank_residual_ms": 0.25858341048177047,
+      "median_maximum_rank_persistent_ms": 153.828464
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "measured_invocations": 3,
+      "invocations": [
+        {
+          "measured_invocation": 0,
+          "event_slowest_rank": 2,
+          "event_invocation_ms": 155.5818634033203,
+          "same_rank_persistent_ms": 155.078824,
+          "same_rank_prepare_ms": 0.003072,
+          "same_rank_residual_ms": 0.49996740332031514,
+          "maximum_rank_persistent_ms": 155.078824
+        },
+        {
+          "measured_invocation": 1,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 155.0483856201172,
+          "same_rank_persistent_ms": 154.842762,
+          "same_rank_prepare_ms": 0.003232,
+          "same_rank_residual_ms": 0.20239162011719414,
+          "maximum_rank_persistent_ms": 154.842762
+        },
+        {
+          "measured_invocation": 2,
+          "event_slowest_rank": 0,
+          "event_invocation_ms": 155.33868408203125,
+          "same_rank_persistent_ms": 154.82001,
+          "same_rank_prepare_ms": 0.003232,
+          "same_rank_residual_ms": 0.5154420820312536,
+          "maximum_rank_persistent_ms": 154.860809
+        }
+      ],
+      "mean_event_ms": 155.3229777018229,
+      "mean_same_rank_persistent_ms": 154.91386533333332,
+      "mean_same_rank_prepare_ms": 0.003178666666666667,
+      "mean_same_rank_residual_ms": 0.405933701822921,
+      "median_maximum_rank_persistent_ms": 154.860809
+    }
+  ],
+  "rank_invocations": [
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.166748046875,
+      "persistent_kernel_ms": 154.925945,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.2375070468749871,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 570.147685,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012605
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.933067
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.011693
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.1715850830078,
+      "persistent_kernel_ms": 155.001337,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.1670160830078059,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.496444,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.064585
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.004664
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.005972
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.13392639160156,
+      "persistent_kernel_ms": 154.997081,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.13361339160155394,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.372413,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.014127
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.000006
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006241
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.4995574951172,
+      "persistent_kernel_ms": 154.939055,
+      "prepare_kernel_ms": 0.003103,
+      "residual_ms": 0.5573994951171913,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 457.586272,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.226569
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.951622
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.030279
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.1824951171875,
+      "persistent_kernel_ms": 154.980782,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.19857711718749507,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.741582,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013406
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.985638
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.018346
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.15139770507812,
+      "persistent_kernel_ms": 155.003855,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.14443870507813772,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.422824,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.011812
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.006398
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.200728
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.42279052734375,
+      "persistent_kernel_ms": 154.942868,
+      "prepare_kernel_ms": 0.003072,
+      "residual_ms": 0.4768505273437457,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.703117,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.140371
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.980479
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.031461
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.16476440429688,
+      "persistent_kernel_ms": 154.996213,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.16541540429686344,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.537176,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.029206
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.997541
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.005861
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.2007293701172,
+      "persistent_kernel_ms": 155.010901,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.18669237011719766,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.524338,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.041771
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.019062
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.025079
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.75926208496094,
+      "persistent_kernel_ms": 154.916752,
+      "prepare_kernel_ms": 0.002688,
+      "residual_ms": 0.839822084960935,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 379.281491,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.048885
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.960068
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.063753
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.16213989257812,
+      "persistent_kernel_ms": 154.975727,
+      "prepare_kernel_ms": 0.00272,
+      "residual_ms": 0.18369289257811877,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.246272,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012564
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.977763
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007144
+        }
+      ]
+    },
+    {
+      "case": "nsys-1-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.12265014648438,
+      "persistent_kernel_ms": 154.995663,
+      "prepare_kernel_ms": 0.00272,
+      "residual_ms": 0.12426714648436749,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.216896,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.014047
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.998823
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006763
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.8599090576172,
+      "persistent_kernel_ms": 154.583955,
+      "prepare_kernel_ms": 0.002816,
+      "residual_ms": 0.2731380576171844,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 318.754207,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.010651
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.045698
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.585903
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007545
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.7158966064453,
+      "persistent_kernel_ms": 154.577555,
+      "prepare_kernel_ms": 0.002816,
+      "residual_ms": 0.13552560644532288,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.247442,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004549
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013195
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.581014
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007584
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.63912963867188,
+      "persistent_kernel_ms": 154.495027,
+      "prepare_kernel_ms": 0.002656,
+      "residual_ms": 0.14144663867188179,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.82627,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.0046
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.032593
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.497171
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008897
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.84681701660156,
+      "persistent_kernel_ms": 154.58419,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.25939501660155584,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 223.88661,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.006743
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.069845
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.563191
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006472
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.719970703125,
+      "persistent_kernel_ms": 154.577533,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.1392697031250117,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.817914,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004639
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.024719
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.580785
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006533
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.6426544189453,
+      "persistent_kernel_ms": 154.501374,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.13814441894531407,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.50218,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004458
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.035348
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.505118
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006613
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.83401489257812,
+      "persistent_kernel_ms": 154.595364,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.23554689257813566,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 432.058295,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012985
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.018265
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.598069
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.005982
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.72877502441406,
+      "persistent_kernel_ms": 154.580708,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.14477102441407538,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 159.22172,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004899
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.026842
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.583841
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006393
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.63909912109375,
+      "persistent_kernel_ms": 154.498244,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.1376871210937503,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.020216,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00484
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.01543
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.502153
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006723
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.81324768066406,
+      "persistent_kernel_ms": 154.582383,
+      "prepare_kernel_ms": 0.00272,
+      "residual_ms": 0.2281446806640695,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.990198,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.006914
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.011021
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.574964
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007635
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.70877075195312,
+      "persistent_kernel_ms": 154.560655,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.14536375195312798,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.61739,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.005451
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.017033
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.561799
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006944
+        }
+      ]
+    },
+    {
+      "case": "nsys-2-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.62991333007812,
+      "persistent_kernel_ms": 154.483983,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.14317833007813005,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.72811,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004278
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012575
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.487776
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006382
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.27247619628906,
+      "persistent_kernel_ms": 154.029274,
+      "prepare_kernel_ms": 0.00336,
+      "residual_ms": 0.2398421962890758,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 479.808703,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.010711
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.052943
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.027365
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006633
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.16458129882812,
+      "persistent_kernel_ms": 153.99865,
+      "prepare_kernel_ms": 0.003392,
+      "residual_ms": 0.16253929882812718,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.891257,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004669
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.016882
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.002486
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007765
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.09043884277344,
+      "persistent_kernel_ms": 153.943962,
+      "prepare_kernel_ms": 0.003392,
+      "residual_ms": 0.14308484277343841,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.470052,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.005731
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.028425
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.94749
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007405
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.28012084960938,
+      "persistent_kernel_ms": 154.028092,
+      "prepare_kernel_ms": 0.0032,
+      "residual_ms": 0.2488288496093883,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.7136,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00981
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.057271
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.028396
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006252
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.13778686523438,
+      "persistent_kernel_ms": 153.995484,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.1390388652343703,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.915503,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.0049
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013005
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.999641
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007996
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.08026123046875,
+      "persistent_kernel_ms": 153.943996,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.13303323046875148,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.145652,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00489
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.03121
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.946207
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006122
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.2690887451172,
+      "persistent_kernel_ms": 154.023262,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.24259474511719914,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.678,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.01022
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.01061
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.022174
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006081
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.15455627441406,
+      "persistent_kernel_ms": 153.999198,
+      "prepare_kernel_ms": 0.003392,
+      "residual_ms": 0.15196627441405558,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.417239,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004448
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.028806
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.999761
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008326
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.0786590576172,
+      "persistent_kernel_ms": 153.941246,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.1341810576171808,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.24765,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004729
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012845
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.941939
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007375
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.25039672851562,
+      "persistent_kernel_ms": 154.011466,
+      "prepare_kernel_ms": 0.002816,
+      "residual_ms": 0.23611472851561213,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.388363,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.010821
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.026601
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.013677
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006332
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.13392639160156,
+      "persistent_kernel_ms": 153.992617,
+      "prepare_kernel_ms": 0.002848,
+      "residual_ms": 0.13846139160156687,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.233463,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.0049
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.023926
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.996273
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006563
+        }
+      ]
+    },
+    {
+      "case": "nsys-3-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.07720947265625,
+      "persistent_kernel_ms": 153.939722,
+      "prepare_kernel_ms": 0.002848,
+      "residual_ms": 0.13463947265626094,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.699385,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004809
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.039527
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.943041
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006142
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.7972869873047,
+      "persistent_kernel_ms": 154.181224,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.6128309873047014,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.02448,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.016823
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.119992
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.196589
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.010901
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.48733520507812,
+      "persistent_kernel_ms": 154.12548,
+      "prepare_kernel_ms": 0.002912,
+      "residual_ms": 0.3589432050781147,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.807032,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00509
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.014458
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.170328
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.014097
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.32150268554688,
+      "persistent_kernel_ms": 154.117128,
+      "prepare_kernel_ms": 0.002912,
+      "residual_ms": 0.2014626855468669,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.798938,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004007
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.054596
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.129419
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.051259
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.5662078857422,
+      "persistent_kernel_ms": 154.165066,
+      "prepare_kernel_ms": 0.0032,
+      "residual_ms": 0.3979418857421916,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 431.930651,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012355
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.098991
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.162033
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007114
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.26829528808594,
+      "persistent_kernel_ms": 154.12865,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.13638128808594424,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.367491,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004568
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.02089
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.131985
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007604
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.26605224609375,
+      "persistent_kernel_ms": 154.105194,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.15759424609373845,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.636669,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004959
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.031742
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.108059
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008246
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.5533447265625,
+      "persistent_kernel_ms": 154.182159,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.3679217265624872,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 227.62625,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.017062
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.110904
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.184446
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.01032
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.4640655517578,
+      "persistent_kernel_ms": 154.132943,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.32785855175780093,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 162.473686,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004258
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.011522
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.141573
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.181902
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.26422119140625,
+      "persistent_kernel_ms": 154.102671,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.15825419140626337,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.343102,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.005159
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013126
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.100082
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006443
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.39053344726562,
+      "persistent_kernel_ms": 154.178235,
+      "prepare_kernel_ms": 0.002944,
+      "residual_ms": 0.2093544472656242,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 434.406716,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.006853
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.011021
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.176891
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007154
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.253662109375,
+      "persistent_kernel_ms": 154.121628,
+      "prepare_kernel_ms": 0.002976,
+      "residual_ms": 0.12905810937501302,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 161.038981,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00497
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.027653
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.124209
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006583
+        }
+      ]
+    },
+    {
+      "case": "nsys-4-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.259521484375,
+      "persistent_kernel_ms": 154.106492,
+      "prepare_kernel_ms": 0.002848,
+      "residual_ms": 0.1501814843749971,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.005591,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004669
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.05145
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.10911
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006052
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.20877075195312,
+      "persistent_kernel_ms": 154.500192,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.7054747519531266,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 456.629742,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.007013
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.1813
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.499455
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006944
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.62326049804688,
+      "persistent_kernel_ms": 154.473856,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.14626849804686295,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.693059,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.005029
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.039346
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.477643
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008947
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.60421752929688,
+      "persistent_kernel_ms": 154.458111,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.1428745292968726,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.693801,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004829
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.020289
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.462232
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007935
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.47520446777344,
+      "persistent_kernel_ms": 154.495237,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.9768634677734345,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.709969,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.0154
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.67731
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.506351
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.028936
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.61045837402344,
+      "persistent_kernel_ms": 154.467302,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.13998837402344805,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.306068,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004689
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.031852
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.470842
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006482
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.60694885253906,
+      "persistent_kernel_ms": 154.461765,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.14201585253904853,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.168482,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004599
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.025349
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.465111
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007515
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.43267822265625,
+      "persistent_kernel_ms": 154.518512,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.911062222656263,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.464379,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.007304
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.736194
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.519945
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.151042
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.86282348632812,
+      "persistent_kernel_ms": 154.459984,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.3996714863281335,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.229888,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004068
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013005
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.472543
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.016602
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.7942352294922,
+      "persistent_kernel_ms": 154.452496,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.338443229492191,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.497705,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004699
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013596
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.465419
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.010741
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.37893676757812,
+      "persistent_kernel_ms": 154.47666,
+      "prepare_kernel_ms": 0.002688,
+      "residual_ms": 0.8995887675781153,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 337.848189,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012825
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.008306
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.465529
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006833
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.59564208984375,
+      "persistent_kernel_ms": 154.45282,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.14007008984374733,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.787325,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004168
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.021982
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.456011
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007324
+        }
+      ]
+    },
+    {
+      "case": "nsys-5-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.59210205078125,
+      "persistent_kernel_ms": 154.447763,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.14158705078124098,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.855127,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004509
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.02552
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.451643
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.009107
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.2302703857422,
+      "persistent_kernel_ms": 154.928003,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.2989713857421978,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 233.057735,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.034006
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.92666
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006402
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.21600341796875,
+      "persistent_kernel_ms": 154.943267,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.26950441796875835,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.326162,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.058312
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.972959
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.035769
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.0581512451172,
+      "persistent_kernel_ms": 154.877284,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.17760324511718445,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.413831,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.051088
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.879769
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008086
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.2093048095703,
+      "persistent_kernel_ms": 154.945643,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.2605578095703227,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 453.300734,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.079574
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.950166
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008657
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.07859802246094,
+      "persistent_kernel_ms": 154.931947,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.14351502246092943,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.40503,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.025108
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.935146
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006202
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.09011840820312,
+      "persistent_kernel_ms": 154.8883,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.19865040820313823,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.627616,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.061239
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.894528
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.00999
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.43685913085938,
+      "persistent_kernel_ms": 154.948359,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.48536413085936436,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.668543,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.104812
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.959173
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008046
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.31036376953125,
+      "persistent_kernel_ms": 154.939623,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.36747676953123837,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.982422,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013967
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.949894
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.012394
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.0860137939453,
+      "persistent_kernel_ms": 154.885287,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.19759079394530724,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.229925,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.032152
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.902683
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.042943
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.2519073486328,
+      "persistent_kernel_ms": 154.922622,
+      "prepare_kernel_ms": 0.002688,
+      "residual_ms": 0.32659734863282264,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 251.393126,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013376
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.927161
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.015981
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.07846069335938,
+      "persistent_kernel_ms": 154.929565,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.14614369335937835,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.346387,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.037633
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.932712
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006232
+        }
+      ]
+    },
+    {
+      "case": "nsys-6-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.0149383544922,
+      "persistent_kernel_ms": 154.874014,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.1381723544921992,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.773516,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012634
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.877294
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006262
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.38287353515625,
+      "persistent_kernel_ms": 154.057357,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.32238053515625387,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 173.365601,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.141603
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.059214
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007043
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.23878479003906,
+      "persistent_kernel_ms": 154.104684,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.13083679003907073,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.402147,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.016582
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.10853
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006543
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.229248046875,
+      "persistent_kernel_ms": 154.065997,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.15995504687498993,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.449337,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.05205
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.069594
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007835
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.36825561523438,
+      "persistent_kernel_ms": 154.058045,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.3071066152343822,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.796815,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.13975
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.058502
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006081
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.23513793945312,
+      "persistent_kernel_ms": 154.104061,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.1279409394531235,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.587026,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.018165
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.106185
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006803
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.23548889160156,
+      "persistent_kernel_ms": 154.069405,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.16294789160157344,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.125804,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.058143
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.072651
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006503
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.3166046142578,
+      "persistent_kernel_ms": 154.040393,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.27310761425781793,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.557186,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013436
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.037522
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006643
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.23667907714844,
+      "persistent_kernel_ms": 154.104553,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.12902207714842762,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.33184,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013396
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.107638
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006653
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.55865478515625,
+      "persistent_kernel_ms": 154.062792,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.49275878515624827,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.725311,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.042912
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.07288
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008356
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.37289428710938,
+      "persistent_kernel_ms": 154.056065,
+      "prepare_kernel_ms": 0.00272,
+      "residual_ms": 0.3141092871093854,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 182.417918,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.152023
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.058112
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007144
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.7506561279297,
+      "persistent_kernel_ms": 154.09728,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.6506241279296755,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.218204,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.023355
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.10376
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007744
+        }
+      ]
+    },
+    {
+      "case": "nsys-7-fifo",
+      "kind": "fifo",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 154.20370483398438,
+      "persistent_kernel_ms": 154.049857,
+      "prepare_kernel_ms": 0.002816,
+      "residual_ms": 0.15103183398437206,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.31626,
+      "cuda_stream_sync_calls": 1,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012433
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.054605
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007193
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.24354553222656,
+      "persistent_kernel_ms": 153.920052,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.32026153222656417,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 419.538717,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.02071
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.110925
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.927272
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.012554
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 153.86685180664062,
+      "persistent_kernel_ms": 153.708118,
+      "prepare_kernel_ms": 0.003392,
+      "residual_ms": 0.15534180664061187,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.232937,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004919
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.026742
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.70947
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006492
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 153.9621124267578,
+      "persistent_kernel_ms": 153.821493,
+      "prepare_kernel_ms": 0.003392,
+      "residual_ms": 0.1372274267578087,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.212091,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004729
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.014728
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.825845
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008036
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.23606872558594,
+      "persistent_kernel_ms": 153.893351,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.3394857255859419,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.458648,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.017965
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013816
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.887213
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.0257
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 153.88522338867188,
+      "persistent_kernel_ms": 153.708809,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.17318238867187274,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 153.997777,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004389
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.025699
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.71475
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.01589
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 153.96185302734375,
+      "persistent_kernel_ms": 153.82244,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.1361810273437497,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.036642,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004278
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.02613
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.826145
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006412
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.2052459716797,
+      "persistent_kernel_ms": 153.907407,
+      "prepare_kernel_ms": 0.0032,
+      "residual_ms": 0.2946389716796812,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 219.569768,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012384
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.04123
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.905048
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006823
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 153.8601531982422,
+      "persistent_kernel_ms": 153.711473,
+      "prepare_kernel_ms": 0.003264,
+      "residual_ms": 0.14541619824217528,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.128553,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004689
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.036681
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.715021
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006061
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 153.96185302734375,
+      "persistent_kernel_ms": 153.828464,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.13009302734375325,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 154.918487,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00519
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.03614
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.832789
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006994
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 154.3614044189453,
+      "persistent_kernel_ms": 153.903916,
+      "prepare_kernel_ms": 0.002784,
+      "residual_ms": 0.454704418945303,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 219.599357,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.006813
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.147485
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.917864
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.009398
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 153.8865203857422,
+      "persistent_kernel_ms": 153.699854,
+      "prepare_kernel_ms": 0.002848,
+      "residual_ms": 0.18381838574219975,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.094543,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004779
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012795
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.712878
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.038324
+        }
+      ]
+    },
+    {
+      "case": "nsys-8-zero",
+      "kind": "zero",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 153.95213317871094,
+      "persistent_kernel_ms": 153.806797,
+      "prepare_kernel_ms": 0.00288,
+      "residual_ms": 0.14245617871094862,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2288,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.321467,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004599
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012103
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 153.810176
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007314
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.57717895507812,
+      "persistent_kernel_ms": 155.074056,
+      "prepare_kernel_ms": 0.003296,
+      "residual_ms": 0.499826955078112,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 487.567335,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.01083
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.006693
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.114455
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.026381
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.0483856201172,
+      "persistent_kernel_ms": 154.842762,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.20239162011719414,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.051829,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004629
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.032202
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.860364
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.132356
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 0,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.33868408203125,
+      "persistent_kernel_ms": 154.82001,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.5154420820312536,
+      "device_id": 0,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.666813,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004258
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.009538
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.823663
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.241808
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.56271362304688,
+      "persistent_kernel_ms": 155.07351,
+      "prepare_kernel_ms": 0.003104,
+      "residual_ms": 0.48609962304687615,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.75353,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013135
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.255463
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.074137
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008677
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 1,
+      "event_invocation_ms": 155.02528381347656,
+      "persistent_kernel_ms": 154.832392,
+      "prepare_kernel_ms": 0.003168,
+      "residual_ms": 0.1897238134765638,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 156.513158,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.006021
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.014829
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.839433
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.012815
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 1,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.30764770507812,
+      "persistent_kernel_ms": 154.856935,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.4475767050781321,
+      "device_id": 1,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.298168,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00476
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.323475
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.862078
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008587
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.5818634033203,
+      "persistent_kernel_ms": 155.078824,
+      "prepare_kernel_ms": 0.003072,
+      "residual_ms": 0.49996740332031514,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.621209,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.007033
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.342182
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 155.082464
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007143
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.98953247070312,
+      "persistent_kernel_ms": 154.837609,
+      "prepare_kernel_ms": 0.003232,
+      "residual_ms": 0.1486914707031387,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 155.087263,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.005891
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.012915
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.840145
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.007365
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 2,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.299072265625,
+      "persistent_kernel_ms": 154.860809,
+      "prepare_kernel_ms": 0.003136,
+      "residual_ms": 0.4351272656250109,
+      "device_id": 2,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.403041,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.00502
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.314017
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.865183
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006643
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 0,
+      "event_invocation_ms": 155.52418518066406,
+      "persistent_kernel_ms": 154.838729,
+      "prepare_kernel_ms": 0.00272,
+      "residual_ms": 0.6827361806640617,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 467.734748,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.013697
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.0051
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.835357
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.008456
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 1,
+      "event_invocation_ms": 154.9833221435547,
+      "persistent_kernel_ms": 154.832073,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.14849714355467922,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 157.20227,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004679
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.037673
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.835657
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006272
+        }
+      ]
+    },
+    {
+      "case": "nsys-9-sync",
+      "kind": "sync",
+      "rank": 3,
+      "measured_invocation": 2,
+      "event_invocation_ms": 155.28445434570312,
+      "persistent_kernel_ms": 154.847945,
+      "prepare_kernel_ms": 0.002752,
+      "residual_ms": 0.4337573457031151,
+      "device_id": 3,
+      "grid_x": 108,
+      "block_x": 128,
+      "registers_per_thread": 255,
+      "static_shared_bytes": 2256,
+      "dynamic_shared_bytes": 163840,
+      "nvtx_range_ms": 158.613508,
+      "cuda_stream_sync_calls": 2,
+      "cuda_sync_api_ranges": [
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.004829
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "duration_ms": 0.32069
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 154.851567
+        },
+        {
+          "name": "cudaDeviceSynchronize_v3020",
+          "duration_ms": 0.006753
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "block": 1,
+      "comparison": "fifo-minus-sync",
+      "benefit_components_ms": {
+        "mean_event_ms": 0.6370493570963447,
+        "mean_same_rank_persistent_ms": 0.41413266666668846,
+        "mean_same_rank_prepare_ms": -9.600000000000017e-05,
+        "mean_same_rank_residual_ms": 0.22301269042968463
+      }
+    },
+    {
+      "block": 1,
+      "comparison": "fifo-minus-zero",
+      "benefit_components_ms": {
+        "mean_event_ms": 1.2024485270182197,
+        "mean_same_rank_persistent_ms": 0.9792436666666902,
+        "mean_same_rank_prepare_ms": -0.0003413333333333337,
+        "mean_same_rank_residual_ms": 0.2235461936848913
+      }
+    },
+    {
+      "block": 2,
+      "comparison": "fifo-minus-sync",
+      "benefit_components_ms": {
+        "mean_event_ms": 0.2350260416666572,
+        "mean_same_rank_persistent_ms": 0.4561883333333583,
+        "mean_same_rank_prepare_ms": 0.0,
+        "mean_same_rank_residual_ms": -0.22116229166667273
+      }
+    },
+    {
+      "block": 2,
+      "comparison": "fifo-minus-zero",
+      "benefit_components_ms": {
+        "mean_event_ms": 0.7437388102213447,
+        "mean_same_rank_persistent_ms": 0.784150000000011,
+        "mean_same_rank_prepare_ms": 0.0001706666666666662,
+        "mean_same_rank_residual_ms": -0.040581856445314035
+      }
+    },
+    {
+      "block": 3,
+      "comparison": "fifo-minus-sync",
+      "benefit_components_ms": {
+        "mean_event_ms": -0.7589162190755019,
+        "mean_same_rank_persistent_ms": -0.8413889999999924,
+        "mean_same_rank_prepare_ms": -0.0001813333333333337,
+        "mean_same_rank_residual_ms": 0.08265411425780489
+      }
+    },
+    {
+      "block": 3,
+      "comparison": "fifo-minus-zero",
+      "benefit_components_ms": {
+        "mean_event_ms": 0.494049072265625,
+        "mean_same_rank_persistent_ms": 0.2640553333333173,
+        "mean_same_rank_prepare_ms": -1.0666666666666637e-05,
+        "mean_same_rank_residual_ms": 0.2300044055989554
+      }
+    }
+  ],
+  "limits": [
+    "Three fresh Nsight processes per arm, three captured invocations each. These are instrumented observations, separate from bare timing.",
+    "The same slowest-CUDA-event rank is used for additive accounting within each invocation; maximum-kernel duration may select another rank.",
+    "Residual is event interval minus persistent and prepare kernels. It includes host/launch gaps and other device work; it is not pure host or scheduler time.",
+    "CUDA API synchronization ranges overlap device work and must not be added as independent costs.",
+    "Rank-local durations are compared; no cross-GPU absolute clock alignment is assumed."
+  ]
+}

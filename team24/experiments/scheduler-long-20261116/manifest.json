@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "job": 61426003,
+  "remote_directory": "/pscratch/sd/r/rb895/team24-mpk/runs/queue-long-20261116-01",
+  "policies": [
+    "fifo",
+    "ready_priority"
+  ],
+  "input_tokens": 115,
+  "new_tokens": 3,
+  "gpus": 1,
+  "policy_modified": false,
+  "generated_token_agreement": true,
+  "full_numerical_validation": false,
+  "combined_latency_increase_pct": 17.22723950199214,
+  "raw_archive_sha256": "8b9d61f9ee72cb1298a154a17c3ee5892d3632b10221652e88b49e90429fd789"
+}

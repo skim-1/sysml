@@ -1,0 +1,46 @@
+{
+  "objective": "Separate added runtime costs from lending, keeping original FIFO queues and routing",
+  "workload": "Qwen3-8B, 115 formatted prompt tokens, 3 generated tokens, batch 1, 17 graph passes",
+  "gpus": 4,
+  "controls": {
+    "reference": "Original FIFO, 100 workers/8 schedulers",
+    "sync": "FIFO plus prepare-stream synchronization only",
+    "state": "FIFO plus explicit shared worker state only",
+    "split": "Dynamic state machinery, zero lenders, split worker branch, original FIFO control routing",
+    "unified": "Dynamic state machinery, zero lenders, unified worker path, original FIFO control routing"
+  },
+  "active_anchor": "Prior 64-row lending binary, 104 peak workers/8 schedulers/4 lenders, reference only",
+  "fixed_head_partitions": 100,
+  "communication_buffers": 2,
+  "local_reduce_ready": true,
+  "fresh_order": [
+    "reference",
+    "sync",
+    "state",
+    "split",
+    "unified",
+    "unified",
+    "split",
+    "state",
+    "sync",
+    "reference",
+    "state",
+    "reference",
+    "unified",
+    "sync",
+    "split"
+  ],
+  "warmups": 10,
+  "measured_bare": 30,
+  "measured_per_profile": 1,
+  "profiles": [
+    "scheduler-only reference",
+    "scheduler-only zero-unified",
+    "full reference",
+    "full zero-unified"
+  ],
+  "selection": "None; all five controls have three fresh processes",
+  "primary_metric": "Per-process median of maximum four-rank CUDA-event invocation duration",
+  "tests": "Tensor agreement, event counters, argmax, reduction sums, graph equality, zero borrowed-work counters; compare reconstructed worker ownership in full traces",
+  "limitations": "Single model/prompt/batch, one four-A100 allocation; instrumentation scopes change compiled code; results are not proof of FIFO optimality"
+}

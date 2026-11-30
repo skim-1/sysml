@@ -1,0 +1,182 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,7 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++static unsigned host_packed_count_max=0,host_packed_variant_max=0;
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -1372,7 +1373,11 @@
+         size_t event_index = get_event_position_index(event_id);
+         EventCounter needed_counts =
+             static_cast<EventCounter>(
++#if (MPK_PACKED_TASK_COUNTS_MASK&1)!=0
++                task_desc->cached_dependency_count) *
++#else
+                 config.all_event_num_triggers[event_index]) *
++#endif
+             get_task_iteration_num(task_ids[queue_pos]);
+         EventCounter actual_counts = 0;
+         if (is_nvshmem_event(event_id)) {
+@@ -1501,7 +1506,11 @@
+         EventCounter count = atom_add_release_gpu_u64(
+             &config.all_event_counters[event_index], 1);
+ #if MPK_TRIGGER_METADATA_MODE==0
++#if (MPK_PACKED_TASK_COUNTS_MASK&2)!=0
++        int num_triggers = task_desc->cached_trigger_count;
++#else
+         int num_triggers = config.all_event_num_triggers[event_index];
++#endif
+ #endif
+ #ifdef MPK_ENABLE_VERBOSE
+         printf("[%d][DONE] worker_id(%d) iter_num(%llu) task_idx(%llu) "
+@@ -2469,8 +2478,39 @@
+       throw std::invalid_argument("completion fast path requires empty prelaunched events");
+ #endif
+   std::vector<TaskDesc> all_tasks;
++#if MPK_PACKED_TASK_COUNTS_MASK!=0
++  host_packed_count_max=0;host_packed_variant_max=0;
++  for(auto const &ev:all_events) {
++    if(ev.num_triggers<0 || ev.num_triggers>255)
++      throw std::invalid_argument("Event count does not fit packed descriptor");
++    host_packed_count_max=std::max(host_packed_count_max,static_cast<unsigned>(ev.num_triggers));
++  }
++#endif
+   for (auto const &ft : all_fulltasks) {
++#if MPK_PACKED_TASK_COUNTS_MASK!=0
++    if(ft.variant_id>65535)
++      throw std::invalid_argument("Task variant does not fit packed descriptor");
++    host_packed_variant_max=std::max(host_packed_variant_max,ft.variant_id);
++#endif
+     TaskDesc task_desc(ft);
++#if MPK_PACKED_TASK_COUNTS_MASK!=0
++    auto packed_count=[&](EventId id)->unsigned {
++      if(id==EVENT_INVALID_ID)return 0;
++      if(((id>>32)&0xffffu)!=static_cast<unsigned>(global_runtime_config.my_gpu_id)) {
++        if((id&EVENT_NVSHMEM_TAG)!=0)return 0; // remote-trigger count is never used locally
++        throw std::invalid_argument("Packed descriptor has foreign ordinary event");
++      }
++      size_t i=id&0xffffffffu;
++      if(i>=all_events.size())throw std::invalid_argument("Packed descriptor event index out of range");
++      return static_cast<unsigned>(all_events[i].num_triggers);
++    };
++    task_desc.cached_trigger_count=packed_count(ft.trigger_event);
++    task_desc.cached_dependency_count=packed_count(ft.dependent_event);
++    if(task_desc.variant_id!=ft.variant_id ||
++       task_desc.cached_trigger_count!=packed_count(ft.trigger_event) ||
++       task_desc.cached_dependency_count!=packed_count(ft.dependent_event))
++      throw std::invalid_argument("Packed descriptor roundtrip mismatch");
++#endif
+     // if (ft.task_type == TASK_PAGED_ATTENTION_SPLIT_KV_SM100 || ft.task_type
+     // == TASK_PAGED_ATTENTION_SPLIT_KV_MERGE_SM100) {
+     //   printf("ft.kv_idx %d\n", ft.kv_idx);
+--- a/include/mirage/persistent_kernel/runtime_header.h
++++ b/include/mirage/persistent_kernel/runtime_header.h
+@@ -354,11 +354,20 @@
+     sizeof(FullTaskDesc::TaskMetadata) == sizeof(unsigned long long),
+     "FullTaskDesc::TaskMetadata layout changed; update raw_payload type.");
+ 
++#ifndef MPK_PACKED_TASK_COUNTS_MASK
++#define MPK_PACKED_TASK_COUNTS_MASK 0
++#endif
++#if MPK_PACKED_TASK_COUNTS_MASK<0 || MPK_PACKED_TASK_COUNTS_MASK>3
++#error "Invalid packed task counts mask"
++#endif
+ struct alignas(16) TaskDesc {
+   TaskDesc(FullTaskDesc t)
+       : task_type(t.task_type), variant_id(t.variant_id),
+         trigger_event(t.trigger_event), dependent_event(t.dependent_event),
+         task_metadata(t.task_metadata) {
++#if MPK_PACKED_TASK_COUNTS_MASK!=0
++    cached_trigger_count=0;cached_dependency_count=0;
++#endif
+     for (int i = 0; i < t.num_inputs; i++) {
+       input_ptrs[i] = t.inputs[i].base_ptr;
+     }
+@@ -382,7 +391,13 @@
+     task_metadata.raw_payload = ~0ull;
+   }
+   TaskType task_type;
++#if MPK_PACKED_TASK_COUNTS_MASK!=0
++  unsigned variant_id:16;
++  unsigned cached_trigger_count:8;
++  unsigned cached_dependency_count:8;
++#else
+   unsigned variant_id;
++#endif
+   EventId trigger_event;
+   EventId dependent_event;
+   void *input_ptrs[MAX_INPUTS_PER_TASK];
+@@ -396,6 +411,13 @@
+   FullTaskDesc::TaskMetadata task_metadata;
+ };
+ 
++#if MPK_PACKED_TASK_COUNTS_MASK!=0
++static_assert(sizeof(TaskDesc)==128,"Packed TaskDesc size changed");
++static_assert(alignof(TaskDesc)==16,"Packed TaskDesc alignment changed");
++static_assert(offsetof(TaskDesc,trigger_event)==8,"Packed count word shifted event");
++static_assert(offsetof(TaskDesc,dependent_event)==16,"Packed count word shifted dependency");
++static_assert(offsetof(TaskDesc,input_ptrs)==24,"Packed count word shifted inputs");
++#endif
+ struct RuntimeConfig {
+   int num_workers, num_local_schedulers, num_remote_schedulers, num_graphs;
+   int num_gpus, my_gpu_id;
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,18 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _packed_task_counts_mask():
++    raw=os.environ.get("MPK_PACKED_TASK_COUNTS_MASK","0")
++    if raw not in ("0","1","2","3"):raise ValueError("Invalid packed_task_counts_mask")
++    mode=int(raw)
++    if mode:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":
++            raise ValueError("packed_task_counts_mask requires zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll():
++            raise ValueError("packed_task_counts_mask cannot mix with other counter experiments")
++    return mode
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -368,6 +380,10 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  PyObject *packed_proof=Py_BuildValue("(iiiii)",MPK_PACKED_TASK_COUNTS_MASK,
++      static_cast<int>(sizeof(TaskDesc)),static_cast<int>(offsetof(TaskDesc,trigger_event)),
++      static_cast<int>(host_packed_count_max),static_cast<int>(host_packed_variant_max));
++  PyDict_SetItemString(result,"compiled_packed_task_counts",packed_proof);Py_DECREF(packed_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -570,6 +586,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_PACKED_TASK_COUNTS_MASK="+str(_packed_task_counts_mask()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1021,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "packed_task_counts_mask": _packed_task_counts_mask(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1061,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("packed_task_counts_mask",0)!=_packed_task_counts_mask():
++            errors.append("packed_task_counts_mask: compiled descriptor encoding mismatch")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():

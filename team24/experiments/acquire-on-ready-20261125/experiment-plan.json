@@ -1,0 +1,19 @@
+{
+  "scope": "Same fixed dense Qwen3-8B TP4/115-token/3-generation/17-pass invocation. Original100workers/8schedulerblocks,FIFO,tensor math andallGPU allocations unchanged.64-bit local/remote counters unchanged.",
+  "modes": {
+    "0": "Original acquire on every local poll.",
+    "1": "First acquire fastpath;relaxed.sys64 polls whileblocked;confirming acquire.sys64 before ordinary local taskexecution.",
+    "2": "Same for ordinary waits and local-reduction guard."
+  },
+  "protocol": {
+    "max_bare_processes": 35,
+    "max_rank_trial_checks": 5688,
+    "screening": "Three processes per distinct generated candidate;exclude screens from confirmation.",
+    "confirmation": "12freshcounterbalanced processpairs,allvalid observations retained,df11tinterval.",
+    "assigned_profiles": 2,
+    "acceptance": "Positive first interval and independent63allocation with exact cachedlibraries andpositive12pairedinterval;allnumeric/source/config/graph/tracechecks."
+  },
+  "memory_order": "A relaxed read is only a hint. First successfulacquire or a confirming successfulacquire is requiredbefore existingCTAbarrier andcompute. Width64,acquire.sys/release.gpu,NVSHMEM unchanged. Existing requested sleeps onfailed reads/ordinarysuccess retained;blockedtask adds an extra hint read.",
+  "publication_test": "ActualMPKhelper;100producerCTAs\u00d7128payload elements,oneconsumer;1000rounds\u00d74modes\u00d74GPUs=16000publicationrounds,204800000payloadchecks. Existingordinary andguard waits arecontrols. Requirepassbeforemodelrun.",
+  "limits": "SASScachecontrolinpoll loop is a hypothesis,not measured hardwarebottleneck. Conditionalbranch andextra readmaycostmore. No speedup promised. Onefixedworkload only."
+}

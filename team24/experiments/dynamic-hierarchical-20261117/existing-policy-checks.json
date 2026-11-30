@@ -1,0 +1,68 @@
+{
+  "gpu_validated": false,
+  "graphs": [
+    {
+      "file": "four-long-task_graph_0.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-long-task_graph_1.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-long-task_graph_2.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-long-task_graph_3.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-short-task_graph_0.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-short-task_graph_1.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-short-task_graph_2.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "four-short-task_graph_3.json",
+      "tasks": 29940,
+      "events": 11334,
+      "max_local_priority": 6
+    },
+    {
+      "file": "one-long-task_graph_0.json",
+      "tasks": 14316,
+      "events": 2334,
+      "max_local_priority": 293
+    },
+    {
+      "file": "one-short-task_graph_0.json",
+      "tasks": 14316,
+      "events": 2334,
+      "max_local_priority": 293
+    }
+  ],
+  "compile_flag_checks": "passed",
+  "metadata_policy_checks": "passed",
+  "assigned_profiler_registration": "passed"
+}

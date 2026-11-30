@@ -1,0 +1,9168 @@
+{
+  "cases": [
+    "worker-capacity-20261122-20",
+    "dynamic-unified-20261123-24",
+    "chunked-lending-20261123-25"
+  ],
+  "tasks_per_rank": 29948,
+  "epochs": 17,
+  "ranks": 4,
+  "workers": 100,
+  "stage_count": 1016,
+  "movable_tasks": 45360,
+  "model_sha256": "1db29ac06189b78e8e4bf8a90a0fd99ef1b05246ce9ab399d607e082560c908a",
+  "graph_sha256": [
+    "c262c194dce7adf69796fe29e03149fd48f2f7555767b9e8ab65e631dae99ce6",
+    "84d7bdd7750c369878e6b663793bd7a4e16c9267992f7edb9fd043ae8bfcebd7",
+    "9189d53b922ee282607045c4b315d48d9c9733b366720f599d238bf52468fc1a",
+    "4cc6a9a7218c4d01f5d76141a517a5734c32726bea0f1f2f918cd3229a18fabc"
+  ],
+  "stages": [
+    {
+      "rank": 0,
+      "lo": 3,
+      "hi": 11,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11,
+      "hi": 35,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 37,
+      "hi": 101,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 357,
+      "hi": 365,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 365,
+      "hi": 461,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 461,
+      "hi": 509,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 509,
+      "hi": 573,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 829,
+      "hi": 837,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 837,
+      "hi": 861,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 863,
+      "hi": 927,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1183,
+      "hi": 1191,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1191,
+      "hi": 1287,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1287,
+      "hi": 1335,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1335,
+      "hi": 1399,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1655,
+      "hi": 1663,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1663,
+      "hi": 1687,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 1689,
+      "hi": 1753,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2009,
+      "hi": 2017,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2017,
+      "hi": 2113,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2113,
+      "hi": 2161,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2161,
+      "hi": 2225,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2481,
+      "hi": 2489,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2489,
+      "hi": 2513,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2515,
+      "hi": 2579,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2835,
+      "hi": 2843,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2843,
+      "hi": 2939,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2939,
+      "hi": 2987,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 2987,
+      "hi": 3051,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3307,
+      "hi": 3315,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3315,
+      "hi": 3339,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3341,
+      "hi": 3405,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3661,
+      "hi": 3669,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3669,
+      "hi": 3765,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3765,
+      "hi": 3813,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 3813,
+      "hi": 3877,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4133,
+      "hi": 4141,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4141,
+      "hi": 4165,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4167,
+      "hi": 4231,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4487,
+      "hi": 4495,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4495,
+      "hi": 4591,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4591,
+      "hi": 4639,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4639,
+      "hi": 4703,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4959,
+      "hi": 4967,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4967,
+      "hi": 4991,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 4993,
+      "hi": 5057,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5313,
+      "hi": 5321,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5321,
+      "hi": 5417,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5417,
+      "hi": 5465,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5465,
+      "hi": 5529,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5785,
+      "hi": 5793,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5793,
+      "hi": 5817,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 5819,
+      "hi": 5883,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6139,
+      "hi": 6147,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6147,
+      "hi": 6243,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6243,
+      "hi": 6291,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6291,
+      "hi": 6355,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6611,
+      "hi": 6619,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6619,
+      "hi": 6643,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6645,
+      "hi": 6709,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6965,
+      "hi": 6973,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 6973,
+      "hi": 7069,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7069,
+      "hi": 7117,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7117,
+      "hi": 7181,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7437,
+      "hi": 7445,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7445,
+      "hi": 7469,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7471,
+      "hi": 7535,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7791,
+      "hi": 7799,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7799,
+      "hi": 7895,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7895,
+      "hi": 7943,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 7943,
+      "hi": 8007,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8263,
+      "hi": 8271,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8271,
+      "hi": 8295,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8297,
+      "hi": 8361,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8617,
+      "hi": 8625,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8625,
+      "hi": 8721,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8721,
+      "hi": 8769,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 8769,
+      "hi": 8833,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9089,
+      "hi": 9097,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9097,
+      "hi": 9121,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9123,
+      "hi": 9187,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9443,
+      "hi": 9451,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9451,
+      "hi": 9547,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9547,
+      "hi": 9595,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9595,
+      "hi": 9659,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9915,
+      "hi": 9923,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9923,
+      "hi": 9947,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 9949,
+      "hi": 10013,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10269,
+      "hi": 10277,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10277,
+      "hi": 10373,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10373,
+      "hi": 10421,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10421,
+      "hi": 10485,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10741,
+      "hi": 10749,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10749,
+      "hi": 10773,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 10775,
+      "hi": 10839,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11095,
+      "hi": 11103,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11103,
+      "hi": 11199,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11199,
+      "hi": 11247,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11247,
+      "hi": 11311,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11567,
+      "hi": 11575,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11575,
+      "hi": 11599,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11601,
+      "hi": 11665,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11921,
+      "hi": 11929,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 11929,
+      "hi": 12025,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12025,
+      "hi": 12073,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12073,
+      "hi": 12137,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12393,
+      "hi": 12401,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12401,
+      "hi": 12425,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12427,
+      "hi": 12491,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12747,
+      "hi": 12755,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12755,
+      "hi": 12851,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12851,
+      "hi": 12899,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 12899,
+      "hi": 12963,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13219,
+      "hi": 13227,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13227,
+      "hi": 13251,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13253,
+      "hi": 13317,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13573,
+      "hi": 13581,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13581,
+      "hi": 13677,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13677,
+      "hi": 13725,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 13725,
+      "hi": 13789,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14045,
+      "hi": 14053,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14053,
+      "hi": 14077,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14079,
+      "hi": 14143,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14399,
+      "hi": 14407,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14407,
+      "hi": 14503,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14503,
+      "hi": 14551,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14551,
+      "hi": 14615,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14871,
+      "hi": 14879,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14879,
+      "hi": 14903,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 14905,
+      "hi": 14969,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15225,
+      "hi": 15233,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15233,
+      "hi": 15329,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15329,
+      "hi": 15377,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15377,
+      "hi": 15441,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15697,
+      "hi": 15705,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15705,
+      "hi": 15729,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 15731,
+      "hi": 15795,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16051,
+      "hi": 16059,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16059,
+      "hi": 16155,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16155,
+      "hi": 16203,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16203,
+      "hi": 16267,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16523,
+      "hi": 16531,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16531,
+      "hi": 16555,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16557,
+      "hi": 16621,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16877,
+      "hi": 16885,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16885,
+      "hi": 16981,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 16981,
+      "hi": 17029,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17029,
+      "hi": 17093,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17349,
+      "hi": 17357,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17357,
+      "hi": 17381,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17383,
+      "hi": 17447,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17703,
+      "hi": 17711,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17711,
+      "hi": 17807,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17807,
+      "hi": 17855,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 17855,
+      "hi": 17919,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18175,
+      "hi": 18183,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18183,
+      "hi": 18207,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18209,
+      "hi": 18273,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18529,
+      "hi": 18537,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18537,
+      "hi": 18633,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18633,
+      "hi": 18681,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 18681,
+      "hi": 18745,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19001,
+      "hi": 19009,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19009,
+      "hi": 19033,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19035,
+      "hi": 19099,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19355,
+      "hi": 19363,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19363,
+      "hi": 19459,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19459,
+      "hi": 19507,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19507,
+      "hi": 19571,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19827,
+      "hi": 19835,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19835,
+      "hi": 19859,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 19861,
+      "hi": 19925,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20181,
+      "hi": 20189,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20189,
+      "hi": 20285,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20285,
+      "hi": 20333,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20333,
+      "hi": 20397,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20653,
+      "hi": 20661,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20661,
+      "hi": 20685,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 20687,
+      "hi": 20751,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21007,
+      "hi": 21015,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21015,
+      "hi": 21111,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21111,
+      "hi": 21159,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21159,
+      "hi": 21223,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21479,
+      "hi": 21487,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21487,
+      "hi": 21511,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21513,
+      "hi": 21577,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21833,
+      "hi": 21841,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21841,
+      "hi": 21937,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21937,
+      "hi": 21985,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 21985,
+      "hi": 22049,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22305,
+      "hi": 22313,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22313,
+      "hi": 22337,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22339,
+      "hi": 22403,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22659,
+      "hi": 22667,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22667,
+      "hi": 22763,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22763,
+      "hi": 22811,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 22811,
+      "hi": 22875,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23131,
+      "hi": 23139,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23139,
+      "hi": 23163,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23165,
+      "hi": 23229,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23485,
+      "hi": 23493,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23493,
+      "hi": 23589,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23589,
+      "hi": 23637,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23637,
+      "hi": 23701,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23957,
+      "hi": 23965,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23965,
+      "hi": 23989,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 23991,
+      "hi": 24055,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24311,
+      "hi": 24319,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24319,
+      "hi": 24415,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24415,
+      "hi": 24463,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24463,
+      "hi": 24527,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24783,
+      "hi": 24791,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24791,
+      "hi": 24815,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 24817,
+      "hi": 24881,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25137,
+      "hi": 25145,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25145,
+      "hi": 25241,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25241,
+      "hi": 25289,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25289,
+      "hi": 25353,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25609,
+      "hi": 25617,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25617,
+      "hi": 25641,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25643,
+      "hi": 25707,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25963,
+      "hi": 25971,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 25971,
+      "hi": 26067,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26067,
+      "hi": 26115,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26115,
+      "hi": 26179,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26435,
+      "hi": 26443,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26443,
+      "hi": 26467,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26469,
+      "hi": 26533,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26789,
+      "hi": 26797,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26797,
+      "hi": 26893,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26893,
+      "hi": 26941,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 26941,
+      "hi": 27005,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27261,
+      "hi": 27269,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27269,
+      "hi": 27293,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27295,
+      "hi": 27359,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27615,
+      "hi": 27623,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27623,
+      "hi": 27719,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27719,
+      "hi": 27767,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 27767,
+      "hi": 27831,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28087,
+      "hi": 28095,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28095,
+      "hi": 28119,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28121,
+      "hi": 28185,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28441,
+      "hi": 28449,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28449,
+      "hi": 28545,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28545,
+      "hi": 28593,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28593,
+      "hi": 28657,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28913,
+      "hi": 28921,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28921,
+      "hi": 28945,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 28947,
+      "hi": 29011,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 29267,
+      "hi": 29275,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 29275,
+      "hi": 29371,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 29371,
+      "hi": 29419,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 29419,
+      "hi": 29483,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 29739,
+      "hi": 29747,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 0,
+      "lo": 29747,
+      "hi": 29847,
+      "task_type": 120,
+      "tiles": 100,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3,
+      "hi": 11,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11,
+      "hi": 35,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 37,
+      "hi": 101,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 357,
+      "hi": 365,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 365,
+      "hi": 461,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 461,
+      "hi": 509,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 509,
+      "hi": 573,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 829,
+      "hi": 837,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 837,
+      "hi": 861,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 863,
+      "hi": 927,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1183,
+      "hi": 1191,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1191,
+      "hi": 1287,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1287,
+      "hi": 1335,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1335,
+      "hi": 1399,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1655,
+      "hi": 1663,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1663,
+      "hi": 1687,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 1689,
+      "hi": 1753,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2009,
+      "hi": 2017,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2017,
+      "hi": 2113,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2113,
+      "hi": 2161,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2161,
+      "hi": 2225,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2481,
+      "hi": 2489,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2489,
+      "hi": 2513,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2515,
+      "hi": 2579,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2835,
+      "hi": 2843,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2843,
+      "hi": 2939,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2939,
+      "hi": 2987,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 2987,
+      "hi": 3051,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3307,
+      "hi": 3315,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3315,
+      "hi": 3339,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3341,
+      "hi": 3405,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3661,
+      "hi": 3669,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3669,
+      "hi": 3765,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3765,
+      "hi": 3813,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 3813,
+      "hi": 3877,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4133,
+      "hi": 4141,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4141,
+      "hi": 4165,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4167,
+      "hi": 4231,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4487,
+      "hi": 4495,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4495,
+      "hi": 4591,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4591,
+      "hi": 4639,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4639,
+      "hi": 4703,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4959,
+      "hi": 4967,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4967,
+      "hi": 4991,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 4993,
+      "hi": 5057,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5313,
+      "hi": 5321,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5321,
+      "hi": 5417,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5417,
+      "hi": 5465,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5465,
+      "hi": 5529,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5785,
+      "hi": 5793,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5793,
+      "hi": 5817,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 5819,
+      "hi": 5883,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6139,
+      "hi": 6147,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6147,
+      "hi": 6243,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6243,
+      "hi": 6291,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6291,
+      "hi": 6355,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6611,
+      "hi": 6619,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6619,
+      "hi": 6643,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6645,
+      "hi": 6709,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6965,
+      "hi": 6973,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 6973,
+      "hi": 7069,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7069,
+      "hi": 7117,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7117,
+      "hi": 7181,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7437,
+      "hi": 7445,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7445,
+      "hi": 7469,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7471,
+      "hi": 7535,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7791,
+      "hi": 7799,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7799,
+      "hi": 7895,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7895,
+      "hi": 7943,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 7943,
+      "hi": 8007,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8263,
+      "hi": 8271,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8271,
+      "hi": 8295,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8297,
+      "hi": 8361,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8617,
+      "hi": 8625,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8625,
+      "hi": 8721,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8721,
+      "hi": 8769,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 8769,
+      "hi": 8833,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9089,
+      "hi": 9097,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9097,
+      "hi": 9121,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9123,
+      "hi": 9187,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9443,
+      "hi": 9451,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9451,
+      "hi": 9547,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9547,
+      "hi": 9595,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9595,
+      "hi": 9659,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9915,
+      "hi": 9923,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9923,
+      "hi": 9947,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 9949,
+      "hi": 10013,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10269,
+      "hi": 10277,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10277,
+      "hi": 10373,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10373,
+      "hi": 10421,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10421,
+      "hi": 10485,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10741,
+      "hi": 10749,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10749,
+      "hi": 10773,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 10775,
+      "hi": 10839,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11095,
+      "hi": 11103,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11103,
+      "hi": 11199,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11199,
+      "hi": 11247,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11247,
+      "hi": 11311,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11567,
+      "hi": 11575,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11575,
+      "hi": 11599,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11601,
+      "hi": 11665,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11921,
+      "hi": 11929,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 11929,
+      "hi": 12025,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12025,
+      "hi": 12073,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12073,
+      "hi": 12137,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12393,
+      "hi": 12401,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12401,
+      "hi": 12425,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12427,
+      "hi": 12491,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12747,
+      "hi": 12755,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12755,
+      "hi": 12851,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12851,
+      "hi": 12899,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 12899,
+      "hi": 12963,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13219,
+      "hi": 13227,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13227,
+      "hi": 13251,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13253,
+      "hi": 13317,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13573,
+      "hi": 13581,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13581,
+      "hi": 13677,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13677,
+      "hi": 13725,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 13725,
+      "hi": 13789,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14045,
+      "hi": 14053,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14053,
+      "hi": 14077,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14079,
+      "hi": 14143,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14399,
+      "hi": 14407,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14407,
+      "hi": 14503,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14503,
+      "hi": 14551,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14551,
+      "hi": 14615,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14871,
+      "hi": 14879,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14879,
+      "hi": 14903,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 14905,
+      "hi": 14969,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15225,
+      "hi": 15233,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15233,
+      "hi": 15329,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15329,
+      "hi": 15377,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15377,
+      "hi": 15441,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15697,
+      "hi": 15705,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15705,
+      "hi": 15729,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 15731,
+      "hi": 15795,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16051,
+      "hi": 16059,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16059,
+      "hi": 16155,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16155,
+      "hi": 16203,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16203,
+      "hi": 16267,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16523,
+      "hi": 16531,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16531,
+      "hi": 16555,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16557,
+      "hi": 16621,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16877,
+      "hi": 16885,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16885,
+      "hi": 16981,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 16981,
+      "hi": 17029,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17029,
+      "hi": 17093,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17349,
+      "hi": 17357,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17357,
+      "hi": 17381,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17383,
+      "hi": 17447,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17703,
+      "hi": 17711,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17711,
+      "hi": 17807,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17807,
+      "hi": 17855,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 17855,
+      "hi": 17919,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18175,
+      "hi": 18183,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18183,
+      "hi": 18207,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18209,
+      "hi": 18273,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18529,
+      "hi": 18537,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18537,
+      "hi": 18633,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18633,
+      "hi": 18681,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 18681,
+      "hi": 18745,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19001,
+      "hi": 19009,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19009,
+      "hi": 19033,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19035,
+      "hi": 19099,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19355,
+      "hi": 19363,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19363,
+      "hi": 19459,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19459,
+      "hi": 19507,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19507,
+      "hi": 19571,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19827,
+      "hi": 19835,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19835,
+      "hi": 19859,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 19861,
+      "hi": 19925,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20181,
+      "hi": 20189,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20189,
+      "hi": 20285,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20285,
+      "hi": 20333,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20333,
+      "hi": 20397,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20653,
+      "hi": 20661,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20661,
+      "hi": 20685,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 20687,
+      "hi": 20751,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21007,
+      "hi": 21015,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21015,
+      "hi": 21111,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21111,
+      "hi": 21159,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21159,
+      "hi": 21223,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21479,
+      "hi": 21487,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21487,
+      "hi": 21511,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21513,
+      "hi": 21577,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21833,
+      "hi": 21841,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21841,
+      "hi": 21937,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21937,
+      "hi": 21985,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 21985,
+      "hi": 22049,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22305,
+      "hi": 22313,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22313,
+      "hi": 22337,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22339,
+      "hi": 22403,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22659,
+      "hi": 22667,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22667,
+      "hi": 22763,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22763,
+      "hi": 22811,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 22811,
+      "hi": 22875,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23131,
+      "hi": 23139,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23139,
+      "hi": 23163,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23165,
+      "hi": 23229,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23485,
+      "hi": 23493,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23493,
+      "hi": 23589,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23589,
+      "hi": 23637,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23637,
+      "hi": 23701,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23957,
+      "hi": 23965,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23965,
+      "hi": 23989,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 23991,
+      "hi": 24055,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24311,
+      "hi": 24319,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24319,
+      "hi": 24415,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24415,
+      "hi": 24463,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24463,
+      "hi": 24527,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24783,
+      "hi": 24791,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24791,
+      "hi": 24815,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 24817,
+      "hi": 24881,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25137,
+      "hi": 25145,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25145,
+      "hi": 25241,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25241,
+      "hi": 25289,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25289,
+      "hi": 25353,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25609,
+      "hi": 25617,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25617,
+      "hi": 25641,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25643,
+      "hi": 25707,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25963,
+      "hi": 25971,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 25971,
+      "hi": 26067,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26067,
+      "hi": 26115,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26115,
+      "hi": 26179,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26435,
+      "hi": 26443,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26443,
+      "hi": 26467,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26469,
+      "hi": 26533,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26789,
+      "hi": 26797,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26797,
+      "hi": 26893,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26893,
+      "hi": 26941,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 26941,
+      "hi": 27005,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27261,
+      "hi": 27269,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27269,
+      "hi": 27293,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27295,
+      "hi": 27359,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27615,
+      "hi": 27623,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27623,
+      "hi": 27719,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27719,
+      "hi": 27767,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 27767,
+      "hi": 27831,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28087,
+      "hi": 28095,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28095,
+      "hi": 28119,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28121,
+      "hi": 28185,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28441,
+      "hi": 28449,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28449,
+      "hi": 28545,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28545,
+      "hi": 28593,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28593,
+      "hi": 28657,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28913,
+      "hi": 28921,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28921,
+      "hi": 28945,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 28947,
+      "hi": 29011,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 29267,
+      "hi": 29275,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 29275,
+      "hi": 29371,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 29371,
+      "hi": 29419,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 29419,
+      "hi": 29483,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 29739,
+      "hi": 29747,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 1,
+      "lo": 29747,
+      "hi": 29847,
+      "task_type": 120,
+      "tiles": 100,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3,
+      "hi": 11,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11,
+      "hi": 35,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 37,
+      "hi": 101,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 357,
+      "hi": 365,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 365,
+      "hi": 461,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 461,
+      "hi": 509,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 509,
+      "hi": 573,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 829,
+      "hi": 837,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 837,
+      "hi": 861,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 863,
+      "hi": 927,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1183,
+      "hi": 1191,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1191,
+      "hi": 1287,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1287,
+      "hi": 1335,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1335,
+      "hi": 1399,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1655,
+      "hi": 1663,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1663,
+      "hi": 1687,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 1689,
+      "hi": 1753,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2009,
+      "hi": 2017,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2017,
+      "hi": 2113,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2113,
+      "hi": 2161,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2161,
+      "hi": 2225,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2481,
+      "hi": 2489,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2489,
+      "hi": 2513,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2515,
+      "hi": 2579,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2835,
+      "hi": 2843,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2843,
+      "hi": 2939,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2939,
+      "hi": 2987,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 2987,
+      "hi": 3051,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3307,
+      "hi": 3315,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3315,
+      "hi": 3339,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3341,
+      "hi": 3405,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3661,
+      "hi": 3669,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3669,
+      "hi": 3765,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3765,
+      "hi": 3813,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 3813,
+      "hi": 3877,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4133,
+      "hi": 4141,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4141,
+      "hi": 4165,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4167,
+      "hi": 4231,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4487,
+      "hi": 4495,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4495,
+      "hi": 4591,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4591,
+      "hi": 4639,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4639,
+      "hi": 4703,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4959,
+      "hi": 4967,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4967,
+      "hi": 4991,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 4993,
+      "hi": 5057,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5313,
+      "hi": 5321,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5321,
+      "hi": 5417,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5417,
+      "hi": 5465,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5465,
+      "hi": 5529,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5785,
+      "hi": 5793,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5793,
+      "hi": 5817,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 5819,
+      "hi": 5883,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6139,
+      "hi": 6147,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6147,
+      "hi": 6243,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6243,
+      "hi": 6291,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6291,
+      "hi": 6355,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6611,
+      "hi": 6619,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6619,
+      "hi": 6643,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6645,
+      "hi": 6709,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6965,
+      "hi": 6973,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 6973,
+      "hi": 7069,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7069,
+      "hi": 7117,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7117,
+      "hi": 7181,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7437,
+      "hi": 7445,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7445,
+      "hi": 7469,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7471,
+      "hi": 7535,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7791,
+      "hi": 7799,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7799,
+      "hi": 7895,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7895,
+      "hi": 7943,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 7943,
+      "hi": 8007,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8263,
+      "hi": 8271,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8271,
+      "hi": 8295,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8297,
+      "hi": 8361,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8617,
+      "hi": 8625,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8625,
+      "hi": 8721,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8721,
+      "hi": 8769,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 8769,
+      "hi": 8833,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9089,
+      "hi": 9097,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9097,
+      "hi": 9121,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9123,
+      "hi": 9187,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9443,
+      "hi": 9451,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9451,
+      "hi": 9547,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9547,
+      "hi": 9595,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9595,
+      "hi": 9659,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9915,
+      "hi": 9923,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9923,
+      "hi": 9947,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 9949,
+      "hi": 10013,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10269,
+      "hi": 10277,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10277,
+      "hi": 10373,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10373,
+      "hi": 10421,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10421,
+      "hi": 10485,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10741,
+      "hi": 10749,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10749,
+      "hi": 10773,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 10775,
+      "hi": 10839,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11095,
+      "hi": 11103,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11103,
+      "hi": 11199,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11199,
+      "hi": 11247,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11247,
+      "hi": 11311,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11567,
+      "hi": 11575,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11575,
+      "hi": 11599,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11601,
+      "hi": 11665,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11921,
+      "hi": 11929,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 11929,
+      "hi": 12025,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12025,
+      "hi": 12073,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12073,
+      "hi": 12137,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12393,
+      "hi": 12401,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12401,
+      "hi": 12425,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12427,
+      "hi": 12491,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12747,
+      "hi": 12755,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12755,
+      "hi": 12851,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12851,
+      "hi": 12899,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 12899,
+      "hi": 12963,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13219,
+      "hi": 13227,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13227,
+      "hi": 13251,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13253,
+      "hi": 13317,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13573,
+      "hi": 13581,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13581,
+      "hi": 13677,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13677,
+      "hi": 13725,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 13725,
+      "hi": 13789,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14045,
+      "hi": 14053,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14053,
+      "hi": 14077,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14079,
+      "hi": 14143,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14399,
+      "hi": 14407,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14407,
+      "hi": 14503,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14503,
+      "hi": 14551,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14551,
+      "hi": 14615,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14871,
+      "hi": 14879,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14879,
+      "hi": 14903,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 14905,
+      "hi": 14969,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15225,
+      "hi": 15233,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15233,
+      "hi": 15329,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15329,
+      "hi": 15377,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15377,
+      "hi": 15441,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15697,
+      "hi": 15705,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15705,
+      "hi": 15729,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 15731,
+      "hi": 15795,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16051,
+      "hi": 16059,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16059,
+      "hi": 16155,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16155,
+      "hi": 16203,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16203,
+      "hi": 16267,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16523,
+      "hi": 16531,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16531,
+      "hi": 16555,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16557,
+      "hi": 16621,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16877,
+      "hi": 16885,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16885,
+      "hi": 16981,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 16981,
+      "hi": 17029,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17029,
+      "hi": 17093,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17349,
+      "hi": 17357,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17357,
+      "hi": 17381,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17383,
+      "hi": 17447,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17703,
+      "hi": 17711,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17711,
+      "hi": 17807,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17807,
+      "hi": 17855,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 17855,
+      "hi": 17919,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18175,
+      "hi": 18183,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18183,
+      "hi": 18207,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18209,
+      "hi": 18273,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18529,
+      "hi": 18537,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18537,
+      "hi": 18633,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18633,
+      "hi": 18681,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 18681,
+      "hi": 18745,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19001,
+      "hi": 19009,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19009,
+      "hi": 19033,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19035,
+      "hi": 19099,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19355,
+      "hi": 19363,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19363,
+      "hi": 19459,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19459,
+      "hi": 19507,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19507,
+      "hi": 19571,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19827,
+      "hi": 19835,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19835,
+      "hi": 19859,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 19861,
+      "hi": 19925,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20181,
+      "hi": 20189,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20189,
+      "hi": 20285,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20285,
+      "hi": 20333,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20333,
+      "hi": 20397,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20653,
+      "hi": 20661,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20661,
+      "hi": 20685,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 20687,
+      "hi": 20751,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21007,
+      "hi": 21015,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21015,
+      "hi": 21111,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21111,
+      "hi": 21159,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21159,
+      "hi": 21223,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21479,
+      "hi": 21487,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21487,
+      "hi": 21511,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21513,
+      "hi": 21577,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21833,
+      "hi": 21841,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21841,
+      "hi": 21937,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21937,
+      "hi": 21985,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 21985,
+      "hi": 22049,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22305,
+      "hi": 22313,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22313,
+      "hi": 22337,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22339,
+      "hi": 22403,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22659,
+      "hi": 22667,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22667,
+      "hi": 22763,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22763,
+      "hi": 22811,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 22811,
+      "hi": 22875,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23131,
+      "hi": 23139,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23139,
+      "hi": 23163,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23165,
+      "hi": 23229,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23485,
+      "hi": 23493,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23493,
+      "hi": 23589,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23589,
+      "hi": 23637,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23637,
+      "hi": 23701,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23957,
+      "hi": 23965,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23965,
+      "hi": 23989,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 23991,
+      "hi": 24055,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24311,
+      "hi": 24319,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24319,
+      "hi": 24415,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24415,
+      "hi": 24463,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24463,
+      "hi": 24527,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24783,
+      "hi": 24791,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24791,
+      "hi": 24815,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 24817,
+      "hi": 24881,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25137,
+      "hi": 25145,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25145,
+      "hi": 25241,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25241,
+      "hi": 25289,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25289,
+      "hi": 25353,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25609,
+      "hi": 25617,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25617,
+      "hi": 25641,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25643,
+      "hi": 25707,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25963,
+      "hi": 25971,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 25971,
+      "hi": 26067,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26067,
+      "hi": 26115,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26115,
+      "hi": 26179,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26435,
+      "hi": 26443,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26443,
+      "hi": 26467,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26469,
+      "hi": 26533,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26789,
+      "hi": 26797,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26797,
+      "hi": 26893,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26893,
+      "hi": 26941,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 26941,
+      "hi": 27005,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27261,
+      "hi": 27269,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27269,
+      "hi": 27293,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27295,
+      "hi": 27359,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27615,
+      "hi": 27623,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27623,
+      "hi": 27719,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27719,
+      "hi": 27767,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 27767,
+      "hi": 27831,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28087,
+      "hi": 28095,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28095,
+      "hi": 28119,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28121,
+      "hi": 28185,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28441,
+      "hi": 28449,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28449,
+      "hi": 28545,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28545,
+      "hi": 28593,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28593,
+      "hi": 28657,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28913,
+      "hi": 28921,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28921,
+      "hi": 28945,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 28947,
+      "hi": 29011,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 29267,
+      "hi": 29275,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 29275,
+      "hi": 29371,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 29371,
+      "hi": 29419,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 29419,
+      "hi": 29483,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 29739,
+      "hi": 29747,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 2,
+      "lo": 29747,
+      "hi": 29847,
+      "task_type": 120,
+      "tiles": 100,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3,
+      "hi": 11,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11,
+      "hi": 35,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 37,
+      "hi": 101,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 357,
+      "hi": 365,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 365,
+      "hi": 461,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 461,
+      "hi": 509,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 509,
+      "hi": 573,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 829,
+      "hi": 837,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 837,
+      "hi": 861,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 863,
+      "hi": 927,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1183,
+      "hi": 1191,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1191,
+      "hi": 1287,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1287,
+      "hi": 1335,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1335,
+      "hi": 1399,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1655,
+      "hi": 1663,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1663,
+      "hi": 1687,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 1689,
+      "hi": 1753,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2009,
+      "hi": 2017,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2017,
+      "hi": 2113,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2113,
+      "hi": 2161,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2161,
+      "hi": 2225,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2481,
+      "hi": 2489,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2489,
+      "hi": 2513,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2515,
+      "hi": 2579,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2835,
+      "hi": 2843,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2843,
+      "hi": 2939,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2939,
+      "hi": 2987,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 2987,
+      "hi": 3051,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3307,
+      "hi": 3315,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3315,
+      "hi": 3339,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3341,
+      "hi": 3405,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3661,
+      "hi": 3669,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3669,
+      "hi": 3765,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3765,
+      "hi": 3813,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 3813,
+      "hi": 3877,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4133,
+      "hi": 4141,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4141,
+      "hi": 4165,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4167,
+      "hi": 4231,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4487,
+      "hi": 4495,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4495,
+      "hi": 4591,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4591,
+      "hi": 4639,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4639,
+      "hi": 4703,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4959,
+      "hi": 4967,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4967,
+      "hi": 4991,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 4993,
+      "hi": 5057,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5313,
+      "hi": 5321,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5321,
+      "hi": 5417,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5417,
+      "hi": 5465,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5465,
+      "hi": 5529,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5785,
+      "hi": 5793,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5793,
+      "hi": 5817,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 5819,
+      "hi": 5883,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6139,
+      "hi": 6147,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6147,
+      "hi": 6243,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6243,
+      "hi": 6291,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6291,
+      "hi": 6355,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6611,
+      "hi": 6619,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6619,
+      "hi": 6643,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6645,
+      "hi": 6709,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6965,
+      "hi": 6973,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 6973,
+      "hi": 7069,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7069,
+      "hi": 7117,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7117,
+      "hi": 7181,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7437,
+      "hi": 7445,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7445,
+      "hi": 7469,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7471,
+      "hi": 7535,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7791,
+      "hi": 7799,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7799,
+      "hi": 7895,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7895,
+      "hi": 7943,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 7943,
+      "hi": 8007,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8263,
+      "hi": 8271,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8271,
+      "hi": 8295,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8297,
+      "hi": 8361,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8617,
+      "hi": 8625,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8625,
+      "hi": 8721,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8721,
+      "hi": 8769,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 8769,
+      "hi": 8833,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9089,
+      "hi": 9097,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9097,
+      "hi": 9121,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9123,
+      "hi": 9187,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9443,
+      "hi": 9451,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9451,
+      "hi": 9547,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9547,
+      "hi": 9595,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9595,
+      "hi": 9659,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9915,
+      "hi": 9923,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9923,
+      "hi": 9947,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 9949,
+      "hi": 10013,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10269,
+      "hi": 10277,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10277,
+      "hi": 10373,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10373,
+      "hi": 10421,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10421,
+      "hi": 10485,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10741,
+      "hi": 10749,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10749,
+      "hi": 10773,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 10775,
+      "hi": 10839,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11095,
+      "hi": 11103,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11103,
+      "hi": 11199,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11199,
+      "hi": 11247,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11247,
+      "hi": 11311,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11567,
+      "hi": 11575,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11575,
+      "hi": 11599,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11601,
+      "hi": 11665,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11921,
+      "hi": 11929,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 11929,
+      "hi": 12025,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12025,
+      "hi": 12073,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12073,
+      "hi": 12137,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12393,
+      "hi": 12401,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12401,
+      "hi": 12425,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12427,
+      "hi": 12491,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12747,
+      "hi": 12755,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12755,
+      "hi": 12851,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12851,
+      "hi": 12899,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 12899,
+      "hi": 12963,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13219,
+      "hi": 13227,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13227,
+      "hi": 13251,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13253,
+      "hi": 13317,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13573,
+      "hi": 13581,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13581,
+      "hi": 13677,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13677,
+      "hi": 13725,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 13725,
+      "hi": 13789,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14045,
+      "hi": 14053,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14053,
+      "hi": 14077,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14079,
+      "hi": 14143,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14399,
+      "hi": 14407,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14407,
+      "hi": 14503,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14503,
+      "hi": 14551,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14551,
+      "hi": 14615,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14871,
+      "hi": 14879,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14879,
+      "hi": 14903,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 14905,
+      "hi": 14969,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15225,
+      "hi": 15233,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15233,
+      "hi": 15329,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15329,
+      "hi": 15377,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15377,
+      "hi": 15441,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15697,
+      "hi": 15705,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15705,
+      "hi": 15729,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 15731,
+      "hi": 15795,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16051,
+      "hi": 16059,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16059,
+      "hi": 16155,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16155,
+      "hi": 16203,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16203,
+      "hi": 16267,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16523,
+      "hi": 16531,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16531,
+      "hi": 16555,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16557,
+      "hi": 16621,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16877,
+      "hi": 16885,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16885,
+      "hi": 16981,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 16981,
+      "hi": 17029,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17029,
+      "hi": 17093,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17349,
+      "hi": 17357,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17357,
+      "hi": 17381,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17383,
+      "hi": 17447,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17703,
+      "hi": 17711,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17711,
+      "hi": 17807,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17807,
+      "hi": 17855,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 17855,
+      "hi": 17919,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18175,
+      "hi": 18183,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18183,
+      "hi": 18207,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18209,
+      "hi": 18273,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18529,
+      "hi": 18537,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18537,
+      "hi": 18633,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18633,
+      "hi": 18681,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 18681,
+      "hi": 18745,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19001,
+      "hi": 19009,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19009,
+      "hi": 19033,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19035,
+      "hi": 19099,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19355,
+      "hi": 19363,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19363,
+      "hi": 19459,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19459,
+      "hi": 19507,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19507,
+      "hi": 19571,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19827,
+      "hi": 19835,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19835,
+      "hi": 19859,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 19861,
+      "hi": 19925,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20181,
+      "hi": 20189,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20189,
+      "hi": 20285,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20285,
+      "hi": 20333,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20333,
+      "hi": 20397,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20653,
+      "hi": 20661,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20661,
+      "hi": 20685,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 20687,
+      "hi": 20751,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21007,
+      "hi": 21015,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21015,
+      "hi": 21111,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21111,
+      "hi": 21159,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21159,
+      "hi": 21223,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21479,
+      "hi": 21487,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21487,
+      "hi": 21511,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21513,
+      "hi": 21577,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21833,
+      "hi": 21841,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21841,
+      "hi": 21937,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21937,
+      "hi": 21985,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 21985,
+      "hi": 22049,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22305,
+      "hi": 22313,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22313,
+      "hi": 22337,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22339,
+      "hi": 22403,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22659,
+      "hi": 22667,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22667,
+      "hi": 22763,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22763,
+      "hi": 22811,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 22811,
+      "hi": 22875,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23131,
+      "hi": 23139,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23139,
+      "hi": 23163,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23165,
+      "hi": 23229,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23485,
+      "hi": 23493,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23493,
+      "hi": 23589,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23589,
+      "hi": 23637,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23637,
+      "hi": 23701,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23957,
+      "hi": 23965,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23965,
+      "hi": 23989,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 23991,
+      "hi": 24055,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24311,
+      "hi": 24319,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24319,
+      "hi": 24415,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24415,
+      "hi": 24463,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24463,
+      "hi": 24527,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24783,
+      "hi": 24791,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24791,
+      "hi": 24815,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 24817,
+      "hi": 24881,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25137,
+      "hi": 25145,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25145,
+      "hi": 25241,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25241,
+      "hi": 25289,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25289,
+      "hi": 25353,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25609,
+      "hi": 25617,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25617,
+      "hi": 25641,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25643,
+      "hi": 25707,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25963,
+      "hi": 25971,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 25971,
+      "hi": 26067,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26067,
+      "hi": 26115,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26115,
+      "hi": 26179,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26435,
+      "hi": 26443,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26443,
+      "hi": 26467,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26469,
+      "hi": 26533,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26789,
+      "hi": 26797,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26797,
+      "hi": 26893,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26893,
+      "hi": 26941,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 26941,
+      "hi": 27005,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27261,
+      "hi": 27269,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27269,
+      "hi": 27293,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27295,
+      "hi": 27359,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27615,
+      "hi": 27623,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27623,
+      "hi": 27719,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27719,
+      "hi": 27767,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 27767,
+      "hi": 27831,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28087,
+      "hi": 28095,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28095,
+      "hi": 28119,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28121,
+      "hi": 28185,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28441,
+      "hi": 28449,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28449,
+      "hi": 28545,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28545,
+      "hi": 28593,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28593,
+      "hi": 28657,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28913,
+      "hi": 28921,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28921,
+      "hi": 28945,
+      "task_type": 120,
+      "tiles": 24,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 28947,
+      "hi": 29011,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 29267,
+      "hi": 29275,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 29275,
+      "hi": 29371,
+      "task_type": 120,
+      "tiles": 96,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 29371,
+      "hi": 29419,
+      "task_type": 118,
+      "tiles": 48,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 29419,
+      "hi": 29483,
+      "task_type": 108,
+      "tiles": 64,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 29739,
+      "hi": 29747,
+      "task_type": 119,
+      "tiles": 8,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    },
+    {
+      "rank": 3,
+      "lo": 29747,
+      "hi": 29847,
+      "task_type": 120,
+      "tiles": 100,
+      "disjoint_writes": true,
+      "prior_stage_producers": true
+    }
+  ],
+  "invariant": "Stage boundaries, comm/reduction/attention slots and END fixed; independent math tiles only",
+  "limitation": "Measured durations fixed; signaling/transport/dispatch zero. Bound changes are not GPU speedups."
+}

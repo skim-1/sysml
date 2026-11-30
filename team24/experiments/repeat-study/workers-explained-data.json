@@ -1,0 +1,24 @@
+{
+  "toy": {
+    "task_A_ms": 6,
+    "tasks_B_C_D_ms_each": 3,
+    "workers": 3,
+    "aggregate_compute_worker_ms": 15,
+    "work_over_workers_ms": 5,
+    "critical_path_ms": 9,
+    "normalized_wait_ms": 4
+  },
+  "actual": {
+    "selected_blocks": [
+      1,
+      0,
+      8
+    ],
+    "window_ms": [
+      74.53,
+      74.68
+    ],
+    "snapshot_ms": 74.6,
+    "source": "tasks.csv"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "case": "compile-chunk16",
+    "persistent_kernel_resources": "REG:255 STACK:976 SHARED:2688 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:760 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "static_instruction_count": 13784,
+    "approximate_text_bytes": 220544,
+    "static_opcode_counts": {
+      "CALL": 217,
+      "STL": 213,
+      "LDL": 242
+    }
+  },
+  {
+    "case": "compile-chunk4",
+    "persistent_kernel_resources": "REG:255 STACK:976 SHARED:2688 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:760 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "static_instruction_count": 13784,
+    "approximate_text_bytes": 220544,
+    "static_opcode_counts": {
+      "CALL": 217,
+      "STL": 213,
+      "LDL": 242
+    }
+  },
+  {
+    "case": "compile-chunk64",
+    "persistent_kernel_resources": "REG:255 STACK:976 SHARED:2688 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:760 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "static_instruction_count": 13784,
+    "approximate_text_bytes": 220544,
+    "static_opcode_counts": {
+      "CALL": 217,
+      "STL": 213,
+      "LDL": 242
+    }
+  },
+  {
+    "case": "compile-reference",
+    "persistent_kernel_resources": "REG:255 STACK:368 SHARED:2256 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:712 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "static_instruction_count": 11080,
+    "approximate_text_bytes": 177280,
+    "static_opcode_counts": {
+      "CALL": 183,
+      "STL": 43,
+      "LDL": 43
+    }
+  },
+  {
+    "case": "compile-whole",
+    "persistent_kernel_resources": "REG:255 STACK:976 SHARED:2544 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "static_instruction_count": 13568,
+    "approximate_text_bytes": 217088,
+    "static_opcode_counts": {
+      "CALL": 215,
+      "STL": 213,
+      "LDL": 242
+    }
+  }
+]

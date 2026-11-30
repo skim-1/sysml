@@ -1,0 +1,22 @@
+[
+  {
+    "case": "compile-reference",
+    "static_instruction_count": 11080,
+    "approx_text_bytes": 177280,
+    "static_op_counts": {
+      "CALL": 183,
+      "STL": 43,
+      "LDL": 43
+    }
+  },
+  {
+    "case": "compile-dynamic104",
+    "static_instruction_count": 21288,
+    "approx_text_bytes": 340608,
+    "static_op_counts": {
+      "CALL": 350,
+      "STL": 210,
+      "LDL": 227
+    }
+  }
+]

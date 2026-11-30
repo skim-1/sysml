@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "lender_out_of_line": false,
+      "scheduler_out_of_line": false,
+      "persistent_entry_resources": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    {
+      "case": "lender",
+      "mask": 1,
+      "lender_out_of_line": true,
+      "scheduler_out_of_line": false,
+      "persistent_entry_resources": "REG:255 STACK:2008 SHARED:2288 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    {
+      "case": "scheduler",
+      "mask": 2,
+      "lender_out_of_line": false,
+      "scheduler_out_of_line": true,
+      "persistent_entry_resources": "REG:255 STACK:1264 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    {
+      "case": "both",
+      "mask": 3,
+      "lender_out_of_line": true,
+      "scheduler_out_of_line": true,
+      "persistent_entry_resources": "REG:255 STACK:1896 SHARED:2288 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    {
+      "case": "previous-static-entry",
+      "mask": 0,
+      "lender_out_of_line": false,
+      "scheduler_out_of_line": false,
+      "persistent_entry_resources": "REG:255 STACK:368 SHARED:2256 LOCAL:0 CONSTANT[2]:144 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    }
+  ],
+  "limits": "Separate function symbols prove code organization, not executed-work reduction, instruction-cache behavior or speedup."
+}

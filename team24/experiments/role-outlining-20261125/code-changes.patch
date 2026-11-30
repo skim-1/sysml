@@ -1,0 +1,105 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,27 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++#ifndef MPK_ROLE_OUTLINE_MASK
++#define MPK_ROLE_OUTLINE_MASK 0
++#endif
++#if MPK_ROLE_OUTLINE_MASK<0 || MPK_ROLE_OUTLINE_MASK>3
++#error "Invalid role outline mask"
++#endif
++#if MPK_ROLE_OUTLINE_MASK!=0
++#if !defined(MPK_ALLOW_ZERO_LENDING) || MPK_LENDING_BLOCKS!=0 || !defined(MPK_EXPLICIT_WORKER_STATE) || MPK_QUEUE_POLICY!=0 || defined(MPK_ZERO_STATIC_ENTRY)
++#error "Role outlining requires the original zero-lending FIFO entry"
++#endif
++#endif
++#if (MPK_ROLE_OUTLINE_MASK&1)!=0
++#define MPK_LENDER_INLINE __noinline__
++#else
++#define MPK_LENDER_INLINE __forceinline__
++#endif
++#if (MPK_ROLE_OUTLINE_MASK&2)!=0
++#define MPK_SCHEDULER_INLINE __noinline__
++#else
++#define MPK_SCHEDULER_INLINE __forceinline__
++#endif
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -1653,7 +1674,7 @@
+ #endif
+ }
+ 
+-__device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
++__device__ MPK_SCHEDULER_INLINE void execute_scheduler(RuntimeConfig config,
+                                                   int offset) {
+   int const num_schedulers =
+       config.num_local_schedulers + config.num_remote_schedulers;
+--- a/include/mirage/persistent_kernel/dynamic_roles.cuh
++++ b/include/mirage/persistent_kernel/dynamic_roles.cuh
+@@ -1,7 +1,7 @@
+ #pragma once
+ // Full-CTA scheduler -> compute -> scheduler handoff. The first scheduler
+ // blocks stay resident in their scheduler role and own all control events.
+-__device__ __forceinline__ void execute_lending_scheduler(
++__device__ MPK_LENDER_INLINE void execute_lending_scheduler(
+     RuntimeConfig config, int scheduler_block, int base_workers
+ #ifdef MPK_EXPLICIT_WORKER_STATE
+     , DynamicWorkerShared &worker_state
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,18 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _role_outline_mask():
++    raw=os.environ.get("MPK_ROLE_OUTLINE_MASK","0")
++    if raw not in ("0","1","2","3"):raise ValueError("Invalid role_outline_mask")
++    mode=int(raw)
++    if mode:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":
++            raise ValueError("role_outline_mask requires zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll() or _zero_static_entry():
++            raise ValueError("role_outline_mask cannot mix with other runtime experiments")
++    return mode
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -368,6 +380,8 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  PyObject *outline_proof=PyLong_FromLong(MPK_ROLE_OUTLINE_MASK);
++  PyDict_SetItemString(result,"compiled_role_outline_mask",outline_proof);Py_DECREF(outline_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -570,6 +584,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_ROLE_OUTLINE_MASK="+str(_role_outline_mask()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1019,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "role_outline_mask": _role_outline_mask(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1059,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("role_outline_mask",0)!=_role_outline_mask():
++            errors.append("role_outline_mask: compiled function-boundary mismatch")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():

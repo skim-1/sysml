@@ -1,0 +1,19 @@
+{
+  "source": {
+    "demo/qwen3/demo.py": "cba2323d149efdd27fba20e8932cedbfca453129b0ced8431c2c27e11bb6dd31",
+    "demo/qwen3/assigned_sm_adapter.py": "76914a295d95bdfb81bb99faf72ce8dcb848d01bc00081cc37f6d9aa8f39d8f3",
+    "include/mirage/persistent_kernel/persistent_kernel.cuh": "5e50e4a0945b31aab2f29cbda094b3eb3b8f7d92282409623588b0424e46bfbf",
+    "include/mirage/persistent_kernel/runtime_header.h": "c7f69ab9c1dfc666dcea290456a8733e37d3ffb33ceab219cfec039a419d87cd",
+    "include/mirage/persistent_kernel/dynamic_roles.cuh": "b36bf01569ce2bf23072bfe7fec18aac5f1c1bd4db93db8802689f39142129f5",
+    "include/mirage/persistent_kernel/mpk_atoms.cuh": "aefad1c4112b36a613e5a12d8933b79f6edfbbeb92c91bf710970d5c6de1636d",
+    "include/mirage/persistent_kernel/queue_policy.h": "a480fdf4584d8333a16caa1e68d050859eeb1ecab5fb4179d637c9baedcaa988",
+    "include/mirage/persistent_kernel/profiler.h": "4cd67b6c11bd8d409f158686cf9b5887513177bb712697a522678671b695bedf",
+    "include/mirage/persistent_kernel/assigned_sm_hooks.cuh": "7105af0425d7d8dddbc378bfe00539bb4e7c0472590fb1f23fb5f7cf01eb3ec1",
+    "python/mirage/mpk/persistent_kernel.py": "eb3e519cadd03c28dc5f8336d23584535db5b783af68c84c8f833c330edd65e6",
+    "python/mirage/mpk/profiler_persistent.py": "6e9d6928a82efbcc28d8ec778c513564616e8090e6bf585019013a0ad5d97082",
+    "python/mirage/mpk/dispatch_order.py": "053d1b8a56f5fa1e02699192f46838407cf02ae484d6f0085c243fa15479e5bf",
+    "python/mirage/_cython/core.pyx": "2b43d73efd15384185fab838c6cafb7fd50bf56f55a5adba48cfe06efddd82af"
+  },
+  "assigned_profiler_commit": "71fb1c1629ded75ada34422951f264aa2f3a0832",
+  "assigned_profiler_git_status": ""
+}

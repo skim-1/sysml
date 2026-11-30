@@ -1,0 +1,67 @@
+[
+  {
+    "policy": "fifo",
+    "peak_compute_workers": 100,
+    "initial_compute_workers": 100,
+    "scheduler_ctas": 8,
+    "lending_ctas": 0,
+    "physical_ctas": 108,
+    "head_partitions": 100,
+    "passes": 17,
+    "exact_once_fifo_tasks": true,
+    "all_100_head_partials_preserved": true,
+    "max_workers_per_scheduler_warp": 4
+  },
+  {
+    "policy": "fifo",
+    "peak_compute_workers": 104,
+    "initial_compute_workers": 104,
+    "scheduler_ctas": 4,
+    "lending_ctas": 0,
+    "physical_ctas": 108,
+    "head_partitions": 100,
+    "passes": 17,
+    "exact_once_fifo_tasks": true,
+    "all_100_head_partials_preserved": true,
+    "max_workers_per_scheduler_warp": 7
+  },
+  {
+    "policy": "fifo",
+    "peak_compute_workers": 106,
+    "initial_compute_workers": 106,
+    "scheduler_ctas": 2,
+    "lending_ctas": 0,
+    "physical_ctas": 108,
+    "head_partitions": 100,
+    "passes": 17,
+    "exact_once_fifo_tasks": true,
+    "all_100_head_partials_preserved": true,
+    "max_workers_per_scheduler_warp": 14
+  },
+  {
+    "policy": "dynamic_state",
+    "peak_compute_workers": 104,
+    "initial_compute_workers": 100,
+    "scheduler_ctas": 8,
+    "lending_ctas": 4,
+    "physical_ctas": 108,
+    "head_partitions": 100,
+    "passes": 17,
+    "exact_once_fifo_tasks": true,
+    "all_100_head_partials_preserved": true,
+    "max_workers_per_scheduler_warp": 4
+  },
+  {
+    "policy": "dynamic_state",
+    "peak_compute_workers": 102,
+    "initial_compute_workers": 100,
+    "scheduler_ctas": 8,
+    "lending_ctas": 2,
+    "physical_ctas": 108,
+    "head_partitions": 100,
+    "passes": 17,
+    "exact_once_fifo_tasks": true,
+    "all_100_head_partials_preserved": true,
+    "max_workers_per_scheduler_warp": 4
+  }
+]

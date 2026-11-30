@@ -1,0 +1,9 @@
+{
+  "real_capture": "/pscratch/sd/r/rb895/team24-mpk/runs/poll-backoff-20261125-46/profile-reference",
+  "all_existing_accounting_fields_match": true,
+  "all_existing_compute_bounds_match": true,
+  "ranks": 4,
+  "passes": 17,
+  "fixture": "/pscratch/sd/r/rb895/team24-mpk/runs/static-streams-20261125-48/analysis-control-fixture",
+  "limit": "Regression of legacy analysis only;doesnot validate direct-stream GPU execution."
+}

@@ -1,0 +1,22 @@
+{
+  "layer0_attention_task_ids": [
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+  ],
+  "completion_event": 12,
+  "completion_event_required_triggers": 8,
+  "downstream_task_ids_inclusive": [
+    115,
+    178
+  ],
+  "downstream_task_count": 64,
+  "downstream_task_type": 108,
+  "conclusion": "The static graph contains an eight-attention-task barrier before 64 downstream tasks. This does not attribute measured idle time to that barrier.",
+  "critical_path_status": "Not computed: recorder event_no is a per-worker counter, not the graph task ID. Iteration identity and task ID are needed for reliable measured weights."
+}

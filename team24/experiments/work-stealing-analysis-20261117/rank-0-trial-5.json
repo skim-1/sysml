@@ -1,0 +1,146 @@
+{
+  "rank": 0,
+  "trial": 5,
+  "model_chain_ms": 132.113824,
+  "locally_ready_before_own_poll_tasks": 197330,
+  "available_helper_blocked_worker_ms": 81.485163,
+  "queue_timer_is_not_idle": true,
+  "kinds": {
+    "unclaimed_global_queue": {
+      "candidate_tasks_before_busy_filter": 15270,
+      "donor_busy_fragments": 7366,
+      "by_overhead": {
+        "0": {
+          "distinct_tasks_fitting": 43,
+          "math_tasks_fitting": 43,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 2,
+          "by_stage": {
+            "mlp_activation": 43
+          }
+        },
+        "0.5": {
+          "distinct_tasks_fitting": 19,
+          "math_tasks_fitting": 19,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {
+            "mlp_activation": 19
+          }
+        },
+        "1": {
+          "distinct_tasks_fitting": 5,
+          "math_tasks_fitting": 5,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {
+            "mlp_activation": 5
+          }
+        },
+        "2": {
+          "distinct_tasks_fitting": 1,
+          "math_tasks_fitting": 1,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {
+            "mlp_activation": 1
+          }
+        },
+        "5": {
+          "distinct_tasks_fitting": 0,
+          "math_tasks_fitting": 0,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {}
+        }
+      },
+      "candidate_tasks_with_foreign_blocked_worker": 211,
+      "coexist_union_wall_ms": 0.06192,
+      "maximum_overlap_distribution": {
+        "count": 211,
+        "median_us": 0.256,
+        "p95_us": 1.072,
+        "max_us": 2.592
+      },
+      "task_service_distribution": {
+        "count": 211,
+        "median_us": 8.192,
+        "p95_us": 9.776,
+        "max_us": 10.624
+      }
+    },
+    "private_prefetched_buffer": {
+      "candidate_tasks_before_busy_filter": 189805,
+      "donor_busy_fragments": 108124,
+      "by_overhead": {
+        "0": {
+          "distinct_tasks_fitting": 738,
+          "math_tasks_fitting": 738,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 21,
+          "by_stage": {
+            "mlp_activation": 738
+          }
+        },
+        "0.5": {
+          "distinct_tasks_fitting": 334,
+          "math_tasks_fitting": 334,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {
+            "mlp_activation": 334
+          }
+        },
+        "1": {
+          "distinct_tasks_fitting": 141,
+          "math_tasks_fitting": 141,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {
+            "mlp_activation": 141
+          }
+        },
+        "2": {
+          "distinct_tasks_fitting": 16,
+          "math_tasks_fitting": 16,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {
+            "mlp_activation": 16
+          }
+        },
+        "5": {
+          "distinct_tasks_fitting": 0,
+          "math_tasks_fitting": 0,
+          "send_tasks_fitting": 0,
+          "model_zero_slack_tasks_fitting": 0,
+          "model_near_2us_tasks_fitting": 0,
+          "by_stage": {}
+        }
+      },
+      "candidate_tasks_with_foreign_blocked_worker": 1911,
+      "coexist_union_wall_ms": 0.622784,
+      "maximum_overlap_distribution": {
+        "count": 1911,
+        "median_us": 0.288,
+        "p95_us": 1.28,
+        "max_us": 2.816
+      },
+      "task_service_distribution": {
+        "count": 1911,
+        "median_us": 8.32,
+        "p95_us": 10.4,
+        "max_us": 11.648
+      }
+    }
+  }
+}

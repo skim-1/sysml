@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "name": "dependency",
+      "mask": 1
+    },
+    {
+      "name": "trigger",
+      "mask": 2
+    },
+    {
+      "name": "both",
+      "mask": 3
+    }
+  ],
+  "screen_order": [
+    {
+      "name": "control",
+      "mask": 0
+    },
+    {
+      "name": "dependency",
+      "mask": 1
+    },
+    {
+      "name": "trigger",
+      "mask": 2
+    },
+    {
+      "name": "both",
+      "mask": 3
+    },
+    {
+      "name": "both",
+      "mask": 3
+    },
+    {
+      "name": "trigger",
+      "mask": 2
+    },
+    {
+      "name": "dependency",
+      "mask": 1
+    },
+    {
+      "name": "control",
+      "mask": 0
+    }
+  ],
+  "untraced_processes": 38,
+  "expected_rank_trial_checks": 6168,
+  "filter": "Only preflight instruction-stream equivalence used; no timing data used. Rank-zero compilation audit used to prioritize distinct candidates."
+}

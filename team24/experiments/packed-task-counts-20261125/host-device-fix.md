@@ -1,0 +1,1 @@
+CPU preflight caught host initialization calling device-only event-ID helpers. Host validation now uses the identical bit masks directly; existing device helpers are unchanged. Failed compile retained. No GPU run used the failed version.

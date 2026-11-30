@@ -1,0 +1,16 @@
+{
+  "objective": "Test two code-derived runtime specializations after the mechanism/preload study",
+  "parent_rule": "Use run-29 candidate only if its independent six-pair benefit interval is positive; otherwise retain the previously validated run-28 zero-lending configuration",
+  "workload": "Same Qwen3-8B 115-token prompt, batch 1, three generated tokens and 17 graph passes, four A100s",
+  "fixed": "Tensor math, attention, tile sizes, task graph, local-reduction guard, two receive buffers, 100 workers and eight scheduler CTAs",
+  "single_queue": "Skip the second worker task queue only for guarded offline graphs with zero remote schedulers. Local schedulers write worker IDs 0..99; the second bank would be populated by remote schedulers. Remote-data signaling and dependency checks remain intact.",
+  "skip_epoch_work": "With zero borrowed blocks, skip only resetting and publishing unused finite-epoch endpoints. Retain their allocations and cursor/role-stat initialization so allocation pattern stays fixed.",
+  "config_layout": "Move dynamic-role fields from before hot queue/event pointers to the end of RuntimeConfig. Retain the same fields, allocations, initialization and runtime work; record actual sizeof/field offsets. Tests parameter-layout/code-generation effects without changing the graph.",
+  "descriptive_controls": "Rebuilt zero-runtime control, single-queue only, skip-epoch only and cold-config-tail only. Two additional forward/reverse process blocks, reported descriptively rather than as independent confirmation.",
+  "clean_fifo_case": "Also test single-queue specialization in original FIFO, cap 16, without dynamic-role machinery",
+  "selection": "Select smallest screening/factorial mean of process medians among the four interventions; rebuilt control is not eligible",
+  "confirmation": "Six fresh counterbalanced pairs against the best previously validated parent, ten warmups and 30 measured invocations per process, selection data excluded",
+  "validation": "Scope/cache guards, exact graph and event identity, bitwise selected active-row tensors, counters, partial argmax, reduction sums, actual compiled flags/capacity, zero borrowing, assigned-profiler graph-task replay",
+  "profiling": "Assigned SM profiler on parent and selected candidate; same graph-task mapping, separate rank clocks. Defer to a short profiling allocation if the debug time limit leaves insufficient time.",
+  "limitations": "No speedup or causal explanation promised in advance. Code generation can change when branches are removed. A silent second task queue is distinct from NVSHMEM data readiness. No default runtime changes."
+}

@@ -1,0 +1,26 @@
+{
+  "trial": 5,
+  "iteration": 16,
+  "source_rank": 0,
+  "source_send_task": 573,
+  "destination_rank": 1,
+  "remote_event": 2161727825432805626,
+  "required_senders": [
+    [
+      0,
+      573
+    ],
+    [
+      2,
+      574
+    ],
+    [
+      3,
+      574
+    ]
+  ],
+  "remote_consumers": [
+    765
+  ],
+  "remote_release_order": "unresolved; sender GPU clocks not directly compared"
+}

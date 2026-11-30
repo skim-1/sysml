@@ -1,0 +1,7 @@
+{
+  "method": "Intersect definitely-blocked assigned-task wait intervals with guaranteed-ready unstarted tasks assigned to the SAME worker. Excludes ambiguous readiness boundaries.",
+  "candidate_intersections": 0,
+  "union_wall_time_ns": 0,
+  "examples": [],
+  "limitation": "Zero confirmed intersections does not exclude head blocking within uncertain release intervals. A queue reorder is a hypothesis until a policy run validates it."
+}

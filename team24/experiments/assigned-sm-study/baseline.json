@@ -1,0 +1,64 @@
+{
+  "token_ids": [
+    151667,
+    198,
+    32313
+  ],
+  "text": "system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.\nuser\nWhat is 2+2?\nassistant\n<think>\nOkay",
+  "latency_ms_per_token": 2.5101637228941307,
+  "gpu_elapsed_ms": 97.8963851928711,
+  "prompt_length": 36,
+  "generate_length": 3,
+  "mode": "mpk",
+  "benchmark_trials": [
+    {
+      "trial": 0,
+      "measured": false,
+      "gpu_elapsed_ms": 98.06018829345703,
+      "token_ids_by_request": [
+        [
+          151667,
+          198,
+          32313
+        ]
+      ]
+    },
+    {
+      "trial": 1,
+      "measured": true,
+      "gpu_elapsed_ms": 97.90089416503906,
+      "token_ids_by_request": [
+        [
+          151667,
+          198,
+          32313
+        ]
+      ]
+    },
+    {
+      "trial": 2,
+      "measured": true,
+      "gpu_elapsed_ms": 97.92041778564453,
+      "token_ids_by_request": [
+        [
+          151667,
+          198,
+          32313
+        ]
+      ]
+    },
+    {
+      "trial": 3,
+      "measured": true,
+      "gpu_elapsed_ms": 97.8963851928711,
+      "token_ids_by_request": [
+        [
+          151667,
+          198,
+          32313
+        ]
+      ]
+    }
+  ],
+  "timing_scope": "prefill plus decode; resets excluded"
+}

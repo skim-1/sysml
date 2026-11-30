@@ -1,0 +1,232 @@
+--- a/demo/qwen3/demo.py
++++ b/demo/qwen3/demo.py
+@@ -163,9 +163,15 @@
+     parser.add_argument("--assigned-save-all-trials", action="store_true")
+     parser.add_argument("--benchmark-warmup", type=int, default=0)
+     parser.add_argument("--benchmark-repeats", type=int, default=1)
+-    parser.add_argument("--queue-policy", choices=["fifo", "ready", "ready_priority"],
++    parser.add_argument("--queue-policy", choices=["fifo", "ready", "ready_priority", "published_bitmap"],
+                         default=os.environ.get("MPK_QUEUE_POLICY", "fifo"),
+                         help="Experimental worker-local buffered scheduling policy")
++    parser.add_argument("--scheduler-blocks", type=int, default=None,
++                        help="Static scheduler CTA count; each contains four scheduler warps")
++    parser.add_argument("--worker-blocks", type=int, default=None,
++                        help="Static worker CTA count; may change worker-dependent task tiling")
++    parser.add_argument("--load-compiled", default=None,
++                        help="Load a matching saved kernel instead of recompiling")
+     args = parser.parse_args()
+     os.environ["MPK_QUEUE_POLICY"] = args.queue_policy
+     if args.assigned_sm_profiler and (args.profiling or not args.use_mirage):
+@@ -359,6 +365,18 @@
+         )
+             
+         num_workers, num_schedulers = mi.get_configurations_from_gpu(rank)
++        if args.worker_blocks is not None: num_workers = args.worker_blocks
++        if args.scheduler_blocks is not None: num_schedulers = 4 * args.scheduler_blocks
++        sm_count = torch.cuda.get_device_properties(rank).multi_processor_count
++        if num_workers <= 0 or num_schedulers <= 0 or num_schedulers % 4:
++            raise ValueError("Positive workers and a positive whole number of scheduler blocks required")
++        if num_workers + num_schedulers // 4 > sm_count:
++            raise ValueError("Worker plus scheduler blocks exceed the GPU SM budget")
++        if num_workers < num_schedulers:
++            raise ValueError("Each scheduler warp needs at least one worker")
++        if vocab_size % num_workers or (vocab_size // num_workers) % 64:
++            raise ValueError("LM-head output tiles must be divisible by 64; choose compatible workers")
++        print(f"RESOURCE_CONFIG workers={num_workers} scheduler_blocks={num_schedulers // 4}")
+         assigned_profiles = None
+         if args.assigned_sm_profiler:
+             if os.environ.get("TEAM24_ASSIGNED_SM_PROFILER") != "1":
+@@ -887,7 +905,10 @@
+         with open(f"kernel_{rank}.cu", "w") as f:
+             f.write(results["cuda_code"])
+ 
+-        mpk.compile(output_dir=args.output_dir)
++        if args.load_compiled:
++            mpk.load_mpk_kernel(args.load_compiled)
++        else:
++            mpk.compile(output_dir=args.output_dir)
+ 
+     # g = torch.cuda.CUDAGraph()
+     stream = torch.cuda.Stream()
+@@ -1080,6 +1101,8 @@
+                 "generate_length": tokens_generated,
+                 "mode": "mpk",
+                 "queue_policy": args.queue_policy,
++                "num_workers": num_workers,
++                "num_scheduler_blocks": num_schedulers // 4,
+                 "benchmark_trials": benchmark_trials,
+                 "timing_scope": "prefill plus decode; resets excluded",
+             }
+--- a/include/mirage/persistent_kernel/queue_policy.h
++++ b/include/mirage/persistent_kernel/queue_policy.h
+@@ -4,8 +4,8 @@
+ #ifndef MPK_QUEUE_POLICY
+ #define MPK_QUEUE_POLICY 0
+ #endif
+-#if MPK_QUEUE_POLICY < 0 || MPK_QUEUE_POLICY > 2
+-#error "MPK_QUEUE_POLICY must be 0 (fifo), 1 (ready), or 2 (ready_priority)"
++#if MPK_QUEUE_POLICY < 0 || MPK_QUEUE_POLICY > 3
++#error "MPK_QUEUE_POLICY must be 0 (fifo), 1 (ready), 2 (ready_priority), or 3 (published_bitmap)"
+ #endif
+ 
+ #include <algorithm>
+@@ -57,6 +57,15 @@
+   return best;
+ }
+ 
++// Epoch-specific words avoid clearing a bit while another pass still uses it.
++MPK_POLICY_HD inline uint64_t ready_bit(unsigned event) {
++  return uint64_t(1) << (event & 63u);
++}
++MPK_POLICY_HD inline uint64_t ready_word_index(unsigned event, unsigned epoch,
++                                              uint64_t words_per_epoch) {
++  return uint64_t(epoch) * words_per_epoch + (event >> 6);
++}
++
+ struct Dependency {
+   int wait_event;
+   int signal_event;
+--- a/include/mirage/persistent_kernel/runtime_header.h
++++ b/include/mirage/persistent_kernel/runtime_header.h
+@@ -405,6 +405,11 @@
+   unsigned long long int *sched_queue_last_ready_event_id;
+   unsigned long long int *sched_queue_next_free_event_id;
+   EventCounter *all_event_counters;
++#if MPK_QUEUE_POLICY == 3
++  unsigned long long *ready_event_bits;
++  size_t ready_words_per_epoch;
++  unsigned ready_epochs;
++#endif
+   int *all_event_num_triggers;
+   TaskDesc *all_tasks;
+ #if MPK_QUEUE_POLICY == 2
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -228,6 +228,12 @@
+        i += blockDim.x * gridDim.x) {
+     config.all_event_counters[i] = 0;
+   }
++#if MPK_QUEUE_POLICY == 3
++  // Clear once per invocation, before either persistent stream is released.
++  size_t bit_words = config.ready_words_per_epoch * config.ready_epochs;
++  for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < bit_words;
++       i += blockDim.x * gridDim.x) config.ready_event_bits[i] = 0;
++#endif
+   // Send event to scheduler[0]
+   if (blockIdx.x == 0 && threadIdx.x == 0) {
+     assert(config.all_events[end_of_task_graph_event_pos].event_type ==
+@@ -1130,6 +1136,10 @@
+       // higher-priority task must not be hidden by an already-ready bit.
+       do {
+         uint32_t unknown = eligible & ~ready_mask;
++#if MPK_QUEUE_POLICY == 3
++        int cached = mirage::queue_policy::first_slot(eligible & ready_mask);
++        if (cached >= 0) unknown &= (uint32_t(1) << cached) - 1;
++#endif
+         while (unknown) {
+           int i = mirage::queue_policy::first_slot(unknown);
+           uint32_t bit = uint32_t(1) << i;
+@@ -1152,10 +1162,24 @@
+               assert(false && "remote dependency requires NVSHMEM");
+ #endif
+             } else {
++#if MPK_QUEUE_POLICY == 3
++              unsigned epoch = get_task_iteration_num(task_ids[i]);
++              if (epoch >= config.ready_epochs) __trap();
++              size_t word = mirage::queue_policy::ready_word_index(
++                  e, epoch, config.ready_words_per_epoch);
++              ready = (ld_acquire_gpu_u64(&config.ready_event_bits[word]) &
++                       mirage::queue_policy::ready_bit(e)) != 0;
++#else
+               ready = ld_acquire_sys_u64(&config.all_event_counters[e]) >= needed;
++#endif
+             }
+           }
+-          if (ready) ready_mask |= bit;
++          if (ready) {
++            ready_mask |= bit;
++#if MPK_QUEUE_POLICY == 3
++            break; // earliest newly ready slot; no priority scan
++#endif
++          }
+         }
+         selected_slot = mirage::queue_policy::choose_slot(
+             ready_mask & eligible, priorities);
+@@ -1300,6 +1324,17 @@
+ 
+         if ((count + 1) == static_cast<EventCounter>(num_triggers) *
+                                get_task_iteration_num(task_ids[queue_pos])) {
++#if MPK_QUEUE_POLICY == 3
++          // Only the final local producer publishes readiness. The original
++          // acquire-counter wait remains before execution for data visibility.
++          unsigned epoch = get_task_iteration_num(task_ids[queue_pos]);
++          if (epoch >= config.ready_epochs) __trap();
++          size_t word = mirage::queue_policy::ready_word_index(
++              event_index, epoch, config.ready_words_per_epoch);
++          atomicOr(&config.ready_event_bits[word],
++                   static_cast<unsigned long long>(
++                       mirage::queue_policy::ready_bit(event_index)));
++#endif
+ #ifdef MPK_ENABLE_PROFILING
+           // Observed after the final completion-counter update, before enqueue.
+           PROFILER_EVENT_INSTANT(206, task_counter);
+@@ -1970,6 +2005,18 @@
+   cudaMemcpy(global_runtime_config.task_priorities, priorities.data(),
+              priorities.size() * sizeof(int), cudaMemcpyHostToDevice);
+ #endif
++#if MPK_QUEUE_POLICY == 3
++#if !defined(MODE_OFFLINE)
++#error "published_bitmap currently supports offline mode only"
++#endif
++  if (total_num_requests != 1 || MPK_MAX_NUM_BATCHED_REQUESTS != 1)
++    throw std::invalid_argument("published_bitmap currently supports one offline request");
++  global_runtime_config.ready_words_per_epoch = (all_events.size() + 63) / 64;
++  global_runtime_config.ready_epochs = static_cast<unsigned>(max_seq_length) + 1;
++  global_runtime_config.ready_event_bits = gpu_malloc<unsigned long long>(
++      global_runtime_config.ready_words_per_epoch *
++      global_runtime_config.ready_epochs * sizeof(unsigned long long));
++#endif
+   std::vector<TaskDesc> all_tasks;
+   for (auto const &ft : all_fulltasks) {
+     TaskDesc task_desc(ft);
+@@ -2229,6 +2276,9 @@
+   gpu_free(global_runtime_config.sched_queue_last_ready_event_id);
+   gpu_free(global_runtime_config.sched_queue_next_free_event_id);
+   gpu_free(global_runtime_config.all_event_counters);
++#if MPK_QUEUE_POLICY == 3
++  gpu_free(global_runtime_config.ready_event_bits);
++#endif
+   gpu_free(global_runtime_config.all_event_num_triggers);
+   gpu_free(global_runtime_config.all_tasks);
+ #if MPK_QUEUE_POLICY == 2
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -268,7 +268,7 @@
+     test_mode=False,
+ ):
+     queue_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
+-    policy_codes = {"fifo": 0, "ready": 1, "ready_priority": 2}
++    policy_codes = {"fifo": 0, "ready": 1, "ready_priority": 2, "published_bitmap": 3}
+     if queue_policy not in policy_codes:
+         raise ValueError(f"Invalid MPK_QUEUE_POLICY: {queue_policy}")
+     max_worker_per_scheduler = 128
+@@ -699,6 +699,9 @@
+         metadata = {
+             "mode": self.mode,
+             "queue_policy": os.environ.get("MPK_QUEUE_POLICY", "fifo"),
++            "num_workers": self.num_workers,
++            "num_local_schedulers": self.num_local_schedulers,
++            "num_remote_schedulers": self.num_remote_schedulers,
+             "max_seq_length": self.max_seq_length,
+             "max_num_batched_requests": self.max_num_batched_requests,
+             "max_num_batched_tokens": self.max_num_batched_tokens,
+@@ -723,6 +726,9 @@
+         current_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
+         if saved.get("queue_policy", "fifo") != current_policy:
+             errors.append("queue_policy: compiled kernel does not match requested policy")
++        for key in ("num_workers", "num_local_schedulers", "num_remote_schedulers"):
++            if key in saved and saved[key] != getattr(self, key):
++                errors.append(f"{key}: compiled kernel resource configuration mismatch")
+         checks = [
+             ("mode", self.mode),
+             ("max_seq_length", self.max_seq_length),

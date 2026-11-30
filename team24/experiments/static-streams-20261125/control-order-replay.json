@@ -1,0 +1,28 @@
+{
+  "epochs": 17,
+  "workers": 100,
+  "ordinary_task_instances": 509082,
+  "root_workers": [
+    0,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37
+  ],
+  "final_end_owner": 45,
+  "logical_termination_markers": 100,
+  "per_worker_full_sequence_matches": true,
+  "limits": "Control/order simulation, not GPU execution or a proof of tensor-buffer lifetime safety. Batch preparation moves from scheduler leader to the assigned root worker after its preceding local tasks."
+}

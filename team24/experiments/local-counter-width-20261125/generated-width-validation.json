@@ -1,0 +1,9 @@
+{
+  "control64_instructions": 21288,
+  "local32_instructions": 21240,
+  "local_acquire_width_changed": true,
+  "local_completion_width_changed": true,
+  "remote_and_queue64_operations_retained": true,
+  "register_stack_shared_resources_unchanged": true,
+  "limits": "Static instruction streams only; no executed-cost or speedup inference."
+}

@@ -1,0 +1,35 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/single-store-20261124-33/compile-control/compiled",
+  "ranks": [
+    {
+      "rank": 0,
+      "max_event_trigger_count": 100,
+      "max_variant_id": 2,
+      "event_count": 11338,
+      "fits_uint8_counts_and_uint16_variant": true
+    },
+    {
+      "rank": 1,
+      "max_event_trigger_count": 100,
+      "max_variant_id": 2,
+      "event_count": 11338,
+      "fits_uint8_counts_and_uint16_variant": true
+    },
+    {
+      "rank": 2,
+      "max_event_trigger_count": 100,
+      "max_variant_id": 2,
+      "event_count": 11338,
+      "fits_uint8_counts_and_uint16_variant": true
+    },
+    {
+      "rank": 3,
+      "max_event_trigger_count": 100,
+      "max_variant_id": 2,
+      "event_count": 11338,
+      "fits_uint8_counts_and_uint16_variant": true
+    }
+  ],
+  "status": "Bounds analysis only; no packed descriptor implementation or GPU test yet",
+  "candidate": "Use two spare bytes of the current variant word for immutable trigger/dependency counts, preserving task descriptor size and all later offsets. Must validate actual CPU/CUDA layout and all field consumers before testing."
+}

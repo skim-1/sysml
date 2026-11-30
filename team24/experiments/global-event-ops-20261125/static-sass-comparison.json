@@ -1,0 +1,231 @@
+{
+  "rows": [
+    {
+      "case": "compile-atomic",
+      "instructions": 21240,
+      "normalized_static_instruction_sha256": "3aa8462ef07d0e2e47d2dc39ad50081587ac8cd8af6f8a5518ca60cec4a30fc2"
+    },
+    {
+      "case": "compile-both",
+      "instructions": 21240,
+      "normalized_static_instruction_sha256": "536f0f80b606dd5c06f3f90da2ab905ce35b93361a794c97301d6adf938a2d00"
+    },
+    {
+      "case": "compile-control",
+      "instructions": 21288,
+      "normalized_static_instruction_sha256": "a699531e9b91081434a5f481d1f779133e276e004e74a8d5d49d1614aa3a7e58"
+    },
+    {
+      "case": "compile-parent",
+      "instructions": 21288,
+      "normalized_static_instruction_sha256": "41a3c29390c7b41351486a530886f793526a8faa950216b7ab13385950806721"
+    },
+    {
+      "case": "compile-poll",
+      "instructions": 21288,
+      "normalized_static_instruction_sha256": "4331edae5aeca51469c83b86607c650d028f01ae1c00e5a21392f8836f69aad8"
+    },
+    {
+      "case": "compile-reference",
+      "instructions": 11080,
+      "normalized_static_instruction_sha256": "33583a8ad8e6d68bbb4d8c971f93dbeea57fb9bd01e4089f9da9ddece00325ed"
+    }
+  ],
+  "limits": "Static instructions include dormant paths; equal streams do not prove identical runtime addresses, placement, dynamic traffic or execution time.",
+  "rebuild_control_comparison": {
+    "instructions_same_length": true,
+    "differences": [
+      {
+        "instruction_index": 6,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3d1 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3f4 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 977,
+        "new_source_line": 1012,
+        "old_source": "assert(gridDim.y == 1);",
+        "new_source": "assert(gridDim.y == 1);"
+      },
+      {
+        "instruction_index": 27,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3d2 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3f5 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 978,
+        "new_source_line": 1013,
+        "old_source": "assert(gridDim.z == 1);",
+        "new_source": "assert(gridDim.z == 1);"
+      },
+      {
+        "instruction_index": 49,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3d8 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fb ;",
+        "assert_source_line_change": true,
+        "old_source_line": 984,
+        "new_source_line": 1019,
+        "old_source": "assert(num_schedulers % num_schedulers_per_sm == 0);",
+        "new_source": "assert(num_schedulers % num_schedulers_per_sm == 0);"
+      },
+      {
+        "instruction_index": 72,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3d9 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x3fc ;",
+        "assert_source_line_change": true,
+        "old_source_line": 985,
+        "new_source_line": 1020,
+        "old_source": "assert(gridDim.x ==",
+        "new_source": "assert(gridDim.x =="
+      },
+      {
+        "instruction_index": 93,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x3df ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x402 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 991,
+        "new_source_line": 1026,
+        "old_source": "assert(config.num_workers <= MAX_NUM_WORKERS);",
+        "new_source": "assert(config.num_workers <= MAX_NUM_WORKERS);"
+      },
+      {
+        "instruction_index": 2629,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x483 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x4af ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1155,
+        "new_source_line": 1199,
+        "old_source": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >",
+        "new_source": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >"
+      },
+      {
+        "instruction_index": 2759,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x522 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x54d ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1314,
+        "new_source_line": 1357,
+        "old_source": "assert(local_event != EVENT_INVALID_ID);",
+        "new_source": "assert(local_event != EVENT_INVALID_ID);"
+      },
+      {
+        "instruction_index": 2820,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x531 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x560 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1329,
+        "new_source_line": 1376,
+        "old_source": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);",
+        "new_source": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);"
+      },
+      {
+        "instruction_index": 9089,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x5f5 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x64b ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1525,
+        "new_source_line": 1611,
+        "old_source": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);",
+        "new_source": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);"
+      },
+      {
+        "instruction_index": 9115,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x590 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x5c3 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1424,
+        "new_source_line": 1475,
+        "old_source": "assert(gpu_id == config.my_gpu_id);",
+        "new_source": "assert(gpu_id == config.my_gpu_id);"
+      },
+      {
+        "instruction_index": 9618,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x69a ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x6f0 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1690,
+        "new_source_line": 1776,
+        "old_source": "assert(cur_event_pos[queue_idx] + config.per_sched_queue_len >",
+        "new_source": "assert(cur_event_pos[queue_idx] + config.per_sched_queue_len >"
+      },
+      {
+        "instruction_index": 9702,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x725 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x779 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1829,
+        "new_source_line": 1913,
+        "old_source": "assert(sched_id < config.num_local_schedulers);",
+        "new_source": "assert(sched_id < config.num_local_schedulers);"
+      },
+      {
+        "instruction_index": 10410,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x6ed ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x742 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1773,
+        "new_source_line": 1858,
+        "old_source": "assert(sched_id < config.num_local_schedulers);",
+        "new_source": "assert(sched_id < config.num_local_schedulers);"
+      },
+      {
+        "instruction_index": 12333,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x755 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x7a9 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1877,
+        "new_source_line": 1961,
+        "old_source": "assert(iteration_num < config.dynamic_epochs);",
+        "new_source": "assert(iteration_num < config.dynamic_epochs);"
+      },
+      {
+        "instruction_index": 12953,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x483 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x4af ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1155,
+        "new_source_line": 1199,
+        "old_source": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >",
+        "new_source": "assert(next_task_pos[queue_idx] + config.per_worker_queue_len >"
+      },
+      {
+        "instruction_index": 13081,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x522 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x54d ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1314,
+        "new_source_line": 1357,
+        "old_source": "assert(local_event != EVENT_INVALID_ID);",
+        "new_source": "assert(local_event != EVENT_INVALID_ID);"
+      },
+      {
+        "instruction_index": 13144,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x531 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x560 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1329,
+        "new_source_line": 1376,
+        "old_source": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);",
+        "new_source": "assert(get_event_gpu_id(event_id) == config.my_gpu_id);"
+      },
+      {
+        "instruction_index": 19366,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x5f5 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x64b ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1525,
+        "new_source_line": 1611,
+        "old_source": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);",
+        "new_source": "assert(task_desc->task_type == TASK_NVSHMEM_ALLGATHER_STRIDED_PUT);"
+      },
+      {
+        "instruction_index": 19392,
+        "old": "IMAD.MOV.U32 R8, RZ, RZ, 0x590 ;",
+        "new": "IMAD.MOV.U32 R8, RZ, RZ, 0x5c3 ;",
+        "assert_source_line_change": true,
+        "old_source_line": 1424,
+        "new_source_line": 1475,
+        "old_source": "assert(gpu_id == config.my_gpu_id);",
+        "new_source": "assert(gpu_id == config.my_gpu_id);"
+      }
+    ],
+    "only_assert_source_line_immediates_changed": true
+  }
+}

@@ -1,0 +1,1104 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 136,
+          "normalized_instruction_sha256": "1f7de103bc7a7e3f1601a3ba30897a2213b55b570a9acc3ac00e237658e6e0ef",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "atomic_examples": [],
+          "load_contexts": [],
+          "acquire_examples": [],
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21288,
+          "normalized_instruction_sha256": "1ca7c5fa3145054565862a620123f59f920a0c9bf0ed025c07e35072ee86ff6b",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 560,
+            "STL": 210,
+            "LD": 213,
+            "CCTL": 23,
+            "LDL": 227,
+            "LDG": 233,
+            "ATOM": 84,
+            "LDC": 2,
+            "STG": 101
+          },
+          "atomic_examples": [
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R40.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R40.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P1, RZ, [R28.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P1, RZ, [R28.64+0x8], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R28.64+0x10], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x8], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x10], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x18], R4 ;",
+            "ATOM.E.ADD.64.STRONG.SYS P0, RZ, [R28.64], R4 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R4, R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R10 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R30, [R6.64], R4 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R4, R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R6.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.SYS P0, RZ, [R28.64], R4 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R4, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R28, [R6.64], R4 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R28, R30 ;"
+          ],
+          "load_contexts": [
+            {
+              "index": 2792,
+              "context": [
+                "LDG.E R6, [R6.64] ;",
+                "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+                "IMAD.WIDE.U32 R6, R3, R6, RZ ;",
+                "IMAD R3, R0, R3, R7 ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "CCTL.IVALL ;",
+                "@P0 BRA 0xaf70 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;"
+              ]
+            },
+            {
+              "index": 2802,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@!P0 BRA 0xaf00 ;",
+                "BSYNC B6 ;",
+                "LDS.64 R28, [R237+0x20] ;",
+                "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;",
+                "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;",
+                "@!P0 BRA 0xb410 ;"
+              ]
+            },
+            {
+              "index": 2875,
+              "context": [
+                "LEA.HI.X R7, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R6.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R4, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@!P0 BRA 0xb3a0 ;",
+                "WARPSYNC 0xffffffff ;",
+                "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+                "LDS.64 R4, [R237+0x10] ;",
+                "ISETP.NE.AND P0, PT, R4, RZ, PT ;"
+              ]
+            },
+            {
+              "index": 13114,
+              "context": [
+                "LDG.E R6, [R6.64] ;",
+                "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+                "LD.E.64.STRONG.SYS R4, [R4.64] ;",
+                "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+                "IMAD.WIDE.U32 R8, R3, R6, RZ ;",
+                "IMAD R3, R0, R3, R9 ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "CCTL.IVALL ;",
+                "@P0 BRA 0x334b0 ;",
+                "LEA R6, P0, R28, c[0x0][0x1a8], 0x3 ;",
+                "LEA.HI.X R7, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;"
+              ]
+            },
+            {
+              "index": 13126,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R6.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@!P0 BRA 0x33440 ;",
+                "BSYNC B6 ;",
+                "LDS.64 R28, [R229+0x20] ;",
+                "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;",
+                "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;",
+                "@!P0 BRA 0x33950 ;"
+              ]
+            },
+            {
+              "index": 13199,
+              "context": [
+                "LEA.HI.X R9, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@!P0 BRA 0x338e0 ;",
+                "WARPSYNC 0xffffffff ;",
+                "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+                "LDS.64 R6, [R229+0x10] ;",
+                "ISETP.NE.AND P0, PT, R6, RZ, PT ;"
+              ]
+            }
+          ],
+          "acquire_examples": [
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LDG.E.64.STRONG.SYS R8, [R6.64] ;",
+            "LDG.E.64.STRONG.SYS R8, [R6.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R6.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R6.64] ;",
+            "LDG.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LDG.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+          ],
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "224c730ac0cfa93fe2863a0dc3ec2b3b2d8546925cbf0b9bc206db5ffe69a649",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "ordinary",
+      "mask": 1,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 136,
+          "normalized_instruction_sha256": "1f7de103bc7a7e3f1601a3ba30897a2213b55b570a9acc3ac00e237658e6e0ef",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "atomic_examples": [],
+          "load_contexts": [],
+          "acquire_examples": [],
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21336,
+          "normalized_instruction_sha256": "d5588c1f56797590025d5e87b6662384cf3aa41665c81327c030bd9a9804d289",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 566,
+            "STL": 210,
+            "LD": 219,
+            "CCTL": 25,
+            "LDL": 227,
+            "LDG": 233,
+            "ATOM": 84,
+            "LDC": 2,
+            "STG": 101
+          },
+          "atomic_examples": [
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R40.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R40.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P1, RZ, [R28.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P1, RZ, [R28.64+0x8], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R28.64+0x10], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x8], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x10], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x18], R4 ;",
+            "ATOM.E.ADD.64.STRONG.SYS P0, RZ, [R28.64], R4 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R4, R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R10 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R30, [R6.64], R4 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R4, R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R6.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.SYS P0, RZ, [R28.64], R4 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R4, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R28, [R6.64], R4 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R28, R30 ;"
+          ],
+          "load_contexts": [
+            {
+              "index": 2792,
+              "context": [
+                "LDG.E R6, [R6.64] ;",
+                "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+                "IMAD.WIDE.U32 R6, R3, R6, RZ ;",
+                "IMAD R3, R0, R3, R7 ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "CCTL.IVALL ;",
+                "@P0 BRA 0xaf70 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;"
+              ]
+            },
+            {
+              "index": 2802,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@!P0 BRA 0xaf00 ;",
+                "BSYNC B6 ;",
+                "LDS.64 R28, [R237+0x20] ;",
+                "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;",
+                "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;",
+                "@!P0 BRA 0xb580 ;"
+              ]
+            },
+            {
+              "index": 2877,
+              "context": [
+                "@!P0 BRA 0xb580 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@P0 BRA 0xb580 ;",
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "BSSY B0, 0xb510 ;"
+              ]
+            },
+            {
+              "index": 2885,
+              "context": [
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "BSSY B0, 0xb510 ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@P0 BRA 0xb500 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 2892,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@!P0 BRA 0xb4a0 ;",
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 2898,
+              "context": [
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@!P0 BRA 0xb430 ;",
+                "WARPSYNC 0xffffffff ;",
+                "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+                "LDS.64 R4, [R237+0x10] ;",
+                "ISETP.NE.AND P0, PT, R4, RZ, PT ;"
+              ]
+            },
+            {
+              "index": 13137,
+              "context": [
+                "LDG.E R6, [R6.64] ;",
+                "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+                "LD.E.64.STRONG.SYS R4, [R4.64] ;",
+                "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+                "IMAD.WIDE.U32 R8, R3, R6, RZ ;",
+                "IMAD R3, R0, R3, R9 ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "CCTL.IVALL ;",
+                "@P0 BRA 0x33620 ;",
+                "LEA R6, P0, R28, c[0x0][0x1a8], 0x3 ;",
+                "LEA.HI.X R7, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;"
+              ]
+            },
+            {
+              "index": 13149,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R6.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@!P0 BRA 0x335b0 ;",
+                "BSYNC B6 ;",
+                "LDS.64 R28, [R229+0x20] ;",
+                "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;",
+                "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;",
+                "@!P0 BRA 0x33c30 ;"
+              ]
+            },
+            {
+              "index": 13224,
+              "context": [
+                "@!P0 BRA 0x33c30 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@P0 BRA 0x33c30 ;",
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "BSSY B0, 0x33bc0 ;"
+              ]
+            },
+            {
+              "index": 13232,
+              "context": [
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "BSSY B0, 0x33bc0 ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@P0 BRA 0x33bb0 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 13239,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@!P0 BRA 0x33b50 ;",
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 13245,
+              "context": [
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@!P0 BRA 0x33ae0 ;",
+                "WARPSYNC 0xffffffff ;",
+                "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+                "LDS.64 R6, [R229+0x10] ;",
+                "ISETP.NE.AND P0, PT, R6, RZ, PT ;"
+              ]
+            }
+          ],
+          "acquire_examples": [
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LDG.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LDG.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R6.64] ;",
+            "LDG.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LDG.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+          ],
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "e053ea8e1a00b21c32265e8c1b0c8706b43d36c14f85c1b1eea4ed3ab2d10836",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    },
+    {
+      "case": "both",
+      "mask": 2,
+      "functions": [
+        {
+          "symbol": "_Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi",
+          "instructions": 136,
+          "normalized_instruction_sha256": "1f7de103bc7a7e3f1601a3ba30897a2213b55b570a9acc3ac00e237658e6e0ef",
+          "static_opcode_counts": {
+            "ULDC": 5,
+            "STG": 10,
+            "LDG": 2,
+            "CALL": 1
+          },
+          "atomic_examples": [],
+          "load_contexts": [],
+          "acquire_examples": [],
+          "local_load_examples": []
+        },
+        {
+          "symbol": "_Z17persistent_kernelN6mirage7runtime13RuntimeConfigE",
+          "instructions": 21360,
+          "normalized_instruction_sha256": "570020c06eaac6b887aae2d9c762d510fa2a9e4ec64b046b3e21f301ced43e5f",
+          "static_opcode_counts": {
+            "CALL": 350,
+            "ULDC": 570,
+            "STL": 210,
+            "LD": 223,
+            "CCTL": 25,
+            "LDL": 227,
+            "LDG": 233,
+            "ATOM": 84,
+            "LDC": 2,
+            "STG": 101
+          },
+          "atomic_examples": [
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R40.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R40.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R38.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P1, RZ, [R28.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P1, RZ, [R28.64+0x8], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R28.64+0x10], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x8], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x10], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R30.64+0x18], R4 ;",
+            "ATOM.E.ADD.64.STRONG.SYS P0, RZ, [R28.64], R4 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R22 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R0 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R6, [R4.64], R6 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R4, R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R10.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R8.64], R10 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R30, [R6.64], R4 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R4, R6 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, RZ, [R6.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.SYS P0, RZ, [R28.64], R4 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.OR.STRONG.SM PT, R0, [R16.64+0x4], R26 ;",
+            "@P0 ATOM.E.AND.STRONG.SM PT, RZ, [R16.64+0x4], R3 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R4, [R8.64], R4 ;",
+            "ATOM.E.ADD.64.STRONG.GPU P0, R28, [R6.64], R4 ;",
+            "ATOM.E.CAS.64.STRONG.GPU P0, R4, [R8], R28, R30 ;"
+          ],
+          "load_contexts": [
+            {
+              "index": 2792,
+              "context": [
+                "LDG.E R6, [R6.64] ;",
+                "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+                "IMAD.WIDE.U32 R6, R3, R6, RZ ;",
+                "IMAD R3, R0, R3, R7 ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "CCTL.IVALL ;",
+                "@P0 BRA 0xb050 ;",
+                "YIELD ;",
+                "NANOSLEEP 0xa ;"
+              ]
+            },
+            {
+              "index": 2803,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "BSSY B0, 0xaff0 ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@P0 BRA 0xafe0 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 2810,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@!P0 BRA 0xaf80 ;",
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 2816,
+              "context": [
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@!P0 BRA 0xaf00 ;",
+                "BSYNC B6 ;",
+                "LDS.64 R28, [R237+0x20] ;",
+                "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;",
+                "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;",
+                "@!P0 BRA 0xb660 ;"
+              ]
+            },
+            {
+              "index": 2891,
+              "context": [
+                "@!P0 BRA 0xb660 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@P0 BRA 0xb660 ;",
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "BSSY B0, 0xb5f0 ;"
+              ]
+            },
+            {
+              "index": 2899,
+              "context": [
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "BSSY B0, 0xb5f0 ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@P0 BRA 0xb5e0 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 2906,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "@!P0 BRA 0xb580 ;",
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 2912,
+              "context": [
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@!P0 BRA 0xb510 ;",
+                "WARPSYNC 0xffffffff ;",
+                "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+                "LDS.64 R4, [R237+0x10] ;",
+                "ISETP.NE.AND P0, PT, R4, RZ, PT ;"
+              ]
+            },
+            {
+              "index": 13151,
+              "context": [
+                "LDG.E R6, [R6.64] ;",
+                "IADD3.X R11, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+                "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+                "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+                "IMAD.WIDE.U32 R8, R3, R6, RZ ;",
+                "IMAD R3, R0, R3, R9 ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "CCTL.IVALL ;",
+                "@P0 BRA 0x337c0 ;",
+                "YIELD ;",
+                "NANOSLEEP 0xa ;"
+              ]
+            },
+            {
+              "index": 13162,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+                "BSSY B0, 0x33760 ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@P0 BRA 0x33750 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 13169,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@!P0 BRA 0x336f0 ;",
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 13175,
+              "context": [
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@!P0 BRA 0x33670 ;",
+                "BSYNC B6 ;",
+                "LDS.64 R28, [R229+0x20] ;",
+                "ISETP.NE.U32.AND P0, PT, R28, -0x2, PT ;",
+                "ISETP.NE.AND.EX P0, PT, R29, 0x7fffffff, PT, P0 ;",
+                "@!P0 BRA 0x33dd0 ;"
+              ]
+            },
+            {
+              "index": 13250,
+              "context": [
+                "@!P0 BRA 0x33dd0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@P0 BRA 0x33dd0 ;",
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "BSSY B0, 0x33d60 ;"
+              ]
+            },
+            {
+              "index": 13258,
+              "context": [
+                "YIELD ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "BSSY B0, 0x33d60 ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@P0 BRA 0x33d50 ;",
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 13265,
+              "context": [
+                "NANOSLEEP 0xa ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "@!P0 BRA 0x33cf0 ;",
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;"
+              ]
+            },
+            {
+              "index": 13271,
+              "context": [
+                "BSYNC B0 ;",
+                "ULDC.64 UR4, c[0x0][0x118] ;",
+                "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+                "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+                "CCTL.IVALL ;",
+                "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+                "NANOSLEEP 0xa ;",
+                "@!P0 BRA 0x33c80 ;",
+                "WARPSYNC 0xffffffff ;",
+                "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+                "LDS.64 R6, [R229+0x10] ;",
+                "ISETP.NE.AND P0, PT, R6, RZ, PT ;"
+              ]
+            }
+          ],
+          "acquire_examples": [
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LDG.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LDG.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R10.64] ;",
+            "LDG.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LDG.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+            "LD.E.64.STRONG.SYS R4, [R8.64] ;"
+          ],
+          "local_load_examples": [
+            "LDL.64 R60, [R1+0x20] ;",
+            "LDL R4, [R4+0x50] ;",
+            "LDL.64 R6, [R0+0x20] ;",
+            "LDL.LU R20, [R1+0x2ac] ;",
+            "LDL.64 R34, [R3+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R36, [R7+0x30] ;",
+            "LDL.64 R34, [R7+0x30] ;",
+            "LDL R3, [R1+0x2ac] ;"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "symbol": "Function _Z17persistent_kernelN6mirage7runtime13RuntimeConfigE:",
+          "usage": "REG:255 STACK:896 SHARED:2288 LOCAL:0 CONSTANT[2]:156 CONSTANT[0]:744 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        },
+        {
+          "symbol": "Function _Z14prepare_kernelN6mirage7runtime13RuntimeConfigEi:",
+          "usage": "REG:24 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:748 TEXTURE:0 SURFACE:0 SAMPLER:0"
+        }
+      ],
+      "combined_instruction_sha256": "47628de01f2f5f305a7d00be6e874ccc7c9f6e66110cd581aab8f7b4d7a764c2",
+      "same_stream_as": null,
+      "diagnostic_only": false
+    }
+  ],
+  "eligible_candidates": [
+    {
+      "name": "ordinary",
+      "mask": 1
+    },
+    {
+      "name": "both",
+      "mask": 2
+    }
+  ],
+  "rule": "Hash persistent entry plus initialization kernel. Keep distinct generated deferred-acquire variants before timings; static counts are not executed work or speedup proof."
+}

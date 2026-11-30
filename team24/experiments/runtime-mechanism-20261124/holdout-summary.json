@@ -1,0 +1,81 @@
+{
+  "selected": "compile-prefetch4",
+  "fresh_pairs": [
+    {
+      "reference": 154.291748046875,
+      "candidate": 154.5602264404297,
+      "benefit_ms": -0.2684783935546875
+    },
+    {
+      "candidate": 153.53953552246094,
+      "reference": 154.33411407470703,
+      "benefit_ms": 0.7945785522460938
+    },
+    {
+      "reference": 154.24488067626953,
+      "candidate": 154.73560333251953,
+      "benefit_ms": -0.49072265625
+    },
+    {
+      "candidate": 154.29376983642578,
+      "reference": 154.36805725097656,
+      "benefit_ms": 0.07428741455078125
+    },
+    {
+      "reference": 154.47537994384766,
+      "candidate": 154.64813995361328,
+      "benefit_ms": -0.172760009765625
+    },
+    {
+      "candidate": 154.7667999267578,
+      "reference": 154.4210662841797,
+      "benefit_ms": -0.345733642578125
+    }
+  ],
+  "arms": {
+    "reference": {
+      "process_medians_ms": [
+        154.291748046875,
+        154.33411407470703,
+        154.24488067626953,
+        154.36805725097656,
+        154.47537994384766,
+        154.4210662841797
+      ],
+      "median_process_ms": 154.3510856628418,
+      "mean_process_ms": 154.35587437947592,
+      "range_ms": [
+        154.24488067626953,
+        154.47537994384766
+      ]
+    },
+    "candidate": {
+      "process_medians_ms": [
+        154.5602264404297,
+        153.53953552246094,
+        154.73560333251953,
+        154.29376983642578,
+        154.64813995361328,
+        154.7667999267578
+      ],
+      "median_process_ms": 154.60418319702148,
+      "mean_process_ms": 154.42401250203451,
+      "range_ms": [
+        153.53953552246094,
+        154.7667999267578
+      ]
+    }
+  },
+  "mean_paired_benefit_ms": -0.06813812255859375,
+  "descriptive_95pct_t_interval_ms": [
+    -0.5538996552373092,
+    0.4176234101201217
+  ],
+  "median_ratio_speedup": 0.9983629321733348,
+  "interval_excludes_no_benefit": false,
+  "limits": [
+    "Screening excluded. Six process pairs are the uncertainty units, not 360 repeated invocations.",
+    "Single workload/allocation. Conditional candidate selection uses separate screening data.",
+    "Fixed-duration training bounds are not predictions for uninstrumented latency."
+  ]
+}

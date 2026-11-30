@@ -1,0 +1,40 @@
+{
+  "selected": "compile-noepoch",
+  "candidates": [
+    {
+      "candidate": "compile-single",
+      "process_medians_ms": [
+        153.2447509765625,
+        153.30223083496094,
+        154.55745697021484
+      ],
+      "mean_process_median_ms": 153.70147959391275
+    },
+    {
+      "candidate": "compile-noepoch",
+      "process_medians_ms": [
+        153.6595687866211,
+        153.62960052490234,
+        153.63743591308594
+      ],
+      "mean_process_median_ms": 153.64220174153647
+    },
+    {
+      "candidate": "compile-coldtail",
+      "process_medians_ms": [
+        153.1275634765625,
+        154.61339569091797,
+        153.3227996826172
+      ],
+      "mean_process_median_ms": 153.68791961669922
+    },
+    {
+      "candidate": "compile-singlefifo",
+      "process_medians_ms": [
+        156.8813934326172
+      ],
+      "mean_process_median_ms": 156.8813934326172
+    }
+  ],
+  "rule": "Smallest mean of screening/descriptive process medians, independent paired confirmation follows"
+}

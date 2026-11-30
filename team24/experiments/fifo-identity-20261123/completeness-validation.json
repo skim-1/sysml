@@ -1,0 +1,7 @@
+{
+  "planned_untraced_processes": 21,
+  "completed_untraced_processes": 21,
+  "fresh_processes_per_control": 3,
+  "measured_holdout_invocations": 450,
+  "all_planned_cases_present_and_numerically_valid": true
+}

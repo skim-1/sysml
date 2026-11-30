@@ -1,0 +1,12 @@
+{
+  "parent_immutable": true,
+  "files": 18,
+  "changed_files": [
+    "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "include/mirage/persistent_kernel/mpk_atoms.cuh",
+    "python/mirage/mpk/persistent_kernel.py",
+    "include/mirage/persistent_kernel/local_counter_width.h"
+  ],
+  "unchanged_task_files": 121,
+  "runtime_header_sha256": "72c989a4d9ab27cef12d61be83dc2987da00ba75b7e5f4e4a6deccd660168484"
+}

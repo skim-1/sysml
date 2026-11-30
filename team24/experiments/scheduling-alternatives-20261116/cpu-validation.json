@@ -1,0 +1,7 @@
+{
+  "gpu_validated": false,
+  "graphs": [],
+  "compile_flag_checks": "passed",
+  "metadata_policy_checks": "passed",
+  "assigned_profiler_registration": "passed"
+}

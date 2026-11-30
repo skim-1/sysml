@@ -1,0 +1,126 @@
+{
+  "checked_rank_trials": 4408,
+  "all_numerical_and_config_checks_pass": true,
+  "runtime_config_layouts": {
+    "compile-coldtail": [
+      392,
+      88,
+      104,
+      112
+    ],
+    "compile-control": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "compile-noepoch": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "compile-single": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "compile-singlefifo": [
+      360,
+      88,
+      104,
+      112
+    ],
+    "mechanism-1-control": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "mechanism-2-single": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "mechanism-3-noepoch": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "mechanism-4-coldtail": [
+      392,
+      88,
+      104,
+      112
+    ],
+    "mechanism-5-coldtail": [
+      392,
+      88,
+      104,
+      112
+    ],
+    "mechanism-6-noepoch": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "mechanism-7-single": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "mechanism-8-control": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "profile-candidate": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "repeat-10-candidate": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "repeat-11-candidate": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "repeat-2-candidate": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "repeat-3-candidate": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "repeat-6-candidate": [
+      392,
+      88,
+      136,
+      144
+    ],
+    "repeat-7-candidate": [
+      392,
+      88,
+      136,
+      144
+    ]
+  }
+}

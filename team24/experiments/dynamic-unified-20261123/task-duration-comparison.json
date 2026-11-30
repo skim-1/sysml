@@ -1,0 +1,1037 @@
+{
+  "per_rank": [
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 1.997536,
+      "task_duration_us_p50_p95_p99": [
+        115.808,
+        132.0576,
+        141.66272
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 573.359808,
+      "task_duration_us_p50_p95_p99": [
+        7.072,
+        9.664,
+        10.496
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1148.939616,
+      "task_duration_us_p50_p95_p99": [
+        16.176000000000002,
+        21.952,
+        22.688
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 29.36176,
+      "task_duration_us_p50_p95_p99": [
+        18.816,
+        23.232,
+        24.64032
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.161696,
+      "task_duration_us_p50_p95_p99": [
+        10.016,
+        12.096,
+        12.096
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 100.730464,
+      "task_duration_us_p50_p95_p99": [
+        84.368,
+        103.1536,
+        107.648
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 55.119072,
+      "task_duration_us_p50_p95_p99": [
+        1.92,
+        2.464,
+        2.592
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 44.692576,
+      "task_duration_us_p50_p95_p99": [
+        4.448,
+        5.44,
+        5.856
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 3936.748352,
+      "task_duration_us_p50_p95_p99": [
+        37.12,
+        39.872,
+        863.456
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 0,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 2056.253536,
+      "task_duration_us_p50_p95_p99": [
+        8.928,
+        10.912,
+        11.936
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 1.934752,
+      "task_duration_us_p50_p95_p99": [
+        107.104,
+        134.7712,
+        135.85664
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 531.174112,
+      "task_duration_us_p50_p95_p99": [
+        6.592,
+        8.864,
+        9.696
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1075.516096,
+      "task_duration_us_p50_p95_p99": [
+        14.911999999999999,
+        20.928,
+        21.792
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 29.377664,
+      "task_duration_us_p50_p95_p99": [
+        19.328,
+        23.0416,
+        25.696640000000002
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.157984,
+      "task_duration_us_p50_p95_p99": [
+        9.536,
+        12.0064,
+        12.02688
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 100.342912,
+      "task_duration_us_p50_p95_p99": [
+        82.528,
+        104.2096,
+        112.76064
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 53.752704,
+      "task_duration_us_p50_p95_p99": [
+        1.856,
+        2.464,
+        2.56
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 44.121568,
+      "task_duration_us_p50_p95_p99": [
+        4.384,
+        5.472,
+        5.92
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 3924.831648,
+      "task_duration_us_p50_p95_p99": [
+        36.992,
+        39.776,
+        862.72
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 1,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 1987.975232,
+      "task_duration_us_p50_p95_p99": [
+        8.608,
+        10.624,
+        11.456
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 2.062176,
+      "task_duration_us_p50_p95_p99": [
+        119.616,
+        137.2672,
+        140.81024
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 619.913856,
+      "task_duration_us_p50_p95_p99": [
+        8.032,
+        9.824,
+        10.496
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1099.25984,
+      "task_duration_us_p50_p95_p99": [
+        15.168,
+        21.28,
+        21.92
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 31.357344,
+      "task_duration_us_p50_p95_p99": [
+        21.184,
+        23.296,
+        25.44032
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.185056,
+      "task_duration_us_p50_p95_p99": [
+        12.448,
+        12.6784,
+        12.69888
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 111.110656,
+      "task_duration_us_p50_p95_p99": [
+        101.28,
+        112.8,
+        114.8752
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 60.104064,
+      "task_duration_us_p50_p95_p99": [
+        2.208,
+        2.528,
+        2.624
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 48.129568,
+      "task_duration_us_p50_p95_p99": [
+        4.896,
+        5.664,
+        5.984
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 3975.23904,
+      "task_duration_us_p50_p95_p99": [
+        37.504,
+        40.224,
+        863.904
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 2,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 2175.20256,
+      "task_duration_us_p50_p95_p99": [
+        9.6,
+        11.072,
+        13.152
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 1.915264,
+      "task_duration_us_p50_p95_p99": [
+        105.632,
+        134.2784,
+        135.93728000000002
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 528.901472,
+      "task_duration_us_p50_p95_p99": [
+        6.528,
+        8.896,
+        9.728
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1072.74544,
+      "task_duration_us_p50_p95_p99": [
+        14.848,
+        20.928,
+        21.792
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 28.951392,
+      "task_duration_us_p50_p95_p99": [
+        18.24,
+        23.232,
+        26.528
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.15552,
+      "task_duration_us_p50_p95_p99": [
+        9.408,
+        12.096,
+        12.096
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 99.40752,
+      "task_duration_us_p50_p95_p99": [
+        82.048,
+        104.32,
+        113.24064
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 53.199104,
+      "task_duration_us_p50_p95_p99": [
+        1.824,
+        2.464,
+        2.56
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 43.547552,
+      "task_duration_us_p50_p95_p99": [
+        4.32,
+        5.44,
+        5.792
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 3923.957888,
+      "task_duration_us_p50_p95_p99": [
+        36.992,
+        39.968,
+        861.49152
+      ]
+    },
+    {
+      "case": "profile-reference",
+      "rank": 3,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 1977.34256,
+      "task_duration_us_p50_p95_p99": [
+        8.544,
+        10.592,
+        11.392
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 2.193024,
+      "task_duration_us_p50_p95_p99": [
+        136.544,
+        142.6752,
+        145.50144
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 667.004192,
+      "task_duration_us_p50_p95_p99": [
+        8.416,
+        10.304,
+        12.352
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1174.489056,
+      "task_duration_us_p50_p95_p99": [
+        16.656,
+        22.304,
+        22.88
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 31.85808,
+      "task_duration_us_p50_p95_p99": [
+        21.408,
+        23.2336,
+        25.85632
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.18464,
+      "task_duration_us_p50_p95_p99": [
+        12.384,
+        12.4544,
+        12.47488
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 117.813696,
+      "task_duration_us_p50_p95_p99": [
+        106.528,
+        110.10719999999999,
+        111.008
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 62.681696,
+      "task_duration_us_p50_p95_p99": [
+        2.272,
+        2.528,
+        2.624
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 47.90384,
+      "task_duration_us_p50_p95_p99": [
+        4.768,
+        5.664,
+        6.112
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 4006.18928,
+      "task_duration_us_p50_p95_p99": [
+        37.856,
+        40.64,
+        865.07552
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 0,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 2268.277568,
+      "task_duration_us_p50_p95_p99": [
+        9.792,
+        11.552,
+        14.368
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 2.10432,
+      "task_duration_us_p50_p95_p99": [
+        122.848,
+        135.7568,
+        137.94816
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 611.26672,
+      "task_duration_us_p50_p95_p99": [
+        7.744,
+        9.376,
+        10.624
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1110.458112,
+      "task_duration_us_p50_p95_p99": [
+        16.128,
+        21.568,
+        22.24
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 31.689184,
+      "task_duration_us_p50_p95_p99": [
+        21.312,
+        23.072,
+        24.73664
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.181184,
+      "task_duration_us_p50_p95_p99": [
+        12.128,
+        12.1728,
+        12.21376
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 118.15952,
+      "task_duration_us_p50_p95_p99": [
+        106.688,
+        111.04,
+        113.8512
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 62.129728,
+      "task_duration_us_p50_p95_p99": [
+        2.208,
+        2.528,
+        2.624
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 47.611232,
+      "task_duration_us_p50_p95_p99": [
+        4.768,
+        5.664,
+        6.08
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 4004.934144,
+      "task_duration_us_p50_p95_p99": [
+        37.888,
+        40.448,
+        863.95552
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 1,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 2184.824384,
+      "task_duration_us_p50_p95_p99": [
+        9.536,
+        10.976,
+        12.544
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 1.932544,
+      "task_duration_us_p50_p95_p99": [
+        118.4,
+        130.976,
+        135.3792
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 559.407968,
+      "task_duration_us_p50_p95_p99": [
+        7.104,
+        9.248,
+        10.08
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1081.034208,
+      "task_duration_us_p50_p95_p99": [
+        15.824000000000002,
+        21.248,
+        22.048
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 29.185024,
+      "task_duration_us_p50_p95_p99": [
+        18.816,
+        22.624,
+        24.096
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.168288,
+      "task_duration_us_p50_p95_p99": [
+        10.112,
+        12.608,
+        12.608
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 108.405632,
+      "task_duration_us_p50_p95_p99": [
+        104.27199999999999,
+        109.92,
+        114.88992
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 55.856384,
+      "task_duration_us_p50_p95_p99": [
+        2.016,
+        2.496,
+        2.592
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 42.825408,
+      "task_duration_us_p50_p95_p99": [
+        4.288,
+        5.376,
+        5.76
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 3949.8896,
+      "task_duration_us_p50_p95_p99": [
+        37.376,
+        40.16,
+        861.76
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 2,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 2053.154848,
+      "task_duration_us_p50_p95_p99": [
+        9.024,
+        10.88,
+        11.936
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 101,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 2.109376,
+      "task_duration_us_p50_p95_p99": [
+        123.936,
+        137.5744,
+        137.59488
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 107,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 619.258496,
+      "task_duration_us_p50_p95_p99": [
+        7.84,
+        9.408,
+        10.624
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 108,
+      "timed_tasks": 78336,
+      "aggregate_task_ms": 1112.327648,
+      "task_duration_us_p50_p95_p99": [
+        15.936,
+        21.6,
+        22.304
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 110,
+      "timed_tasks": 1700,
+      "aggregate_task_ms": 31.583936,
+      "task_duration_us_p50_p95_p99": [
+        21.28,
+        22.9136,
+        25.72928
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 111,
+      "timed_tasks": 17,
+      "aggregate_task_ms": 0.180928,
+      "task_duration_us_p50_p95_p99": [
+        12.128,
+        12.2048,
+        12.24576
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 116,
+      "timed_tasks": 1224,
+      "aggregate_task_ms": 118.43184,
+      "task_duration_us_p50_p95_p99": [
+        106.944,
+        111.168,
+        114.77184
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 118,
+      "timed_tasks": 29376,
+      "aggregate_task_ms": 62.229376,
+      "task_duration_us_p50_p95_p99": [
+        2.208,
+        2.528,
+        2.624
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 119,
+      "timed_tasks": 9928,
+      "aggregate_task_ms": 47.658912,
+      "task_duration_us_p50_p95_p99": [
+        4.768,
+        5.632,
+        6.08
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 120,
+      "timed_tasks": 75140,
+      "aggregate_task_ms": 4005.104896,
+      "task_duration_us_p50_p95_p99": [
+        37.856,
+        40.576,
+        864.16
+      ]
+    },
+    {
+      "case": "profile-fast",
+      "rank": 3,
+      "task_type": 301,
+      "timed_tasks": 235008,
+      "aggregate_task_ms": 2188.0528,
+      "task_duration_us_p50_p95_p99": [
+        9.568,
+        10.976,
+        12.352
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "task_type": 101,
+      "mean_rank_reference_aggregate_task_ms": 1.9774319999999999,
+      "mean_rank_candidate_aggregate_task_ms": 2.084816,
+      "difference_aggregate_task_ms": 0.10738400000000015,
+      "candidate_percent_change": 5.430477508202558
+    },
+    {
+      "task_type": 107,
+      "mean_rank_reference_aggregate_task_ms": 563.337312,
+      "mean_rank_candidate_aggregate_task_ms": 614.234344,
+      "difference_aggregate_task_ms": 50.89703199999997,
+      "candidate_percent_change": 9.03491228360176
+    },
+    {
+      "task_type": 108,
+      "mean_rank_reference_aggregate_task_ms": 1099.1152479999998,
+      "mean_rank_candidate_aggregate_task_ms": 1119.577256,
+      "difference_aggregate_task_ms": 20.462008000000196,
+      "candidate_percent_change": 1.8616799318573518
+    },
+    {
+      "task_type": 110,
+      "mean_rank_reference_aggregate_task_ms": 29.76204,
+      "mean_rank_candidate_aggregate_task_ms": 31.079056,
+      "difference_aggregate_task_ms": 1.3170160000000024,
+      "candidate_percent_change": 4.42515365210181
+    },
+    {
+      "task_type": 111,
+      "mean_rank_reference_aggregate_task_ms": 0.16506400000000002,
+      "mean_rank_candidate_aggregate_task_ms": 0.17876,
+      "difference_aggregate_task_ms": 0.013695999999999986,
+      "candidate_percent_change": 8.297387679930202
+    },
+    {
+      "task_type": 116,
+      "mean_rank_reference_aggregate_task_ms": 102.897888,
+      "mean_rank_candidate_aggregate_task_ms": 115.70267199999998,
+      "difference_aggregate_task_ms": 12.804783999999984,
+      "candidate_percent_change": 12.444166006594791
+    },
+    {
+      "task_type": 118,
+      "mean_rank_reference_aggregate_task_ms": 55.543736,
+      "mean_rank_candidate_aggregate_task_ms": 60.724296,
+      "difference_aggregate_task_ms": 5.18056,
+      "candidate_percent_change": 9.32699233627352
+    },
+    {
+      "task_type": 119,
+      "mean_rank_reference_aggregate_task_ms": 45.122816,
+      "mean_rank_candidate_aggregate_task_ms": 46.499848,
+      "difference_aggregate_task_ms": 1.3770319999999998,
+      "candidate_percent_change": 3.0517421607729522
+    },
+    {
+      "task_type": 120,
+      "mean_rank_reference_aggregate_task_ms": 3940.194232,
+      "mean_rank_candidate_aggregate_task_ms": 3991.52948,
+      "difference_aggregate_task_ms": 51.33524800000032,
+      "candidate_percent_change": 1.302860848409071
+    },
+    {
+      "task_type": 301,
+      "mean_rank_reference_aggregate_task_ms": 2049.193472,
+      "mean_rank_candidate_aggregate_task_ms": 2173.5774,
+      "difference_aggregate_task_ms": 124.3839280000002,
+      "candidate_percent_change": 6.069896752042747
+    }
+  ],
+  "limit": "One instrumented invocation per arm. Same task counts; different worker ownership and execution order. Timing includes profiler effects and resource interference. Summed task time is not wall time, pure arithmetic cost or a causal breakdown."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "repeat-2-candidate1",
+  "policy": "fifo",
+  "schedulers": 8,
+  "loans": 4,
+  "batch": 0,
+  "stable": 1,
+  "mode": "reuse",
+  "start_epoch": 1795400046.2452803,
+  "compiled": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-stable/compiled",
+  "process_medians_ms": [
+    155.33512115478516,
+    155.4940185546875,
+    156.39163208007812
+  ],
+  "selection_rule": "Lowest median process-median among numerically valid holdout configurations; independently compare polling optimizations in new processes."
+}

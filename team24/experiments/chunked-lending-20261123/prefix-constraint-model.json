@@ -1,0 +1,37 @@
+{
+  "duration_source": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/profile-fast",
+  "trained_on_prior_instrumented_run": true,
+  "rows": [
+    {
+      "chunk_rows": 0,
+      "queue_and_phase_chain_bound_ms": 178.522016,
+      "selected_path_phase_admission_edges": 0,
+      "additional_constraint_bound_ms_vs_whole": 0.0
+    },
+    {
+      "chunk_rows": 4,
+      "queue_and_phase_chain_bound_ms": 180.041568,
+      "selected_path_phase_admission_edges": 398,
+      "additional_constraint_bound_ms_vs_whole": 1.5195520000000045
+    },
+    {
+      "chunk_rows": 16,
+      "queue_and_phase_chain_bound_ms": 178.793696,
+      "selected_path_phase_admission_edges": 93,
+      "additional_constraint_bound_ms_vs_whole": 0.2716800000000035
+    },
+    {
+      "chunk_rows": 64,
+      "queue_and_phase_chain_bound_ms": 178.5304,
+      "selected_path_phase_admission_edges": 20,
+      "additional_constraint_bound_ms_vs_whole": 0.008383999999978187
+    }
+  ],
+  "limits": [
+    "Same fixed recorded task durations for all plans; not predicted uninstrumented latency.",
+    "Dispatch, role-switch, signaling and transport costs are relaxed to zero.",
+    "Each lender must finish its borrowed prefix before publishing the next prefix to its assigned worker group.",
+    "Whole-pass model omits its measured upfront admission delay. This comparison only isolates added ordering constraints.",
+    "This model does not prove CUDA memory ordering or numerical correctness."
+  ]
+}

@@ -95,3 +95,24 @@ __device__ __forceinline__ void st_release_sys_i32(int32_t volatile *addr,
                : "l"(addr), "r"(val)
                : "memory");
 }
+
+#if defined(MPK_DYNAMIC_ROLES) || defined(MPK_QUEUE_PUBLISH_BATCH)
+__device__ __forceinline__ void st_release_gpu_u64(unsigned long long *addr,
+                                                  unsigned long long value) {
+  asm volatile("st.release.gpu.u64 [%0], %1;" :: "l"(addr), "l"(value) : "memory");
+}
+#endif
+
+// This path is used only after excluding NVSHMEM dependency events.
+// Retain a compiler memory clobber as well as PTX acquire ordering.
+__device__ __forceinline__ unsigned long long int
+    ld_acquire_local_dependency_u64(unsigned long long int *addr) {
+#ifdef MPK_GPU_LOCAL_POLL
+  unsigned long long int val;
+  asm volatile("ld.acquire.gpu.u64 %0, [%1];"
+               : "=l"(val) : "l"(addr) : "memory");
+  return val;
+#else
+  return ld_acquire_sys_u64(addr);
+#endif
+}

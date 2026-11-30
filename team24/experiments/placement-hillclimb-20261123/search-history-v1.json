@@ -1,0 +1,429 @@
+{
+  "baseline_one_pass_ns": {
+    "profile-reference": 10371296,
+    "profile-fast": 10621376
+  },
+  "search": [
+    {
+      "candidate": "greedy-0.0-best_fit",
+      "normalized_worst_bound": 1.4634488036201712,
+      "one_pass_bounds_ns": {
+        "profile-reference": 15126784,
+        "profile-fast": 15543840
+      }
+    },
+    {
+      "candidate": "greedy-0.0-original",
+      "normalized_worst_bound": 1.1875041425894348,
+      "one_pass_bounds_ns": {
+        "profile-reference": 12264288,
+        "profile-fast": 12612928
+      }
+    },
+    {
+      "candidate": "greedy-0.0-least_loaded",
+      "normalized_worst_bound": 1.17796262932411,
+      "one_pass_bounds_ns": {
+        "profile-reference": 12194816,
+        "profile-fast": 12511584
+      }
+    },
+    {
+      "candidate": "greedy-0.05-best_fit",
+      "normalized_worst_bound": 1.0044770093818354,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10343360,
+        "profile-fast": 10668928
+      }
+    },
+    {
+      "candidate": "greedy-0.05-original",
+      "normalized_worst_bound": 1.0025458095071675,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10347136,
+        "profile-fast": 10648416
+      }
+    },
+    {
+      "candidate": "greedy-0.05-least_loaded",
+      "normalized_worst_bound": 1.0023409396296676,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10348512,
+        "profile-fast": 10646240
+      }
+    },
+    {
+      "candidate": "greedy-0.2-best_fit",
+      "normalized_worst_bound": 1.0050735422604378,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10356768,
+        "profile-fast": 10675264
+      }
+    },
+    {
+      "candidate": "greedy-0.2-original",
+      "normalized_worst_bound": 1.0018769696129768,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10358496,
+        "profile-fast": 10641312
+      }
+    },
+    {
+      "candidate": "greedy-0.2-least_loaded",
+      "normalized_worst_bound": 1.0025397839225352,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10360192,
+        "profile-fast": 10648352
+      }
+    },
+    {
+      "candidate": "swap-0",
+      "rank": 0,
+      "tasks": [
+        3611,
+        3634
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000771359722063,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10372096,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-1",
+      "rank": 0,
+      "tasks": [
+        6828,
+        6818
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371200,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-2",
+      "rank": 0,
+      "tasks": [
+        23347,
+        23255
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371264,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-3",
+      "rank": 0,
+      "tasks": [
+        1972,
+        1981
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000308543888825,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371616,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-4",
+      "rank": 1,
+      "tasks": [
+        26656,
+        26659
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000092563166647,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371392,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-5",
+      "rank": 1,
+      "tasks": [
+        974,
+        1031
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000092563166647,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371392,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-6",
+      "rank": 1,
+      "tasks": [
+        15571,
+        15537
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371296,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-7",
+      "rank": 0,
+      "tasks": [
+        28865,
+        28891
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000215980722178,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371520,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-8",
+      "rank": 1,
+      "tasks": [
+        27488,
+        27376
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10370912,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-9",
+      "rank": 0,
+      "tasks": [
+        14281,
+        14312
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371200,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-10",
+      "rank": 1,
+      "tasks": [
+        20042,
+        20093
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371040,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-11",
+      "rank": 1,
+      "tasks": [
+        25837,
+        25874
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371136,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-12",
+      "rank": 0,
+      "tasks": [
+        2442,
+        2420
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.000098734044424,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10372320,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-13",
+      "rank": 0,
+      "tasks": [
+        19334,
+        19312
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.000012341755553,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371424,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-14",
+      "rank": 0,
+      "tasks": [
+        12704,
+        12726
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000431961444356,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371744,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-15",
+      "rank": 1,
+      "tasks": [
+        17573,
+        17447
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371072,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-16",
+      "rank": 0,
+      "tasks": [
+        28047,
+        28072
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0000120511692647,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371264,
+        "profile-fast": 10621504
+      }
+    },
+    {
+      "candidate": "swap-17",
+      "rank": 1,
+      "tasks": [
+        20042,
+        19755
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0007250781387398,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10378816,
+        "profile-fast": 10626144
+      }
+    },
+    {
+      "candidate": "swap-18",
+      "rank": 0,
+      "tasks": [
+        12604,
+        12679
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371200,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-19",
+      "rank": 0,
+      "tasks": [
+        693,
+        695
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371168,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-20",
+      "rank": 0,
+      "tasks": [
+        22275,
+        22295
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371232,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-21",
+      "rank": 0,
+      "tasks": [
+        4819,
+        4827
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371072,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-22",
+      "rank": 1,
+      "tasks": [
+        8584,
+        8560
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371168,
+        "profile-fast": 10621376
+      }
+    },
+    {
+      "candidate": "swap-23",
+      "rank": 0,
+      "tasks": [
+        4612,
+        4632
+      ],
+      "accepted": false,
+      "normalized_worst_bound": 1.0,
+      "one_pass_bounds_ns": {
+        "profile-reference": 10371008,
+        "profile-fast": 10621376
+      }
+    }
+  ],
+  "selected": "identity",
+  "full_profile_replays": {
+    "profile-reference": {
+      "reference_queue_bound_ms": 171.86512,
+      "candidate_queue_bound_ms": 171.86512,
+      "bound_reduction_ms": 0.0
+    },
+    "profile-fast": {
+      "reference_queue_bound_ms": 176.29552,
+      "candidate_queue_bound_ms": 176.29552,
+      "bound_reduction_ms": 0.0
+    }
+  }
+}

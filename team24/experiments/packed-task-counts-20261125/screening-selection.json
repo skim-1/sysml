@@ -1,0 +1,33 @@
+{
+  "selected": "compile-dependency",
+  "candidates": [
+    {
+      "candidate": "compile-dependency",
+      "process_medians_ms": [
+        144.04672241210938,
+        144.05615997314453,
+        143.04662322998047
+      ],
+      "mean_process_median_ms": 143.71650187174478
+    },
+    {
+      "candidate": "compile-trigger",
+      "process_medians_ms": [
+        143.26055908203125,
+        153.35529327392578,
+        142.95427703857422
+      ],
+      "mean_process_median_ms": 146.52337646484375
+    },
+    {
+      "candidate": "compile-both",
+      "process_medians_ms": [
+        144.18798065185547,
+        144.13619232177734,
+        144.86956787109375
+      ],
+      "mean_process_median_ms": 144.39791361490884
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

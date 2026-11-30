@@ -1,0 +1,83 @@
+{
+  "baseline": "/pscratch/sd/r/rb895/team24-mpk/runs/ring-index-20261124-32/profile-reference",
+  "ranks": [
+    {
+      "rank": 0,
+      "passes": 17,
+      "shared_local_empty_completions": 194004,
+      "consecutive_same_counter_runs": 194004,
+      "optimistic_updates_avoided": 0,
+      "run_length_histogram": {
+        "1": 194004
+      },
+      "task_type_counts": {
+        "119": 9928,
+        "107": 78336,
+        "120": 73440,
+        "118": 29376,
+        "110": 1700,
+        "116": 1224
+      }
+    },
+    {
+      "rank": 1,
+      "passes": 17,
+      "shared_local_empty_completions": 194004,
+      "consecutive_same_counter_runs": 194004,
+      "optimistic_updates_avoided": 0,
+      "run_length_histogram": {
+        "1": 194004
+      },
+      "task_type_counts": {
+        "119": 9928,
+        "107": 78336,
+        "120": 73440,
+        "118": 29376,
+        "110": 1700,
+        "116": 1224
+      }
+    },
+    {
+      "rank": 2,
+      "passes": 17,
+      "shared_local_empty_completions": 194004,
+      "consecutive_same_counter_runs": 194004,
+      "optimistic_updates_avoided": 0,
+      "run_length_histogram": {
+        "1": 194004
+      },
+      "task_type_counts": {
+        "119": 9928,
+        "107": 78336,
+        "120": 73440,
+        "118": 29376,
+        "110": 1700,
+        "116": 1224
+      }
+    },
+    {
+      "rank": 3,
+      "passes": 17,
+      "shared_local_empty_completions": 194004,
+      "consecutive_same_counter_runs": 194004,
+      "optimistic_updates_avoided": 0,
+      "run_length_histogram": {
+        "1": 194004
+      },
+      "task_type_counts": {
+        "119": 9928,
+        "107": 78336,
+        "120": 73440,
+        "118": 29376,
+        "110": 1700,
+        "116": 1224
+      }
+    }
+  ],
+  "limits": [
+    "Only consecutive same-local-counter completions in each fixed FIFO worker are grouped.",
+    "Assumes one publication per entire run; finite batch limits or flush rules would reduce savings.",
+    "Counts do not measure counter contention, critical-path benefit, implementation overhead or a speedup.",
+    "No batching implementation or GPU execution was performed by this audit."
+  ]
+}

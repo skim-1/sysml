@@ -1,0 +1,35 @@
+{
+  "actual_helper_cpu_protocol": [
+    {
+      "chunk_rows": 4,
+      "epochs": 17,
+      "chunks_per_epoch": 72,
+      "tasks": 29948,
+      "passed": true
+    },
+    {
+      "chunk_rows": 16,
+      "epochs": 17,
+      "chunks_per_epoch": 18,
+      "tasks": 29948,
+      "passed": true
+    },
+    {
+      "chunk_rows": 64,
+      "epochs": 17,
+      "chunks_per_epoch": 5,
+      "tasks": 29948,
+      "passed": true
+    },
+    {
+      "chunk_rows": 1,
+      "epochs": 3,
+      "chunks_per_epoch": 4,
+      "tasks": 414,
+      "passed": true
+    }
+  ],
+  "tested": "Asynchronous CTA phases, exact worker queues, cursors and encoded per-chunk endpoints, empty last prefixes, termination",
+  "metadata_check": "Actual helper defaults, mode/range validation and cache mismatch checks passed on local preview and executed remote source",
+  "limitations": "CPU atomic/barrier mocks verify protocol, not CUDA memory ordering or numerical correctness"
+}

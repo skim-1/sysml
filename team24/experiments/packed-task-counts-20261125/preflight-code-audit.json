@@ -1,0 +1,131 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "instructions": 21288,
+      "normalized_instruction_sha256": "f6afec1b09e1b98b04b54da2290cf9585e0468ddcec0906c9ee7cbf39b363f81",
+      "static_opcode_counts": {
+        "LDG.E.64": 72,
+        "LDG.E": 151,
+        "MEMBAR.ALL.GPU": 52,
+        "ATOM.E.ADD.64.STRONG.GPU": 35,
+        "ATOMS.CAST.SPIN.64": 37,
+        "LDGSTS.E.LTC128B.128": 80,
+        "LDGDEPBAR": 20,
+        "LDG.E.64.STRONG.SYS": 4,
+        "LDG.E.64.CONSTANT": 4,
+        "MEMBAR.SC.SYS": 4,
+        "ATOM.E.ADD.64.STRONG.SYS": 2,
+        "LDG.E.128": 2,
+        "MEMBAR.ALL.CTA": 24,
+        "REDUX": 24,
+        "ATOM.E.AND.STRONG.SM": 24,
+        "ATOM.E.OR.STRONG.SM": 20,
+        "ATOM.E.CAS.64.STRONG.GPU": 3,
+        "STG.E.64": 24,
+        "STG.E": 77
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "dependency",
+      "mask": 1,
+      "instructions": 21272,
+      "normalized_instruction_sha256": "994fee3af259658863a7674660946330efffd7bc2d9d339a650acd0a026a8f49",
+      "static_opcode_counts": {
+        "LDG.E.64": 72,
+        "LDG.E": 149,
+        "MEMBAR.ALL.GPU": 52,
+        "ATOM.E.ADD.64.STRONG.GPU": 35,
+        "ATOMS.CAST.SPIN.64": 37,
+        "LDGSTS.E.LTC128B.128": 80,
+        "LDGDEPBAR": 20,
+        "LDG.E.64.STRONG.SYS": 4,
+        "LDG.E.64.CONSTANT": 4,
+        "MEMBAR.SC.SYS": 4,
+        "ATOM.E.ADD.64.STRONG.SYS": 2,
+        "LDG.E.128": 2,
+        "MEMBAR.ALL.CTA": 24,
+        "REDUX": 24,
+        "ATOM.E.AND.STRONG.SM": 24,
+        "ATOM.E.OR.STRONG.SM": 20,
+        "ATOM.E.CAS.64.STRONG.GPU": 3,
+        "STG.E.64": 24,
+        "STG.E": 77
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "trigger",
+      "mask": 2,
+      "instructions": 21280,
+      "normalized_instruction_sha256": "e473c8ba5e658b2c33e6b7e3b340edf764e310be2c9e17cfb2b122a9c1c07bba",
+      "static_opcode_counts": {
+        "LDG.E.64": 72,
+        "LDG.E": 149,
+        "MEMBAR.ALL.GPU": 52,
+        "ATOM.E.ADD.64.STRONG.GPU": 35,
+        "ATOMS.CAST.SPIN.64": 37,
+        "LDGSTS.E.LTC128B.128": 80,
+        "LDGDEPBAR": 20,
+        "LDG.E.64.STRONG.SYS": 4,
+        "LDG.E.64.CONSTANT": 4,
+        "MEMBAR.SC.SYS": 4,
+        "ATOM.E.ADD.64.STRONG.SYS": 2,
+        "LDG.E.128": 2,
+        "MEMBAR.ALL.CTA": 24,
+        "REDUX": 24,
+        "ATOM.E.AND.STRONG.SM": 24,
+        "ATOM.E.OR.STRONG.SM": 20,
+        "ATOM.E.CAS.64.STRONG.GPU": 3,
+        "STG.E.64": 24,
+        "STG.E": 77
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "both",
+      "mask": 3,
+      "instructions": 21272,
+      "normalized_instruction_sha256": "f571a9d224bc8147b3377a73a326b7ebe0ceae17fcaf4ced69359a8277d51e51",
+      "static_opcode_counts": {
+        "LDG.E.64": 72,
+        "LDG.E": 147,
+        "MEMBAR.ALL.GPU": 52,
+        "ATOM.E.ADD.64.STRONG.GPU": 35,
+        "ATOMS.CAST.SPIN.64": 37,
+        "LDGSTS.E.LTC128B.128": 80,
+        "LDGDEPBAR": 20,
+        "LDG.E.64.STRONG.SYS": 4,
+        "LDG.E.64.CONSTANT": 4,
+        "MEMBAR.SC.SYS": 4,
+        "ATOM.E.ADD.64.STRONG.SYS": 2,
+        "LDG.E.128": 2,
+        "MEMBAR.ALL.CTA": 24,
+        "REDUX": 24,
+        "ATOM.E.AND.STRONG.SM": 24,
+        "ATOM.E.OR.STRONG.SM": 20,
+        "ATOM.E.CAS.64.STRONG.GPU": 3,
+        "STG.E.64": 24,
+        "STG.E": 77
+      },
+      "same_stream_as": null
+    }
+  ],
+  "eligible_candidates": [
+    {
+      "name": "dependency",
+      "mask": 1
+    },
+    {
+      "name": "trigger",
+      "mask": 2
+    },
+    {
+      "name": "both",
+      "mask": 3
+    }
+  ],
+  "rule": "Keep distinct generated instruction streams only; no timing data used to filter. Static counts are not executed work or proof of speedup."
+}

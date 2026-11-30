@@ -1,0 +1,196 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -1295,6 +1295,22 @@
+     SM_W_START(2);
+     // Make sure task is ready before start execution
+     if (threadIdx.x == 0) {
++#ifdef MPK_LOCAL_REDUCE_READY
++      // The remote signal covers peer contributions, not this GPU's input.
++      // Task IDs identify the iteration; FIFO placement need not order the
++      // local producer before this reduction on a different worker.
++      if (task_desc->task_type == TASK_REDUCE) {
++        EventId local_event = config.local_reduce_dependencies[
++            get_task_position_index(task_ids[queue_pos])];
++        assert(local_event != EVENT_INVALID_ID);
++        size_t local_index = get_event_position_index(local_event);
++        EventCounter needed = static_cast<EventCounter>(
++            config.all_event_num_triggers[local_index]) *
++            get_task_iteration_num(task_ids[queue_pos]);
++        while (ld_acquire_sys_u64(&config.all_event_counters[local_index]) < needed)
++          __nanosleep(10);
++      }
++#endif
+       if (task_desc->dependent_event != EVENT_INVALID_ID) {
+         // Wait until the event has been triggered enough times
+         EventId event_id = task_desc->dependent_event;
+@@ -2295,6 +2311,50 @@
+              all_tasks.size() * sizeof(TaskDesc),
+              cudaMemcpyHostToDevice);
+   // Initialize all events
++#ifdef MPK_LOCAL_REDUCE_READY
++  // TensorDesc.base_ptr already includes the generated tensor slice offset.
++  std::vector<EventId> local_dependencies(all_fulltasks.size(), EVENT_INVALID_ID);
++  std::map<void *, size_t> latest_local_writer;
++  for (size_t task = 0; task < all_fulltasks.size(); ++task) {
++    auto const &current = all_fulltasks[task];
++    if (current.task_type == TASK_REDUCE) {
++      if (current.num_inputs < 2)
++        throw std::runtime_error("local-ready reduction lacks local/remote inputs");
++      auto const &input = current.inputs[0];
++      auto found = latest_local_writer.find(input.base_ptr);
++      if (found == latest_local_writer.end())
++        throw std::runtime_error("local-ready reduction has no preceding local writer");
++      auto const &producer = all_fulltasks[found->second];
++      if (producer.num_outputs < 1 || producer.outputs[0].base_ptr != input.base_ptr)
++        throw std::runtime_error("local-ready local writer output-0 pointer mismatch");
++      auto const &output = producer.outputs[0];
++      if (input.num_dims != 2 || output.num_dims != 2 ||
++          input.data_type != 941 || output.data_type != 941 ||
++          input.dim[0] != output.dim[0] || input.dim[1] != output.dim[1] ||
++          input.stride[0] != output.stride[0] || input.stride[1] != output.stride[1] ||
++          input.stride[1] != 1)
++        throw std::runtime_error("local-ready local producer BF16 shape/stride mismatch");
++      EventId event = producer.trigger_event;
++      if (event == EVENT_INVALID_ID || (event & EVENT_NVSHMEM_TAG) != 0 ||
++          ((event >> 32) & 0xffff) != static_cast<size_t>(mype) ||
++          (event & 0xffffffff) >= all_events.size() ||
++          all_events[event & 0xffffffff].num_triggers <= 0)
++        throw std::runtime_error("local-ready producer event is not a valid own-GPU completion");
++      local_dependencies[task] = event;
++    }
++    // Sends write a remote GPU's symmetric buffer, not a local producer tile.
++    if (current.task_type != TASK_NVSHMEM_ALLGATHER_STRIDED_PUT) {
++      for (int output = 0; output < current.num_outputs; ++output)
++        if (current.outputs[output].base_ptr != nullptr)
++          latest_local_writer[current.outputs[output].base_ptr] = task;
++    }
++  }
++  size_t local_dependency_bytes = local_dependencies.size()*sizeof(EventId);
++  global_runtime_config.local_reduce_dependencies = gpu_malloc<EventId>(local_dependency_bytes);
++  CUDA_CHECK(cudaMemcpy(global_runtime_config.local_reduce_dependencies,
++                        local_dependencies.data(), local_dependency_bytes,
++                        cudaMemcpyHostToDevice));
++#endif
+   global_runtime_config.num_events = (int)all_events.size();
+   global_runtime_config.all_events =
+       gpu_malloc<EventDesc>(all_events.size() * sizeof(EventDesc));
+@@ -2498,6 +2558,9 @@
+ #endif
+   gpu_free(global_runtime_config.all_event_num_triggers);
+   gpu_free(global_runtime_config.all_tasks);
++#ifdef MPK_LOCAL_REDUCE_READY
++  gpu_free(global_runtime_config.local_reduce_dependencies);
++#endif
+ #ifdef MPK_DYNAMIC_ROLES
+   gpu_free(global_runtime_config.dynamic_epoch_ends);
+   gpu_free(global_runtime_config.dynamic_worker_read_pos);
+--- a/include/mirage/persistent_kernel/runtime_header.h
++++ b/include/mirage/persistent_kernel/runtime_header.h
+@@ -412,6 +412,9 @@
+ #endif
+   int *all_event_num_triggers;
+   TaskDesc *all_tasks;
++#ifdef MPK_LOCAL_REDUCE_READY
++  EventId *local_reduce_dependencies;
++#endif
+ #ifdef MPK_DYNAMIC_ROLES
+   unsigned long long *dynamic_epoch_ends;
+   unsigned long long *dynamic_worker_read_pos;
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -18,6 +18,20 @@
+ )
+ from typing import Optional
+ from .kv_planner import KVGroupSpec
++
++def _local_reduce_ready_enabled():
++    """Dynamic roles require local as well as remote reduction readiness.
++
++    The override supports matched FIFO controls and reproduction of old runs.
++    """
++    setting = os.environ.get("MPK_LOCAL_REDUCE_READY")
++    if setting is None:
++        return os.environ.get("MPK_RUNTIME_POLICY", "fifo") in (
++            "dynamic", "dynamic_sync", "dynamic_state")
++    if setting not in ("0", "1"):
++        raise ValueError("MPK_LOCAL_REDUCE_READY must be 0 or 1")
++    return setting == "1"
++
+ 
+ HARD_CODE = """
+ #include <Python.h>
+@@ -326,6 +340,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        *(["-DMPK_LOCAL_REDUCE_READY"] if _local_reduce_ready_enabled() else []),
+         # Use following flags when debugging
+         # "-O0",
+         # "-g",
+@@ -733,6 +748,7 @@
+         metadata = {
+             "mode": self.mode,
+             "queue_policy": os.environ.get("MPK_QUEUE_POLICY", "fifo"),
++            "local_reduce_ready": _local_reduce_ready_enabled(),
+             "runtime_policy": os.environ.get("MPK_RUNTIME_POLICY", "fifo"),
+             "communication_buffers": int(os.environ.get("MPK_COMMUNICATION_BUFFERS", "1")),
+             "lending_blocks": int(os.environ.get("MPK_LENDING_BLOCKS", "4")) if os.environ.get("MPK_RUNTIME_POLICY") in ("dynamic", "dynamic_sync", "dynamic_state") else 0,
+@@ -759,6 +775,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if bool(saved.get("local_reduce_ready", False)) != _local_reduce_ready_enabled():
++            errors.append("local_reduce_ready: compiled kernel readiness check mismatch")
+         # Metadata predating this experiment describes the FIFO baseline.
+         current_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
+         if saved.get("queue_policy", "fifo") != current_policy:
+@@ -3572,7 +3590,8 @@
+         # Validate kernel compatibility if metadata exists
+         metadata_path = os.path.join(output_dir, f"kernel_metadata_rank{self.mpi_rank}.json")
+         skip_validation = kwargs.get("skip_validation", False)
+-        if os.path.exists(metadata_path) and not skip_validation:
++        # Guarded execution must not silently load an unverifiable old kernel.
++        if (os.path.exists(metadata_path) or _local_reduce_ready_enabled()) and not skip_validation:
+             self._validate_kernel_compatibility(metadata_path)
+             print(f"[load_mpk_kernel] Kernel compatibility check passed!")
+         elif not skip_validation:
+--- /dev/null
++++ b/tests/check_local_reduce_ready.py
+@@ -0,0 +1,37 @@
++"""CPU regression for readiness defaults and rejection of unsafe cached kernels.
++Loads the actual functions via AST so this check does not require CUDA/Torch.
++"""
++import ast,json,os,tempfile,types
++from pathlib import Path
++from unittest.mock import patch
++p=Path(__file__).resolve().parents[1]/'python/mirage/mpk/persistent_kernel.py'
++tree=ast.parse(p.read_text())
++helper=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='_local_reduce_ready_enabled')
++method=next(n for c in tree.body if isinstance(c,ast.ClassDef) for n in c.body if isinstance(n,ast.FunctionDef) and n.name=='_validate_kernel_compatibility')
++module=ast.Module(body=[helper,method],type_ignores=[]);ns={'os':os,'json':json};exec(compile(module,str(p),'exec'),ns)
++with patch.dict(os.environ,{},clear=True):
++ assert not ns['_local_reduce_ready_enabled']()
++ for policy in ['dynamic','dynamic_sync','dynamic_state']:
++  os.environ['MPK_RUNTIME_POLICY']=policy
++  assert ns['_local_reduce_ready_enabled']()
++ os.environ['MPK_LOCAL_REDUCE_READY']='0';assert not ns['_local_reduce_ready_enabled']()
++ os.environ['MPK_RUNTIME_POLICY']='fifo';os.environ['MPK_LOCAL_REDUCE_READY']='1';assert ns['_local_reduce_ready_enabled']()
++ os.environ['MPK_LOCAL_REDUCE_READY']='invalid'
++ try:ns['_local_reduce_ready_enabled']();raise AssertionError('invalid override accepted')
++ except ValueError:pass
++ fields={'mode':'offline','max_seq_length':118,'max_num_batched_requests':1,'max_num_batched_tokens':8,'max_tokens_per_request':8,'max_num_pages':2,'page_size':4096,'world_size':4,'rank':0,'cuda_cc':80}
++ obj=types.SimpleNamespace(**{k:v for k,v in fields.items() if k not in ['rank','cuda_cc']},mpi_rank=0,target_cc=80,_model_tensors={})
++ with tempfile.TemporaryDirectory() as d:
++  f=Path(d)/'metadata.json'
++  old=dict(fields,queue_policy='fifo',runtime_policy='dynamic_state',lending_blocks=4,tensor_names=[])
++  os.environ.pop('MPK_LOCAL_REDUCE_READY');os.environ['MPK_RUNTIME_POLICY']='dynamic_state'
++  for flag in [None,False,True]:
++   saved=dict(old)
++   if flag is not None:saved['local_reduce_ready']=flag
++   f.write_text(json.dumps(saved))
++   try:
++    ns['_validate_kernel_compatibility'](obj,str(f))
++    assert flag is True,'unsafe cached kernel accepted'
++   except ValueError as e:
++    assert flag is not True and 'local_reduce_ready' in str(e)
++print('PASS: dynamic readiness defaults, explicit overrides, and cached-kernel rejection')

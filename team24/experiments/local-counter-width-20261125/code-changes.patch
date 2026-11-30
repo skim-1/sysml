@@ -1,0 +1,253 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,14 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++#if MPK_LOCAL_COUNTER_BITS==32
++#if !defined(MPK_ALLOW_ZERO_LENDING) || MPK_LENDING_BLOCKS!=0 || !defined(MPK_EXPLICIT_WORKER_STATE) || !defined(MPK_DYNAMIC_ROLES) || MPK_QUEUE_POLICY!=0 || !defined(MPK_LOCAL_REDUCE_READY) || defined(MPK_FAST_EMPTY_SIGNALS) || defined(MPK_SINGLE_PRODUCER_STORE) || defined(MPK_GPU_LOCAL_POLL)
++#error "32-bit local events require original guarded zero-lending FIFO"
++#endif
++#if !defined(MODE_OFFLINE) || !defined(USE_NVSHMEM)
++#error "32-bit local events require offline NVSHMEM"
++#endif
++#endif
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -1358,7 +1366,7 @@
+         EventCounter needed = static_cast<EventCounter>(
+             config.all_event_num_triggers[local_index]) *
+             get_task_iteration_num(task_ids[queue_pos]);
+-        while (ld_acquire_sys_u64(&config.all_event_counters[local_index]) < needed)
++        while (ld_acquire_local_guard_event_u64(&config.all_event_counters[local_index]) < needed)
+           __nanosleep(10);
+ #if MPK_QUEUE_POLICY == 0
+         SM_W_END(7);
+@@ -1386,7 +1394,7 @@
+         } else {
+           while (actual_counts < needed_counts) {
+             actual_counts =
+-                ld_acquire_local_dependency_u64(&config.all_event_counters[event_index]);
++                ld_acquire_local_event_u64(&config.all_event_counters[event_index]);
+ #ifdef MPK_SKIP_READY_SLEEP
+             if (actual_counts < needed_counts)
+ #endif
+@@ -1498,7 +1506,7 @@
+                             get_task_iteration_num(task_ids[queue_pos]));
+         } else {
+ #endif
+-        EventCounter count = atom_add_release_gpu_u64(
++        EventCounter count = atom_add_release_local_event_u64(
+             &config.all_event_counters[event_index], 1);
+ #if MPK_TRIGGER_METADATA_MODE==0
+         int num_triggers = config.all_event_num_triggers[event_index];
+@@ -1809,6 +1817,10 @@
+         } else {
+ #ifdef MPK_ENABLE_PROFILING
+           PROFILER_EVENT_END(TASK_SCHD_PREPARE_BATCH, sched_profiling_cnt++);
++#endif
++#if MPK_LOCAL_COUNTER_BITS==32
++          // Enforce the host-proven counter bound at graph admission,not per tile.
++          if(iteration_num+1>=config.dynamic_epochs) __trap();
+ #endif
+           // Launch task 1 (begin_task_graph) for the next iteration
+           size_t last_task_id =
+@@ -2087,6 +2099,59 @@
+                             std::map<std::string, void *> const &model_tensors);
+ 
+ static RuntimeConfig global_runtime_config;
++static unsigned long long host_local_counter_events=0;
++static unsigned long long host_local_counter_epochs=0;
++static unsigned long long host_local_counter_count_bound=0;
++#if MPK_LOCAL_COUNTER_BITS==32
++// All ranks validate their ACTUAL graph. No width mixing at a physical event.
++static void validate_local_counter_width(std::vector<FullTaskDesc> const &tasks,
++    std::vector<EventDesc> const &events,std::vector<EventId> const &guards,
++    int rank,int ranks,int workers,int schedulers,int remote_schedulers,
++    int requests,int max_sequence) {
++  int bad=(ranks!=4 || workers!=100 || schedulers!=32 || remote_schedulers!=0 || requests!=1 || max_sequence!=118 || tasks.size()!=29948 || events.size()!=11338);
++  int any_bad=0;
++  MPI_Allreduce(&bad,&any_bad,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
++  if(any_bad)throw std::invalid_argument("32-bit local event proof currently scopes the fixed TP4 graph");
++  const size_t N=events.size();const unsigned long long epochs=static_cast<unsigned long long>(max_sequence)+1;
++  std::vector<unsigned char> local(N*ranks,0),writers(N*ranks,0);
++  std::vector<unsigned int> local_counts(N,0);
++  auto add_writer=[&](EventId event) {
++    if(event==EVENT_INVALID_ID)return;
++    size_t owner=(event>>32)&0xffff,index=event&0xffffffff;
++    bool remote=(event&EVENT_NVSHMEM_TAG)!=0;
++    if(owner>=static_cast<size_t>(ranks) || index>=N || (!remote && owner!=static_cast<size_t>(rank))) {bad=1;return;}
++    local[owner*N+index]|=remote ? 2 : 1;
++    if(!remote)++local_counts[index];
++  };
++  for(size_t i=1;i<tasks.size();++i) {
++    EventId event=tasks[i].trigger_event;
++    if(event!=EVENT_INVALID_ID && (event&EVENT_NVSHMEM_TAG) && tasks[i].task_type!=TASK_NVSHMEM_ALLGATHER_STRIDED_PUT)bad=1;
++    add_writer(event);
++  }
++  MPI_Allreduce(&bad,&any_bad,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
++  if(any_bad)throw std::invalid_argument("Invalid event writer identity in32-bit proof");
++  MPI_Allreduce(local.data(),writers.data(),static_cast<int>(writers.size()),MPI_UNSIGNED_CHAR,MPI_BOR,MPI_COMM_WORLD);
++  for(unsigned char flags:writers)if(flags==3)bad=1;
++  if(tasks[0].task_type!=TASK_TERMINATE || tasks[0].dependent_event!=EVENT_INVALID_ID || tasks[1].task_type!=TASK_BEGIN_TASK_GRAPH || events[0].event_type!=EVENT_TERMINATION || events[1].event_type!=EVENT_LAUNCH_DEPENDENT_TASKS || events[1].num_triggers!=1 || events[1].first_task_id!=2 || events[1].last_task_id!=tasks.size() || events.back().event_type!=EVENT_END_OF_TASK_GRAPH || events.back().num_triggers!=1)bad=1;
++  for(size_t i=2;i+1<N;++i)if(events[i].event_type!=EVENT_EMPTY)bad=1;
++  auto read_event=[&](EventId event,bool guard) {
++    if(event==EVENT_INVALID_ID)return;
++    size_t owner=(event>>32)&0xffff,index=event&0xffffffff;bool remote=(event&EVENT_NVSHMEM_TAG)!=0;
++    if(owner!=static_cast<size_t>(rank) || index>=N || (guard && remote)) {bad=1;return;}
++    if(writers[owner*N+index]!=(remote ? 2 : 1))bad=1;
++  };
++  for(auto const &task:tasks)read_event(task.dependent_event,false);
++  for(EventId event:guards)read_event(event,true);
++  unsigned long long local_events=0,bound=0;
++  for(size_t i=0;i<N;++i)if(writers[rank*N+i]==1) {
++    if(events[i].num_triggers<=0 || local_counts[i]!=static_cast<unsigned int>(events[i].num_triggers) || !mpk_local_counter::fits32(static_cast<unsigned long long>(events[i].num_triggers),epochs)) {bad=1;continue;}
++    ++local_events;bound=std::max(bound,static_cast<unsigned long long>(events[i].num_triggers)*epochs);
++  }
++  MPI_Allreduce(&bad,&any_bad,1,MPI_INT,MPI_MAX,MPI_COMM_WORLD);
++  if(any_bad)throw std::invalid_argument("32-bit local events lack exclusive matching-width accesses or bounded counts");
++  host_local_counter_events=local_events;host_local_counter_epochs=epochs;host_local_counter_count_bound=bound;
++}
++#endif
+ 
+ // Global model tensors map for runtime tensor lookup
+ static std::map<std::string, void *> global_model_tensors;
+@@ -2585,6 +2650,9 @@
+   host_single_producer_store_count=mpk_single_store::validate(all_fulltasks,all_events,local_dependencies,mype);
+   if(host_single_producer_store_count==0)throw std::invalid_argument("No proven single-producer events");
+ #endif
++#if MPK_LOCAL_COUNTER_BITS==32
++  validate_local_counter_width(all_fulltasks,all_events,local_dependencies,mype,npes,num_workers,num_local_schedulers,num_remote_schedulers,total_num_requests,max_seq_length);
++#endif
+   size_t local_dependency_bytes = local_dependencies.size() * sizeof(EventId);
+   global_runtime_config.local_reduce_dependencies = gpu_malloc<EventId>(local_dependency_bytes);
+   CUDA_CHECK(cudaMemcpy(global_runtime_config.local_reduce_dependencies,
+--- a/include/mirage/persistent_kernel/mpk_atoms.cuh
++++ b/include/mirage/persistent_kernel/mpk_atoms.cuh
+@@ -13,6 +13,7 @@
+  * limitations under the License.
+  */
+ #pragma once
++#include "local_counter_width.h"
+ 
+ __device__ __forceinline__ int atom_add_release_gpu_s32(int *addr, int val) {
+   int old_val;
+@@ -116,3 +117,33 @@
+   return ld_acquire_sys_u64(addr);
+ #endif
+ }
++
++// Local EVENT counters only. Queue cursors and NVSHMEM counters retain64bits.
++__device__ __forceinline__ unsigned long long
++ld_acquire_local_event_u64(unsigned long long *addr) {
++#if MPK_LOCAL_COUNTER_BITS==32
++  unsigned int value;
++  asm volatile("ld.acquire.sys.u32 %0, [%1];" : "=r"(value) : "l"(addr) : "memory");
++  return static_cast<unsigned long long>(value);
++#else
++  return ld_acquire_local_dependency_u64(addr);
++#endif
++}
++__device__ __forceinline__ unsigned long long
++ld_acquire_local_guard_event_u64(unsigned long long *addr) {
++#if MPK_LOCAL_COUNTER_BITS==32
++  return ld_acquire_local_event_u64(addr);
++#else
++  return ld_acquire_sys_u64(addr);
++#endif
++}
++__device__ __forceinline__ unsigned long long
++atom_add_release_local_event_u64(unsigned long long *addr,unsigned long long increment) {
++#if MPK_LOCAL_COUNTER_BITS==32
++  unsigned int old;
++  asm volatile("atom.add.release.gpu.u32 %0,[%1],%2;" : "=r"(old) : "l"(addr),"r"(static_cast<unsigned int>(increment)) : "memory");
++  return static_cast<unsigned long long>(old);
++#else
++  return atom_add_release_gpu_u64(addr,increment);
++#endif
++}
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,16 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _local_counter_bits():
++    raw=os.environ.get("MPK_LOCAL_COUNTER_BITS","64")
++    if raw not in ("32","64"):raise ValueError("Invalid local_counter_bits")
++    bits=int(raw)
++    if bits==32:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo":raise ValueError("local_counter_bits requires zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll() or _skip_ready_sleep() or _stable_root_assignment() or _zero_static_entry():raise ValueError("local_counter_bits cannot mix with other runtime experiments")
++    return bits
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -368,6 +378,8 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++  PyObject *local_word_proof=Py_BuildValue("(iKKK)",static_cast<int>(mpk_local_counter::bits),host_local_counter_events,host_local_counter_epochs,host_local_counter_count_bound);
++  PyDict_SetItemString(result,"compiled_local_counter_width",local_word_proof);Py_DECREF(local_word_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -570,6 +582,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_LOCAL_COUNTER_BITS="+str(_local_counter_bits()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1017,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "local_counter_bits": _local_counter_bits(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1057,7 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("local_counter_bits",64)!=_local_counter_bits():errors.append("local_counter_bits: incompatible concurrent counter access width")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():
+--- a/include/mirage/persistent_kernel/local_counter_width.h
++++ b/include/mirage/persistent_kernel/local_counter_width.h
+@@ -0,0 +1,29 @@
++#pragma once
++#include <cstdint>
++#ifndef MPK_LOCAL_COUNTER_BITS
++#define MPK_LOCAL_COUNTER_BITS 64
++#endif
++#if MPK_LOCAL_COUNTER_BITS!=32 && MPK_LOCAL_COUNTER_BITS!=64
++#error "Local event counter instructions must be32or64bits"
++#endif
++#if defined(__BYTE_ORDER__) && __BYTE_ORDER__!=__ORDER_LITTLE_ENDIAN__
++#error "Low-word counter prototype requires little-endian host export"
++#endif
++#ifdef __CUDACC__
++#define MPK_LOCAL_COUNTER_INLINE __host__ __device__ __forceinline__
++#else
++#define MPK_LOCAL_COUNTER_INLINE inline
++#endif
++namespace mpk_local_counter {
++#if MPK_LOCAL_COUNTER_BITS==32
++using Word=unsigned int;
++#else
++using Word=unsigned long long;
++#endif
++constexpr unsigned bits=sizeof(Word)*8;
++static_assert(bits==MPK_LOCAL_COUNTER_BITS,"Actual counter word width mismatch");
++MPK_LOCAL_COUNTER_INLINE constexpr bool fits32(std::uint64_t triggers,std::uint64_t epochs) {
++ return epochs!=0 && triggers<=0xffffffffull/epochs;
++}
++}
++#undef MPK_LOCAL_COUNTER_INLINE

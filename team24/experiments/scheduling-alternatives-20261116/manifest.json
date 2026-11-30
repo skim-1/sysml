@@ -1,0 +1,26 @@
+{
+  "status": "completed comparisons; negative bitmap result; small resource changes",
+  "pilot_job": 61437056,
+  "pilot_job_status": "benchmark and repeat phases completed; profiling driver later failed",
+  "complete_diagnostic_job": 61438150,
+  "complete_diagnostic_status": "COMPLETED exit 0",
+  "listed_alternative_implemented": [
+    "producer-published LOCAL event-readiness bitmap"
+  ],
+  "static_precursor_experiments": [
+    "scheduler-block count sweep",
+    "static 100-worker/8-scheduler redistribution"
+  ],
+  "not_implemented": [
+    "cross-worker work stealing",
+    "new hierarchical cross-GPU scheduler",
+    "dynamic SM role switching"
+  ],
+  "raw_trace_files_bundled": false,
+  "raw_trace_files": 32,
+  "raw_trace_location": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduling-alternatives-20261116-01/profiled-complete",
+  "raw_trace_checksums": "raw-trace-sha256.txt",
+  "generated_token_validation": "passed all reported measured trials and ranks",
+  "full_numerical_validation": false,
+  "assigned_profiler_library_modified": false
+}

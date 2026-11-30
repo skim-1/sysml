@@ -1,0 +1,33 @@
+{
+  "selected": "compile-warp32",
+  "candidates": [
+    {
+      "candidate": "compile-warp32",
+      "process_medians_ms": [
+        154.6352310180664,
+        153.63414764404297,
+        153.4673309326172
+      ],
+      "mean_process_median_ms": 153.91223653157553
+    },
+    {
+      "candidate": "compile-warp128",
+      "process_medians_ms": [
+        154.72913360595703,
+        154.972900390625,
+        154.7975845336914
+      ],
+      "mean_process_median_ms": 154.8332061767578
+    },
+    {
+      "candidate": "compile-serial32",
+      "process_medians_ms": [
+        155.1436767578125,
+        159.72534942626953,
+        155.81961822509766
+      ],
+      "mean_process_median_ms": 156.8962148030599
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

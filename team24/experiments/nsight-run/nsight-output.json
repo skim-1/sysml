@@ -1,0 +1,13 @@
+{
+  "token_ids": [
+    151667,
+    198,
+    32313
+  ],
+  "text": "system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.\nuser\nWhat is 2+2?\nassistant\n<think>\nOkay",
+  "latency_ms_per_token": 2.517695109049479,
+  "gpu_elapsed_ms": 98.19010925292969,
+  "prompt_length": 36,
+  "generate_length": 3,
+  "mode": "mpk"
+}

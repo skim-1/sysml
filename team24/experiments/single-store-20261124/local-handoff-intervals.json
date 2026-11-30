@@ -1,0 +1,164 @@
+{
+  "ranks": [
+    {
+      "rank": 0,
+      "group": "eligible_single_producer",
+      "matched_consumer_intervals": 44332,
+      "reference_us_p50_p95_p99_max": [
+        1.6,
+        1.92,
+        2.08,
+        2.624
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.888,
+        2.24,
+        2.432,
+        3.04
+      ],
+      "reference_mean_us": 1.6322923396192366,
+      "candidate_mean_us": 1.8998256789677888
+    },
+    {
+      "rank": 0,
+      "group": "other_local_dependencies",
+      "matched_consumer_intervals": 162399,
+      "reference_us_p50_p95_p99_max": [
+        1.6,
+        1.952,
+        2.144,
+        3.424
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.792,
+        2.112,
+        2.304,
+        3.808
+      ],
+      "reference_mean_us": 1.6418524744610494,
+      "candidate_mean_us": 1.8098379423518616
+    },
+    {
+      "rank": 1,
+      "group": "eligible_single_producer",
+      "matched_consumer_intervals": 44238,
+      "reference_us_p50_p95_p99_max": [
+        1.632,
+        1.92,
+        2.08,
+        2.56
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.888,
+        2.272,
+        2.496,
+        3.584
+      ],
+      "reference_mean_us": 1.6364761517247615,
+      "candidate_mean_us": 1.9250085446900855
+    },
+    {
+      "rank": 1,
+      "group": "other_local_dependencies",
+      "matched_consumer_intervals": 162003,
+      "reference_us_p50_p95_p99_max": [
+        1.6,
+        1.952,
+        2.144,
+        3.424
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.792,
+        2.144,
+        2.304,
+        3.712
+      ],
+      "reference_mean_us": 1.6415172558532864,
+      "candidate_mean_us": 1.829859447047277
+    },
+    {
+      "rank": 2,
+      "group": "eligible_single_producer",
+      "matched_consumer_intervals": 44269,
+      "reference_us_p50_p95_p99_max": [
+        1.632,
+        1.952,
+        2.144,
+        2.88
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.856,
+        2.208,
+        2.432,
+        2.976
+      ],
+      "reference_mean_us": 1.6458397524226884,
+      "candidate_mean_us": 1.8883693781201296
+    },
+    {
+      "rank": 2,
+      "group": "other_local_dependencies",
+      "matched_consumer_intervals": 162177,
+      "reference_us_p50_p95_p99_max": [
+        1.6,
+        1.952,
+        2.176,
+        4.224
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.792,
+        2.144,
+        2.368,
+        3.808
+      ],
+      "reference_mean_us": 1.6405244146827231,
+      "candidate_mean_us": 1.8262079579718458
+    },
+    {
+      "rank": 3,
+      "group": "eligible_single_producer",
+      "matched_consumer_intervals": 44252,
+      "reference_us_p50_p95_p99_max": [
+        1.6,
+        1.92,
+        2.08,
+        2.592
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.888,
+        2.272,
+        2.496,
+        3.456
+      ],
+      "reference_mean_us": 1.630163246858899,
+      "candidate_mean_us": 1.9144890174455393
+    },
+    {
+      "rank": 3,
+      "group": "other_local_dependencies",
+      "matched_consumer_intervals": 162993,
+      "reference_us_p50_p95_p99_max": [
+        1.6,
+        1.952,
+        2.112,
+        3.392
+      ],
+      "candidate_us_p50_p95_p99_max": [
+        1.792,
+        2.112,
+        2.336,
+        3.392
+      ],
+      "reference_mean_us": 1.6384790021657372,
+      "candidate_mean_us": 1.8286382359978648
+    }
+  ],
+  "definition": "Latest required producer signaling-start to consumer poll-end, matched same task/pass consumers already polling at that start in both separate captures.",
+  "limits": [
+    "Includes signaling issue/visibility, polling detection, timer/runtime overhead; not pure scheduler or detection latency.",
+    "No store-end timestamp is used as a visibility bound.",
+    "Necessary producer computation before signaling is excluded; this is not an idle-time breakdown.",
+    "One instrumented capture per arm; these events are not independent process trials and provide no speedup confidence interval.",
+    "Conditional matched subset; omitted remote/control/reduction dependencies can matter elsewhere."
+  ]
+}

@@ -1,0 +1,873 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -968,12 +968,19 @@
+   // worker_queues: 2 * 8 = 16 B
+   // remaining: 3016 B
+ 
++  constexpr int POLICY_SHARED_BYTES = MPK_QUEUE_POLICY == 0 ? 0 : 16;
+   constexpr int TASK_DESCS_BUFFER_LENGTH = std::min(
+-      (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56) /
++      (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56 -
++       POLICY_SHARED_BYTES) /
+           (int)(sizeof(TaskDesc) + sizeof(TaskId)),
+       16);
+   __shared__ TaskDesc task_descs[TASK_DESCS_BUFFER_LENGTH];
+   __shared__ TaskId task_ids[TASK_DESCS_BUFFER_LENGTH];
++#if MPK_QUEUE_POLICY != 0
++  static_assert(TASK_DESCS_BUFFER_LENGTH > 0 && TASK_DESCS_BUFFER_LENGTH <= 16);
++  __shared__ uint32_t pending_mask, ready_mask;
++  __shared__ int selected_slot;
++#endif
+   __shared__ TaskId *worker_queues[2];
+   __shared__ int worker_queue_ids[2];
+   __shared__ size_t next_task_pos[2];
+@@ -1010,13 +1017,21 @@
+     // num_loaded_tasks = 0;
+   }
+ 
++#if MPK_QUEUE_POLICY != 0
++  if (threadIdx.x == 0) { pending_mask = 0; ready_mask = 0; }
++  __syncthreads();
++#endif
+   int queue_pos = 0, queue_len = 0;
+ #ifdef MPK_ENABLE_PROFILING
+   size_t task_counter = 0;
+ #endif
+   while (true) {
+     // fetch next task from a task queue if task_descs is empty
++#if MPK_QUEUE_POLICY != 0
++    if (pending_mask == 0) {
++#else
+     if (queue_pos == queue_len) {
++#endif
+       SM_W_START(1); // queue wait and descriptor loading
+       int queue_idx = 0;
+       if (threadIdx.x == 0) {
+@@ -1087,8 +1102,70 @@
+       __syncthreads();
+       queue_pos = 0;
+       queue_len = num_loaded_tasks;
++#if MPK_QUEUE_POLICY != 0
++      if (threadIdx.x == 0) {
++        pending_mask = (uint32_t(1) << queue_len) - 1;
++        ready_mask = 0;
++      }
++      __syncthreads();
++#endif
+       SM_W_END(1);
+     }
++#if MPK_QUEUE_POLICY != 0
++    // Bitmap is private to this worker and buffer epoch. It caches readiness;
++    // blocked slots still need counter checks. No cross-worker ownership change.
++    SM_W_START(7);
++    if (threadIdx.x == 0) {
++      uint32_t eligible = mirage::queue_policy::eligible_mask(
++          pending_mask, task_ids, task_descs, queue_len);
++      int priorities[TASK_DESCS_BUFFER_LENGTH] = {};
++      for (int i = 0; i < queue_len; ++i) {
++#if MPK_QUEUE_POLICY == 2
++        if (eligible & (uint32_t(1) << i))
++          priorities[i] = config.task_priorities[
++              get_task_position_index(task_ids[i])];
++#endif
++      }
++      // Refresh ALL unknown eligible slots before choosing: a newly ready
++      // higher-priority task must not be hidden by an already-ready bit.
++      do {
++        uint32_t unknown = eligible & ~ready_mask;
++        while (unknown) {
++          int i = mirage::queue_policy::first_slot(unknown);
++          uint32_t bit = uint32_t(1) << i;
++          unknown &= ~bit;
++          EventId event = task_descs[i].dependent_event;
++          bool ready = event == EVENT_INVALID_ID;
++          if (!ready) {
++            assert(get_event_gpu_id(event) == config.my_gpu_id);
++            size_t e = get_event_position_index(event);
++            EventCounter needed = static_cast<EventCounter>(
++                config.all_event_num_triggers[e]) *
++                get_task_iteration_num(task_ids[i]);
++            if (is_nvshmem_event(event)) {
++#if defined(USE_NVSHMEM)
++              // Fetch only decides eligibility. The existing wait below is
++              // retained to establish NVSHMEM data visibility before compute.
++              ready = nvshmem_signal_fetch(reinterpret_cast<uint64_t *>(
++                  &config.all_event_counters[e])) == needed;
++#else
++              assert(false && "remote dependency requires NVSHMEM");
++#endif
++            } else {
++              ready = ld_acquire_sys_u64(&config.all_event_counters[e]) >= needed;
++            }
++          }
++          if (ready) ready_mask |= bit;
++        }
++        selected_slot = mirage::queue_policy::choose_slot(
++            ready_mask & eligible, priorities);
++        if (selected_slot < 0) __nanosleep(10);
++      } while (selected_slot < 0);
++    }
++    __syncthreads();
++    queue_pos = selected_slot;
++    SM_W_END(7);
++#endif
+     TaskDesc *task_desc = task_descs + queue_pos;
+ #ifdef MPK_ENABLE_PROFILING
+     if (task_desc->task_type != TASK_TERMINATE) {
+@@ -1289,7 +1366,15 @@
+       }
+     }
+     SM_W_END(3);
++#if MPK_QUEUE_POLICY != 0
++    if (threadIdx.x == 0) {
++      pending_mask &= ~(uint32_t(1) << queue_pos);
++      ready_mask &= pending_mask;
++    }
++    __syncthreads();
++#else
+     queue_pos += 1;
++#endif
+   }
+ }
+ 
+@@ -1857,6 +1942,34 @@
+   std::vector<TaskId> first_tasks;
+   _init_persistent_kernel(
+       all_fulltasks, all_events, first_tasks, npes, mype, global_model_tensors);
++#if MPK_QUEUE_POLICY == 2
++  std::vector<mirage::queue_policy::Dependency> priority_deps;
++  priority_deps.reserve(all_fulltasks.size());
++  auto local_event_index = [&](EventId event) -> int {
++    if (event == EVENT_INVALID_ID || (event & EVENT_NVSHMEM_TAG) != 0 ||
++        ((event >> 32) & 0xffff) != static_cast<size_t>(mype)) return -1;
++    size_t index = event & 0xffffffff;
++    if (index >= all_events.size())
++      throw std::invalid_argument("priority event index outside runtime graph");
++    // Graph-launch/end/termination events connect iterations, not the local DAG.
++    if (all_events[index].event_type != EVENT_EMPTY) return -1;
++    return static_cast<int>(index);
++  };
++  for (auto const &task : all_fulltasks) {
++    if (static_cast<int>(task.task_type) < 100) {
++      priority_deps.push_back({-1, -1});
++    } else {
++      priority_deps.push_back({local_event_index(task.dependent_event),
++                               local_event_index(task.trigger_event)});
++    }
++  }
++  auto priorities = mirage::queue_policy::downstream_priorities(
++      priority_deps, static_cast<int>(all_events.size()));
++  global_runtime_config.task_priorities =
++      gpu_malloc<int>(priorities.size() * sizeof(int));
++  cudaMemcpy(global_runtime_config.task_priorities, priorities.data(),
++             priorities.size() * sizeof(int), cudaMemcpyHostToDevice);
++#endif
+   std::vector<TaskDesc> all_tasks;
+   for (auto const &ft : all_fulltasks) {
+     TaskDesc task_desc(ft);
+@@ -2118,6 +2231,9 @@
+   gpu_free(global_runtime_config.all_event_counters);
+   gpu_free(global_runtime_config.all_event_num_triggers);
+   gpu_free(global_runtime_config.all_tasks);
++#if MPK_QUEUE_POLICY == 2
++  gpu_free(global_runtime_config.task_priorities);
++#endif
+   gpu_free(global_runtime_config.all_events);
+ #if defined(MODE_OFFLINE) || defined(MODE_ONLINE) || defined(MODE_ONLINE_PINNED)
+ #if !defined(MODE_ONLINE_PINNED)
+--- a/include/mirage/persistent_kernel/runtime_header.h
++++ b/include/mirage/persistent_kernel/runtime_header.h
+@@ -17,6 +17,7 @@
+ 
+ #include "mirage/config.h"
+ #include <cuda_runtime.h>
++#include "queue_policy.h"
+ 
+ #ifdef USE_NVSHMEM
+ #include <nvshmem.h>
+@@ -406,6 +407,9 @@
+   EventCounter *all_event_counters;
+   int *all_event_num_triggers;
+   TaskDesc *all_tasks;
++#if MPK_QUEUE_POLICY == 2
++  int *task_priorities;
++#endif
+   EventDesc *all_events;
+   TaskId **worker_queues;
+   EventId **sched_queues;
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -267,6 +267,10 @@
+     use_cutlass_kernel=True,
+     test_mode=False,
+ ):
++    queue_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
++    policy_codes = {"fifo": 0, "ready": 1, "ready_priority": 2}
++    if queue_policy not in policy_codes:
++        raise ValueError(f"Invalid MPK_QUEUE_POLICY: {queue_policy}")
+     max_worker_per_scheduler = 128
+     if num_workers != None and num_local_schedulers != None and num_remote_schedulers != None:
+         min_schedulers = 0
+@@ -287,6 +291,7 @@
+         # "per-thread",
+         file_name,
+         "-O3",
++        f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         # Use following flags when debugging
+         # "-O0",
+         # "-g",
+@@ -693,6 +698,7 @@
+         """Save kernel config for validation when loading."""
+         metadata = {
+             "mode": self.mode,
++            "queue_policy": os.environ.get("MPK_QUEUE_POLICY", "fifo"),
+             "max_seq_length": self.max_seq_length,
+             "max_num_batched_requests": self.max_num_batched_requests,
+             "max_num_batched_tokens": self.max_num_batched_tokens,
+@@ -713,6 +719,10 @@
+             saved = json.load(f)
+         
+         errors = []
++        # Metadata predating this experiment describes the FIFO baseline.
++        current_policy = os.environ.get("MPK_QUEUE_POLICY", "fifo")
++        if saved.get("queue_policy", "fifo") != current_policy:
++            errors.append("queue_policy: compiled kernel does not match requested policy")
+         checks = [
+             ("mode", self.mode),
+             ("max_seq_length", self.max_seq_length),
+--- a/demo/qwen3/demo.py
++++ b/demo/qwen3/demo.py
+@@ -163,7 +163,11 @@
+     parser.add_argument("--assigned-save-all-trials", action="store_true")
+     parser.add_argument("--benchmark-warmup", type=int, default=0)
+     parser.add_argument("--benchmark-repeats", type=int, default=1)
++    parser.add_argument("--queue-policy", choices=["fifo", "ready", "ready_priority"],
++                        default=os.environ.get("MPK_QUEUE_POLICY", "fifo"),
++                        help="Experimental worker-local buffered scheduling policy")
+     args = parser.parse_args()
++    os.environ["MPK_QUEUE_POLICY"] = args.queue_policy
+     if args.assigned_sm_profiler and (args.profiling or not args.use_mirage):
+         parser.error("Assigned profiler requires --use-mirage and excludes --profiling")
+     if args.benchmark_warmup < 0 or args.benchmark_repeats < 1:
+@@ -203,6 +207,7 @@
+     if rank != 0:
+         print = lambda *_, **__: None
+ 
++    print(f"MPK queue policy: {args.queue_policy}")
+     print("Input arguments:", args)
+     print(f"world_size({world_size}) rank({rank})")
+     model_name = args.model
+@@ -1074,6 +1079,7 @@
+                 "prompt_length": prompt_len,
+                 "generate_length": tokens_generated,
+                 "mode": "mpk",
++                "queue_policy": args.queue_policy,
+                 "benchmark_trials": benchmark_trials,
+                 "timing_scope": "prefill plus decode; resets excluded",
+             }
+--- a/demo/qwen3/assigned_sm_adapter.py
++++ b/demo/qwen3/assigned_sm_adapter.py
+@@ -12,7 +12,8 @@
+     scheduler=SmProfiler(scheduler_blocks + (workers if combined else 0),4,32768)
+     scheduler._team24_block_offset = workers if combined else 0
+     for profile in [worker,scheduler]:
+-        for k,v in NAMES.items():profile.register_event(k,v)
++        for k,v in NAMES.items():
++            profile.register_event(k, 'worker_ready_bitmap_selection' if profile is worker and k == 7 else v)
+     pointers=torch.tensor([worker.get_buffer_ptr(),scheduler.get_buffer_ptr()],dtype=torch.uint64,device='cuda')
+     return worker,scheduler,pointers
+ 
+@@ -47,7 +48,7 @@
+         for e in events:
+             if e.st_timestamp_ns<=0 or (e.event_type==0 and e.en_timestamp_ns<e.st_timestamp_ns):
+                 raise RuntimeError(f'invalid event: {role} {e}')
+-            records.append({'actor':role,'sm_id':e.sm_id,'block_id':e.block_id-getattr(profile, '_team24_block_offset', 0),'warp_group':e.group_idx,'event_id':e.event_id,'event_no':e.event_no,'name':NAMES[e.event_no],'event_type':e.event_type,'start_ns':e.st_timestamp_ns,'end_ns':e.en_timestamp_ns if e.event_type==0 else e.st_timestamp_ns,'duration_ns':e.en_timestamp_ns-e.st_timestamp_ns if e.event_type==0 else 0})
++            records.append({'actor':role,'sm_id':e.sm_id,'block_id':e.block_id-getattr(profile, '_team24_block_offset', 0),'warp_group':e.group_idx,'event_id':e.event_id,'event_no':e.event_no,'name':profile.event_names[e.event_no],'event_type':e.event_type,'start_ns':e.st_timestamp_ns,'end_ns':e.en_timestamp_ns if e.event_type==0 else e.st_timestamp_ns,'duration_ns':e.en_timestamp_ns-e.st_timestamp_ns if e.event_type==0 else 0})
+     records.sort(key=lambda r:r['start_ns'])
+     with open(stem+'.csv','w',newline='') as f:
+         w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
+--- /dev/null
++++ b/include/mirage/persistent_kernel/queue_policy.h
+@@ -0,0 +1,106 @@
++#pragma once
++
++// Experimental worker-local policies. FIFO compiles out the experimental path.
++#ifndef MPK_QUEUE_POLICY
++#define MPK_QUEUE_POLICY 0
++#endif
++#if MPK_QUEUE_POLICY < 0 || MPK_QUEUE_POLICY > 2
++#error "MPK_QUEUE_POLICY must be 0 (fifo), 1 (ready), or 2 (ready_priority)"
++#endif
++
++#include <algorithm>
++#include <cstdint>
++#include <stdexcept>
++#include <vector>
++
++#ifdef __CUDACC__
++#define MPK_POLICY_HD __host__ __device__
++#else
++#define MPK_POLICY_HD
++#endif
++
++namespace mirage {
++namespace queue_policy {
++
++MPK_POLICY_HD inline int first_slot(uint32_t mask) {
++  for (int i = 0; i < 32; ++i) {
++    if (mask & (uint32_t(1) << i)) return i;
++  }
++  return -1;
++}
++
++// Never overtake a control task or cross an iteration boundary. Task IDs use
++// the runtime's upper-32-bit iteration encoding. Ties retain queue order.
++template <typename Id, typename Desc>
++MPK_POLICY_HD uint32_t eligible_mask(uint32_t pending, Id const *ids,
++                                    Desc const *descs, int size) {
++  int first = first_slot(pending);
++  if (first < 0) return 0;
++  if (static_cast<int>(descs[first].task_type) < 100)
++    return uint32_t(1) << first;
++  uint32_t result = 0;
++  auto iteration = ids[first] >> 32;
++  for (int i = first; i < size; ++i) {
++    if (ids[i] >> 32 != iteration ||
++        static_cast<int>(descs[i].task_type) < 100) break;
++    if (pending & (uint32_t(1) << i)) result |= uint32_t(1) << i;
++  }
++  return result;
++}
++
++MPK_POLICY_HD inline int choose_slot(uint32_t ready, int const *priorities) {
++  int best = -1;
++  for (int i = 0; i < 32; ++i) {
++    if ((ready & (uint32_t(1) << i)) &&
++        (best < 0 || priorities[i] > priorities[best])) best = i;
++  }
++  return best;
++}
++
++struct Dependency {
++  int wait_event;
++  int signal_event;
++};
++
++// Longest remaining LOCAL dependency chain, in tasks, not estimated time.
++// Represent events as nodes to avoid expanding all producer/consumer pairs.
++// Remote edges and graph-control edges are omitted by the caller.
++inline std::vector<int> downstream_priorities(
++    std::vector<Dependency> const &tasks, int num_events) {
++  if (num_events < 0) throw std::invalid_argument("negative event count");
++  int n = static_cast<int>(tasks.size());
++  int total = n + num_events;
++  std::vector<std::vector<int>> edges(total);
++  std::vector<int> indegree(total, 0), order, rank(total, 0);
++  auto add = [&](int from, int to) {
++    edges[from].push_back(to);
++    ++indegree[to];
++  };
++  for (int i = 0; i < n; ++i) {
++    auto d = tasks[i];
++    if (d.wait_event < -1 || d.wait_event >= num_events ||
++        d.signal_event < -1 || d.signal_event >= num_events)
++      throw std::invalid_argument("event index outside graph");
++    if (d.wait_event >= 0) add(n + d.wait_event, i);
++    if (d.signal_event >= 0) add(i, n + d.signal_event);
++  }
++  for (int i = 0; i < total; ++i)
++    if (indegree[i] == 0) order.push_back(i);
++  for (size_t k = 0; k < order.size(); ++k)
++    for (int next : edges[order[k]])
++      if (--indegree[next] == 0) order.push_back(next);
++  if (static_cast<int>(order.size()) != total)
++    throw std::invalid_argument("cycle in local task dependency graph");
++  for (auto it = order.rbegin(); it != order.rend(); ++it) {
++    int node = *it;
++    int tail = 0;
++    for (int next : edges[node]) tail = std::max(tail, rank[next]);
++    rank[node] = tail + (node < n ? 1 : 0);
++  }
++  rank.resize(n);
++  return rank;
++}
++
++} // namespace queue_policy
++} // namespace mirage
++#undef MPK_POLICY_HD
+--- /dev/null
++++ b/tests/queue_policy_test.cc
+@@ -0,0 +1,77 @@
++#include "mirage/persistent_kernel/queue_policy.h"
++#include <cassert>
++#include <iostream>
++#include <random>
++
++using namespace mirage::queue_policy;
++struct Desc { int task_type; };
++
++int main(int argc, char **) {
++  if (argc > 1) {
++    int n, events;
++    std::cin >> n >> events;
++    std::vector<Dependency> deps(n);
++    for (auto &d : deps) std::cin >> d.wait_event >> d.signal_event;
++    auto priorities = downstream_priorities(deps, events);
++    for (int p : priorities) std::cout << p << '\n';
++    return 0;
++  }
++  int priority[32] = {};
++  priority[0] = 1; priority[1] = 5; priority[2] = 3;
++  assert(choose_slot(0, priority) == -1);
++  assert(choose_slot(7, priority) == 1);
++  // A blocked high-priority task cannot win; ties retain queue order.
++  assert(choose_slot(5, priority) == 2);
++  priority[0] = 3;
++  assert(choose_slot(5, priority) == 0);
++
++  uint64_t ids[] = {1ull << 32, (1ull << 32) + 1,
++                    (1ull << 32) + 2, 2ull << 32};
++  Desc descs[] = {{101}, {120}, {10}, {101}};
++  assert(eligible_mask(15, ids, descs, 4) == 3); // stop at BEGIN
++  assert(eligible_mask(12, ids, descs, 4) == 4); // BEGIN runs alone
++  descs[2].task_type = 120;
++  assert(eligible_mask(15, ids, descs, 4) == 7); // stop at next iteration
++  descs[1].task_type = 0;
++  assert(eligible_mask(15, ids, descs, 4) == 1); // cannot pass termination
++  assert(eligible_mask(14, ids, descs, 4) == 2);
++  assert(eligible_mask(0, ids, descs, 4) == 0);
++
++  // Fan-in/fan-out: A,B -> event0 -> C -> event1 -> D,E.
++  auto rank = downstream_priorities({{-1,0}, {-1,0}, {0,1},
++                                     {1,-1}, {1,-1}}, 2);
++  assert((rank == std::vector<int>{3,3,2,1,1}));
++  bool rejected = false;
++  try { downstream_priorities({{0,0}}, 1); }
++  catch (std::invalid_argument const &) { rejected = true; }
++  assert(rejected);
++
++  // Thousands of randomized, repeatedly refreshed bitmap selections. Check
++  // blocked tasks never execute and every slot is retained until ready.
++  std::mt19937 rng(24);
++  for (int trial = 0; trial < 5000; ++trial) {
++    int n = 1 + rng() % 16;
++    uint32_t pending = (1u << n) - 1, cached = 0, executed = 0;
++    int ready_at[16];
++    for (int i = 0; i < n; ++i) {
++      priority[i] = rng() % 20;
++      ready_at[i] = rng() % 20;
++    }
++    for (int time = 0; pending; ++time) {
++      assert(time < 100);
++      for (int i = 0; i < n; ++i)
++        if ((pending & (1u << i)) && time >= ready_at[i]) cached |= 1u << i;
++      int slot = choose_slot(cached & pending, priority);
++      if (slot < 0) continue;
++      assert(time >= ready_at[slot]);
++      assert(!(executed & (1u << slot)));
++      for (int i = 0; i < n; ++i)
++        if (cached & pending & (1u << i)) assert(priority[slot] >= priority[i]);
++      executed |= 1u << slot;
++      pending &= ~(1u << slot);
++      cached &= pending;
++    }
++    assert(executed == (1u << n) - 1);
++  }
++  std::cout << "PASS: selection, fences, graph priorities, 5000 bitmap trials\n";
++}
+--- /dev/null
++++ b/tests/check_queue_policy.py
+@@ -0,0 +1,184 @@
++"""CPU validation; does not import CUDA/Mirage or claim GPU correctness."""
++import argparse
++import ast
++import collections
++import inspect
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import tempfile
++import types
++from unittest.mock import patch
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--graphs", type=Path)
++    parser.add_argument("--report", type=Path)
++    args = parser.parse_args()
++    root = Path(__file__).resolve().parents[1]
++    compiler = shutil.which("clang++") or shutil.which("g++")
++    if not compiler:
++        raise RuntimeError("A C++17 compiler is required")
++    report = {"gpu_validated": False, "graphs": []}
++    with tempfile.TemporaryDirectory(prefix="mpk-queue-test-") as tmp:
++        exe = str(Path(tmp) / "test")
++        subprocess.run([compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror",
++                        "-fsanitize=undefined", "-I", str(root / "include"),
++                        str(root / "tests/queue_policy_test.cc"), "-o", exe], check=True)
++        subprocess.run([exe], check=True)
++        if args.graphs:
++            for path in sorted(args.graphs.glob("*-task_graph_*.json")):
++                graph = json.loads(path.read_text())
++                tasks, events = graph["all_tasks"], graph["all_events"]
++                rank = int(re.search(r"task_graph_(\d+)", path.name)[1])
++
++                def local_event(event):
++                    if event == 0x7ffffffffffffffe or event & 0x1e00000000000000:
++                        return -1
++                    if (event >> 32) & 0xffff != rank:
++                        return -1
++                    index = event & 0xffffffff
++                    assert index < len(events)
++                    return index if events[index]["event_type"] == 900 else -1
++
++                deps = [(local_event(t["dependent_event"]), local_event(t["trigger_event"]))
++                        if t["task_type"] >= 100 else (-1, -1) for t in tasks]
++                payload = f"{len(tasks)} {len(events)}\n" + "".join(
++                    f"{a} {b}\n" for a, b in deps)
++                result = subprocess.run([exe, "graph"], input=payload, text=True,
++                                        capture_output=True, check=True)
++                priorities = [int(x) for x in result.stdout.split()]
++                # Independent event-node topological implementation.
++                n = len(tasks)
++                edges = [[] for _ in range(n + len(events))]
++                degree = [0] * len(edges)
++                for i, (wait, signal) in enumerate(deps):
++                    for a, b in ([(n + wait, i)] if wait >= 0 else []) + (
++                            [(i, n + signal)] if signal >= 0 else []):
++                        edges[a].append(b)
++                        degree[b] += 1
++                queue = collections.deque(i for i, d in enumerate(degree) if d == 0)
++                order = []
++                while queue:
++                    i = queue.popleft()
++                    order.append(i)
++                    for j in edges[i]:
++                        degree[j] -= 1
++                        if degree[j] == 0:
++                            queue.append(j)
++                assert len(order) == len(edges), f"cycle: {path}"
++                expected = [0] * len(edges)
++                for i in reversed(order):
++                    expected[i] = int(i < n) + max((expected[j] for j in edges[i]), default=0)
++                assert priorities == expected[:n], path
++                row = {"file": path.name, "tasks": n, "events": len(events),
++                       "max_local_priority": max(priorities)}
++                report["graphs"].append(row)
++                print("PASS:", row)
++
++    # Exercise actual compile-command and metadata functions without importing
++    # Torch/CUDA. Preserve and restore the caller's policy environment.
++    source = root / "python/mirage/mpk/persistent_kernel.py"
++    tree = ast.parse(source.read_text())
++    compile_fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
++                      and n.name == "get_compile_command")
++    namespace = {"os": os, "_detect_cxx_standard": lambda: "-std=c++17",
++                 "_spec_decode_enabled": lambda _: False}
++    exec(compile(ast.Module(body=[compile_fn], type_ignores=[]), str(source), "exec"), namespace)
++    class Fake:
++        mode = "offline"
++        max_num_batched_requests = max_num_batched_tokens = max_tokens_per_request = 1
++        max_num_pages = page_size = max_seq_length = 16
++        kv_groups = [object()]
++        meta_tensors = {}
++    fake = Fake()
++    fn = namespace["get_compile_command"]
++    kwargs = {name: "/unused" for name in inspect.signature(fn).parameters}
++    kwargs.update(mpk=fake, target_cc=80, profiling=False, use_nvshmem=False,
++                  num_workers=96, num_local_schedulers=48, num_remote_schedulers=0,
++                  use_cutlass_kernel=True, test_mode=False)
++    previous = os.environ.get("MPK_QUEUE_POLICY")
++    try:
++        for policy, code in (("fifo", 0), ("ready", 1), ("ready_priority", 2)):
++            os.environ["MPK_QUEUE_POLICY"] = policy
++            cmd = fn(**kwargs)
++            assert f"-DMPK_QUEUE_POLICY={code}" in cmd
++        os.environ["MPK_QUEUE_POLICY"] = "invalid"
++        try:
++            fn(**kwargs)
++            raise AssertionError("invalid policy was accepted")
++        except ValueError:
++            pass
++    finally:
++        if previous is None:
++            os.environ.pop("MPK_QUEUE_POLICY", None)
++        else:
++            os.environ["MPK_QUEUE_POLICY"] = previous
++    report["compile_flag_checks"] = "passed"
++    print("PASS: all policy compile flags and invalid-policy rejection")
++
++    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef)
++               and any(isinstance(f, ast.FunctionDef) and f.name == "_save_kernel_metadata"
++                       for f in n.body))
++    methods = [f for f in cls.body if isinstance(f, ast.FunctionDef)
++               and f.name in ("_save_kernel_metadata", "_validate_kernel_compatibility")]
++    metadata_ns = {"os": os, "json": json}
++    exec(compile(ast.Module(body=methods, type_ignores=[]), str(source), "exec"), metadata_ns)
++    fake.world_size = 1
++    fake.mpi_rank = 0
++    fake.target_cc = 80
++    fake._model_tensors = {}
++    previous = os.environ.get("MPK_QUEUE_POLICY")
++    try:
++        with tempfile.TemporaryDirectory() as tmp:
++            path = str(Path(tmp) / "metadata.json")
++            os.environ["MPK_QUEUE_POLICY"] = "fifo"
++            metadata_ns["_save_kernel_metadata"](fake, path)
++            metadata_ns["_validate_kernel_compatibility"](fake, path)
++            saved = json.loads(Path(path).read_text())
++            saved.pop("queue_policy")
++            Path(path).write_text(json.dumps(saved))
++            metadata_ns["_validate_kernel_compatibility"](fake, path)
++            os.environ["MPK_QUEUE_POLICY"] = "ready_priority"
++            try:
++                metadata_ns["_validate_kernel_compatibility"](fake, path)
++                raise AssertionError("FIFO kernel accepted for ready_priority")
++            except ValueError as exc:
++                assert "queue_policy" in str(exc)
++    finally:
++        if previous is None:
++            os.environ.pop("MPK_QUEUE_POLICY", None)
++        else:
++            os.environ["MPK_QUEUE_POLICY"] = previous
++    report["metadata_policy_checks"] = "passed"
++    print("PASS: metadata rejects mismatched policies; old FIFO metadata accepted")
++
++    class MockProfiler:
++        def __init__(self, *args):
++            self.event_names = {}
++        def register_event(self, index, name):
++            assert 0 <= index < 32, "assigned profiler supports only IDs 0..31"
++            self.event_names[index] = name
++        def get_buffer_ptr(self):
++            return 0
++    mock_torch = types.SimpleNamespace(tensor=lambda *a, **k: None, uint64=object())
++    mock_profiler = types.SimpleNamespace(SmProfiler=MockProfiler)
++    adapter = root / "demo/qwen3/assigned_sm_adapter.py"
++    adapter_ns = {}
++    with patch.dict("sys.modules", {"torch": mock_torch, "sm_profiler": mock_profiler}):
++        exec(compile(adapter.read_text(), str(adapter), "exec"), adapter_ns)
++        worker, scheduler, _ = adapter_ns["create_profiles"](96, 12, combined=True)
++        assert worker.event_names[7] == "worker_ready_bitmap_selection"
++        assert scheduler.event_names[7] == "scheduler_prepare_batch"
++    report["assigned_profiler_registration"] = "passed"
++    print("PASS: profiler IDs within bounds and actor-specific selection label")
++    if args.report:
++        args.report.write_text(json.dumps(report, indent=2) + "\n")
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/tests/run_queue_policy_smoke.sh
+@@ -0,0 +1,51 @@
++#!/usr/bin/env bash
++# Run only inside an allocated Perlmutter GPU node with the MPK environment active.
++set -euo pipefail
++: "${MIRAGE_HOME:?Set MIRAGE_HOME to the checkout containing the new policy}"
++if [ "$#" -ne 1 ]; then
++  echo "Usage: bash tests/run_queue_policy_smoke.sh NEW_OUTPUT_DIRECTORY" >&2
++  exit 2
++fi
++outroot=$(python -c 'import os,sys; print(os.path.abspath(sys.argv[1]))' "$1")
++# Refuse to overwrite prior results.
++mkdir "$outroot"
++unset TEAM24_ASSIGNED_SM_PROFILER
++export NVCC_PREPEND_FLAGS=""
++# Respect Slurm's assigned GPU IDs, including shared-node allocations.
++if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
++  export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES%%,*}"
++fi
++for policy in fifo ready ready_priority; do
++  out="$outroot/$policy"
++  mkdir "$out"
++  (
++    cd "$out"
++    # Each policy compiles into its own directory; no reuse of FIFO binaries.
++    timeout 1200 python "$MIRAGE_HOME/demo/qwen3/demo.py" \
++      --use-mirage --model Qwen/Qwen3-8B --prompt 'What is 2+2?' \
++      --max-num-batched-requests 1 --max-num-pages 2 --max-seq-length 39 \
++      --max-new-tokens 3 --benchmark-warmup 1 --benchmark-repeats 5 \
++      --queue-policy "$policy" --save-tokens "$out/output.json" \
++      --output-dir "$out/compiled" > "$out/run.log" 2>&1
++  )
++done
++python - "$outroot" <<'PY'
++import json, pathlib, statistics, sys
++root = pathlib.Path(sys.argv[1])
++reference = json.loads((root / 'fifo/output.json').read_text())['token_ids']
++summary = {}
++for policy in ['fifo', 'ready', 'ready_priority']:
++    data = json.loads((root / policy / 'output.json').read_text())
++    assert data['queue_policy'] == policy
++    assert data['token_ids'] == reference, (policy, 'token mismatch')
++    trials = [t for t in data['benchmark_trials'] if t['measured']]
++    assert len(trials) == 5
++    assert all(t['token_ids_by_request'] == [reference] for t in trials)
++    values = [t['gpu_elapsed_ms'] for t in trials]
++    summary[policy] = dict(trials_ms=values, mean_ms=statistics.mean(values),
++                           min_ms=min(values), max_ms=max(values))
++(root / 'smoke-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
++print(json.dumps(summary, indent=2))
++print('PASS: short-prompt token agreement across all measured trials; '
++      'this is not a full numerical correctness test.')
++PY
+--- /dev/null
++++ b/tests/QUEUE_POLICY.md
+@@ -0,0 +1,152 @@
++# Experimental ready bitmap and producer-priority policy
++
++Status (November 16, 2026): compiled and tested on one Perlmutter A100.
++All three policies matched generated tokens across five measured trials.
++The combined policy was 18.15% slower than FIFO in this short-prompt smoke test.
++Full numerical validation and multi-GPU policy tests remain pending.
++
++| Uninstrumented policy | Mean invocation latency (ms) | Change from FIFO |
++| --- | ---: | ---: |
++| FIFO | 98.334 | baseline |
++| Ready-first + cached bitmap | 115.348 | +17.30% |
++| Ready-first + cached bitmap + producer priority | 116.180 | +18.15% |
++
++Scope: Qwen3-8B, one A100-SXM4-40GB, batch 1, 36 input tokens and three generated
++tokens. Five consecutive measured trials followed one warm-up, with one build
++per policy in a shared-GPU allocation. This does not establish behavior on
++longer prompts, other models, or four GPUs. Jobs 61425109 and 61425320 completed
++with exit code 0.
++
++The assigned SM profiler recorded five traces each for FIFO and the combined
++policy. All 10 traces passed capacity, worker-lifetime, and phase nonoverlap
++checks. Mean polling plus selection/wait was 33.359 versus 55.012 ms/worker;
++selection itself includes necessary input waiting and cannot be interpreted as
++pure scanning cost. Instrumented compute time was 68.716 versus 65.461
++ms/worker, and actor span was 107.101 versus 126.653 ms. These are instrumented
++time-accounting observations, separate from the uninstrumented latency table.
++
++## What changes
++
++The existing scheduler still assigns tasks round-robin. Each worker can now
++select from its existing descriptor buffer rather than always blocking on the
++first descriptor. Ownership stays with that worker; this is not work stealing.
++
++Three independently compiled options are available through the Qwen3 demo:
++
++| `--queue-policy` | Worker selection |
++| --- | --- |
++| `fifo` | Existing queue order; experimental selection path compiled out |
++| `ready` | Earliest eligible ready task in the buffered window |
++| `ready_priority` | Eligible ready task with highest local downstream priority |
++
++FIFO remains the default. Policy metadata prevents loading a FIFO binary when
++requesting another policy. Use separate output directories for each build.
++
++Each worker has a pending bitmap and a ready bitmap. A bit refers to one buffered
++task slot, not an SM or an entire graph. Completed slots are cleared; blocked
++slots stay pending. A ready bit is retained until that task executes or the
++buffer drains. The capacity is computed from the existing shared-memory budget,
++with a maximum of 16 slots; it is not guaranteed to be 16 on every configuration.
++The implementation reserves 16 additional bytes within that budget.
++
++This is a **readiness cache**, not the full producer-published readiness bitmap
++suggested in the brief. Unknown/blocked eligible slots still require counter
++checks on each selection pass. Cached ready slots avoid repeated eligibility
++checks, but the original selected-task dependency wait and block barrier remain
++for memory visibility. There is no claim that readiness scanning was eliminated.
++
++NVSHMEM dependencies use a nonblocking signal fetch to decide eligibility and
++retain the original signal wait before execution. Reference:
++https://docs.nvidia.com/nvshmem/api/latest/gen/api/signal.html
++
++Control tasks are fences, and a task cannot overtake an iteration boundary.
++Selection only sees the current descriptor buffer, not later queue entries or
++the worker's other input queue. There is no refill until the buffer drains.
++
++## Priority definition
++
++Initialization computes the longest remaining local dependency chain, measured
++in numbers of tasks. Tasks with larger values win; ties retain buffer order.
++An event-node DAG avoids expanding every producer/consumer pair.
++
++This is an unweighted local heuristic. Remote dependencies and graph-control
++events are omitted from priority calculation, but runtime readiness checks are
++preserved. It is not a global critical-path policy or a measured-time estimate.
++The saved one-GPU graphs have a maximum local rank of 293; the four-GPU graphs
++have rank 6 because communication breaks the local dependency chains. Thus the
++heuristic's usefulness across GPUs remains particularly uncertain.
++
++## Files
++
++- `include/mirage/persistent_kernel/queue_policy.h`: bitmap selection, fences,
++  and host-side DAG priorities.
++- `include/mirage/persistent_kernel/persistent_kernel.cuh`: worker selection,
++  dependency eligibility checks, and priority allocation/free.
++- `include/mirage/persistent_kernel/runtime_header.h`: optional priority pointer.
++- `python/mirage/mpk/persistent_kernel.py`: compile flag and binary metadata.
++- `demo/qwen3/demo.py`: CLI option and output policy label.
++- `demo/qwen3/assigned_sm_adapter.py`: assigned-profiler event label.
++- `tests/queue_policy_test.cc`, `tests/check_queue_policy.py`: CPU validation.
++- `tests/run_queue_policy_smoke.sh`: prepared one-GPU comparison, not yet run.
++
++No task-graph transpiler edit was needed: priorities are built from the existing
++host task descriptors during runtime initialization.
++
++## Profiling interpretation
++
++The assigned SM-profiler library is unchanged. Worker event 7 records
++`worker_ready_bitmap_selection`, including time waiting for any eligible slot
++to become ready. Scheduler event 7 retains `scheduler_prepare_batch`; the two
++actors use separate buffers. IDs stay within the library's 0..31 limit.
++
++Selection time combines readiness checks, selection work, and waiting/backoff;
++it is **not** pure scheduler overhead. Comparing the old dependency-poll category
++alone would hide waiting that moved into selection. New analyses must include
++this phase explicitly. The results above summarize the first GPU measurements.
++
++## Checks actually run
++
++From the checkout root:
++
++```bash
++python3 tests/check_queue_policy.py \
++  --graphs /PATH/TO/outputs/trace-attribution-20261109/graphs \
++  --report /PATH/TO/validation.json
++python3 -m py_compile python/mirage/mpk/persistent_kernel.py \
++  demo/qwen3/demo.py demo/qwen3/assigned_sm_adapter.py
++bash -n tests/run_queue_policy_smoke.sh
++git diff --check
++```
++
++Passed: CPU selection/fence checks, fan-in/fan-out priorities, cycle rejection,
++5,000 randomized bitmap trials, all 10 saved task graphs against an independent
++priority implementation, compile-flag checks, metadata mismatch rejection, and
++profiler ID/label checks. C++ checks used undefined-behavior sanitization.
++AddressSanitizer could not initialize in this Mac environment; it did not run.
++These checks do not validate GPU synchronization, NVSHMEM, or numerical outputs.
++
++## Repeat the GPU smoke test
++
++After activating the existing Perlmutter environment **inside an allocated GPU
++node**, point `MIRAGE_HOME` and `PYTHONPATH` at this modified checkout. Then run:
++
++```bash
++# A new directory is required; the script refuses to overwrite results.
++bash "$MIRAGE_HOME/tests/run_queue_policy_smoke.sh" \
++  "$PSCRATCH/team24-mpk/runs/queue-policy-smoke-NEW"
++```
++
++This compiles each policy separately, applies a timeout, checks the short-prompt
++token outputs across five measured trials, and saves each latency trial. It is
++a smoke test, not full numerical correctness or statistically robust speedup
++evidence. Follow it with tensor/logit comparisons against the baseline/reference,
++longer prompts, more iterations, repeated runs, and four-GPU tests. Validate
++task execution counts and completion/deadlock behavior on GPU as well.
++
++Before interpreting performance, compare identical non-instrumented builds and
++workloads, with the same worker count and compiler settings. Then collect assigned
++SM-profiler traces separately and account for the added selection phase.
++
++A true producer-published event bitmap remains a separate next step: define its
++iteration/epoch lifecycle and producer publication ordering, handle remote signals,
++and validate it independently before claiming it replaces counter scanning.

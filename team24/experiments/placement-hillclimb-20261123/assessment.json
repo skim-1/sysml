@@ -1,0 +1,40 @@
+{
+  "searches": [
+    {
+      "search": "search-history-v1.json",
+      "evaluated_candidates": 33,
+      "selected": "identity",
+      "full_replays": {
+        "profile-reference": {
+          "reference_queue_bound_ms": 171.86512,
+          "candidate_queue_bound_ms": 171.86512,
+          "bound_reduction_ms": 0.0
+        },
+        "profile-fast": {
+          "reference_queue_bound_ms": 176.29552,
+          "candidate_queue_bound_ms": 176.29552,
+          "bound_reduction_ms": 0.0
+        }
+      }
+    },
+    {
+      "search": "search-history-v2.json",
+      "evaluated_candidates": 51,
+      "selected": "swap-44",
+      "full_replays": {
+        "profile-reference": {
+          "reference_queue_bound_ms": 171.86512,
+          "candidate_queue_bound_ms": 171.872608,
+          "bound_reduction_ms": -0.007488
+        },
+        "profile-fast": {
+          "reference_queue_bound_ms": 176.29552,
+          "candidate_queue_bound_ms": 176.29824,
+          "bound_reduction_ms": -0.00272
+        }
+      }
+    }
+  ],
+  "send_to_gpu": false,
+  "reason": "Full 17-pass replay did not improve both recorded duration sets. No GPU speedup claim."
+}

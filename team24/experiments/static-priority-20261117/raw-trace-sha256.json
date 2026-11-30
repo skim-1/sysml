@@ -1,0 +1,14 @@
+{
+  "profile-fifo/assigned.rank0.trial-00.csv": "22221cabdeacec65b025cfd0fbc1abd5af102b8c41c0e11a160e9fe00f594e91",
+  "profile-fifo/assigned.rank1.trial-00.csv": "354b1b068be362c9e3959bfb5d37d79f8a8aea01e378aee8947e5cb41cb95c00",
+  "profile-fifo/assigned.rank2.trial-00.csv": "7a4cd5b7571a8a093f1583ae02f0876fc6697c86529f3820172c31d6df9807a0",
+  "profile-fifo/assigned.rank3.trial-00.csv": "5a5421e9d16e6cfa408eb44b34a7e8b579e7f6b2f1807277c576b9a005c5c2e5",
+  "profile-static_control/assigned.rank0.trial-00.csv": "d9800161260e05605e0ba2763d0d6be4a1261a301fc94282a167be4e4001f611",
+  "profile-static_control/assigned.rank1.trial-00.csv": "525b08b14395511c2e269957b28c5c5eb4a987fb7a88be5f44e9a39874e80567",
+  "profile-static_control/assigned.rank2.trial-00.csv": "ff832e0fa0a5be4b75cc417a2d69492895a503feb3069473f0c273fb26e547a1",
+  "profile-static_control/assigned.rank3.trial-00.csv": "37eb986b9d3661736335d7f90cf05e7a4bc1e6b86331546d0f595e895ab0eed7",
+  "profile-static_critical/assigned.rank0.trial-00.csv": "ec07b3c056bfcf8c51dd7229bbbd1d258d85525dde597e8408f897afcfaf1709",
+  "profile-static_critical/assigned.rank1.trial-00.csv": "efbe5549580fbfdbdfd5bbdfa1605f527424a94b42ee848f393c1c1b25102ef4",
+  "profile-static_critical/assigned.rank2.trial-00.csv": "4a50b5be3204db870924fef284598744c25910190dde80be374301898eef4854",
+  "profile-static_critical/assigned.rank3.trial-00.csv": "7c3757dde674ce911fc54edef893c020d034a512b6c9b31ae005290884c49dcc"
+}

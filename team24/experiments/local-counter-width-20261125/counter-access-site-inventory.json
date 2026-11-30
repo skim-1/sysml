@@ -1,0 +1,122 @@
+[
+  {
+    "file": "include/mirage/persistent_kernel/runtime_header.h",
+    "line": 407,
+    "text": "EventCounter *all_event_counters;"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 269,
+    "text": "config.all_event_counters[i] = 0;"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1307,
+    "text": "ready = nvshmem_signal_fetch(reinterpret_cast<uint64_t *>("
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1308,
+    "text": "&config.all_event_counters[e])) == needed;"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1321,
+    "text": "ready = ld_acquire_sys_u64(&config.all_event_counters[e]) >= needed;"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1369,
+    "text": "while (ld_acquire_local_guard_event_u64(&config.all_event_counters[local_index]) < needed)"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1388,
+    "text": "nvshmem_signal_wait_until("
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1390,
+    "text": "&config.all_event_counters[event_index]),"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1397,
+    "text": "ld_acquire_local_event_u64(&config.all_event_counters[event_index]);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1476,
+    "text": "// int count = atomicSub(&config.all_event_counters[event_index], 1);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1480,
+    "text": "atom_add_release_gpu_u64(&config.all_event_counters[event_index], 1);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1495,
+    "text": "atom_add_release_gpu_u64(&config.all_event_counters[event_index],1);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1497,
+    "text": "st_release_gpu_u64(&config.all_event_counters[event_index],"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1505,
+    "text": "st_release_gpu_u64(&config.all_event_counters[event_index],"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1510,
+    "text": "&config.all_event_counters[event_index], 1);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1553,
+    "text": "// atom_add_release_gpu_u64(&config.all_event_counters[event_index],"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 1606,
+    "text": "// Note that nvshmem copy task signal counter during data copy"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 2582,
+    "text": "global_runtime_config.all_event_counters ="
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 2586,
+    "text": "std::vector<int> host_all_event_counters;"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 2588,
+    "text": "host_all_event_counters.push_back(all_events.at(i).num_triggers);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 2591,
+    "text": "host_all_event_counters.data(),"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 2594,
+    "text": "// cudaMemset(global_runtime_config.all_event_counters,"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "line": 2859,
+    "text": "gpu_free(global_runtime_config.all_event_counters);"
+  },
+  {
+    "file": "include/mirage/persistent_kernel/tasks/ampere/allreduce.cuh",
+    "line": 53,
+    "text": "nvshmemx_signal_op(reinterpret_cast<uint64_t *>(sig_addr),"
+  }
+]

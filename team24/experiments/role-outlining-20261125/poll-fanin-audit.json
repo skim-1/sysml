@@ -1,0 +1,141 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/trigger-metadata-20261125-34/profile-reference",
+  "rows": [
+    {
+      "rank": 0,
+      "categories": {
+        "no_declared_dependency": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 6.24e-05
+        },
+        "local_1": {
+          "instances": 236844,
+          "recorded_poll_ms_per_worker": 28.563778239999998
+        },
+        "local_5_16": {
+          "instances": 76364,
+          "recorded_poll_ms_per_worker": 11.79198304
+        },
+        "local_2_4": {
+          "instances": 68544,
+          "recorded_poll_ms_per_worker": 44.95728768
+        },
+        "remote_dependency_including_local_guard": {
+          "instances": 78336,
+          "recorded_poll_ms_per_worker": 1.98468352
+        },
+        "local_17_64": {
+          "instances": 48960,
+          "recorded_poll_ms_per_worker": 4.6022512
+        },
+        "local_65_plus": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 0.0026742399999999996
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "categories": {
+        "no_declared_dependency": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 6.336e-05
+        },
+        "local_1": {
+          "instances": 236844,
+          "recorded_poll_ms_per_worker": 28.27045984
+        },
+        "local_5_16": {
+          "instances": 76364,
+          "recorded_poll_ms_per_worker": 12.16119488
+        },
+        "local_2_4": {
+          "instances": 68544,
+          "recorded_poll_ms_per_worker": 45.24662496
+        },
+        "remote_dependency_including_local_guard": {
+          "instances": 78336,
+          "recorded_poll_ms_per_worker": 2.32236768
+        },
+        "local_17_64": {
+          "instances": 48960,
+          "recorded_poll_ms_per_worker": 4.6843072
+        },
+        "local_65_plus": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 0.0022144
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "categories": {
+        "no_declared_dependency": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 6.336e-05
+        },
+        "local_1": {
+          "instances": 236844,
+          "recorded_poll_ms_per_worker": 28.240267199999998
+        },
+        "local_5_16": {
+          "instances": 76364,
+          "recorded_poll_ms_per_worker": 12.10508096
+        },
+        "local_2_4": {
+          "instances": 68544,
+          "recorded_poll_ms_per_worker": 45.20126944
+        },
+        "remote_dependency_including_local_guard": {
+          "instances": 78336,
+          "recorded_poll_ms_per_worker": 2.2509385600000003
+        },
+        "local_17_64": {
+          "instances": 48960,
+          "recorded_poll_ms_per_worker": 4.663038719999999
+        },
+        "local_65_plus": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 0.0020857600000000003
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "categories": {
+        "no_declared_dependency": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 6.336e-05
+        },
+        "local_1": {
+          "instances": 236844,
+          "recorded_poll_ms_per_worker": 28.21099904
+        },
+        "local_5_16": {
+          "instances": 76364,
+          "recorded_poll_ms_per_worker": 12.31333856
+        },
+        "local_2_4": {
+          "instances": 68544,
+          "recorded_poll_ms_per_worker": 45.05681216
+        },
+        "remote_dependency_including_local_guard": {
+          "instances": 78336,
+          "recorded_poll_ms_per_worker": 2.4176867200000003
+        },
+        "local_17_64": {
+          "instances": 48960,
+          "recorded_poll_ms_per_worker": 4.80776288
+        },
+        "local_65_plus": {
+          "instances": 17,
+          "recorded_poll_ms_per_worker": 0.00244352
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Recorded polling ranges include instrumentation and necessary dependency waits. Fan-in alone does not establish counter contention, avoidable waiting or recoverable wall time.",
+    "Remote category can include the separate local-reduction guard inside the parent poll range."
+  ]
+}

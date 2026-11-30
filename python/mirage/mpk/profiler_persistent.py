@@ -51,6 +51,8 @@ event_name_list = {
     202: "TASK_GET_EVENT",
     203: "TASK_GET_NEXT_TASK",
     204: "TASK_SCHD_PREPARE_BATCH",
+    205: "TASK_DEPENDENCY_WAIT_AND_BARRIER",
+    206: "EVENT_READY_OBSERVED",
     230: "TASK_SM100_TASK_BEGIN",
     248: "TASK_MOE_W13_FP8_SM100",
     249: "TASK_MOE_W2_FP8_SM100",
@@ -131,6 +133,10 @@ def _decode_events(profiler_buffer: torch.Tensor):
     event_type, timestamp).
     """
     profiler_buffer_host = profiler_buffer.cpu()
+    if len(profiler_buffer_host) == 2 * 1024 * 1024:
+        if int(profiler_buffer_host[-1]) != 0:
+            raise RuntimeError("Profiler buffer overflow flag set; discard trace")
+        profiler_buffer_host = profiler_buffer_host[:-1]
     num_blocks, num_groups = profiler_buffer_host[:1].view(dtype=torch.int32)
     num_blocks = int(num_blocks)
     num_groups = int(num_groups)
@@ -207,8 +213,15 @@ def export_to_csv(
 
     pending = {}  # (block, group, event_idx) -> (event_no, begin_ts)
     rows = []
+    task_metadata = {}
 
     for block_idx, group_idx, event_idx, event_no, event_type, timestamp in events:
+        lane = (block_idx, group_idx)
+        metadata = task_metadata.setdefault(lane, {})
+        if event_idx in (490, 491, 492):
+            metadata[event_idx] = timestamp
+            continue
+        extra = (metadata.get(490, ""), metadata.get(491, ""), metadata.get(492, ""))
         key = (block_idx, group_idx, event_idx)
         name = event_name_list.get(event_idx, f"UNKNOWN_{event_idx}")
 
@@ -231,12 +244,12 @@ def export_to_csv(
             duration = (timestamp - begin_ts) & 0xFFFFFFFF
             rows.append(
                 (event_idx, name, block_idx, group_idx, begin_no,
-                 begin_ts, timestamp, duration)
+                 begin_ts, timestamp, duration) + extra
             )
         elif event_type == EventType.kInstant.value:
             rows.append(
                 (event_idx, name, block_idx, group_idx, event_no,
-                 timestamp, timestamp, 0)
+                 timestamp, timestamp, 0) + extra
             )
 
     if pending:
@@ -253,5 +266,6 @@ def export_to_csv(
         writer.writerow([
             "task_type_id", "task_type_name", "block_idx", "group_idx",
             "event_no", "begin_ts", "end_ts", "duration_ns",
+            "task_id", "task_iteration", "dependency_event_id",
         ])
         writer.writerows(rows)

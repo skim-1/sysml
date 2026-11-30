@@ -1,0 +1,387 @@
+diff --git a/demo/qwen3/demo.py b/demo/qwen3/demo.py
+index 19fbb6a1..59fa3d22 100644
+--- a/demo/qwen3/demo.py
++++ b/demo/qwen3/demo.py
+@@ -154,7 +154,11 @@ if __name__ == "__main__":
+     )
+ 
+     parser.add_argument("--split-kv-cache", action="store_true", help="Use split-kv cache")
++    parser.add_argument("--benchmark-warmup", type=int, default=0)
++    parser.add_argument("--benchmark-repeats", type=int, default=1)
+     args = parser.parse_args()
++    if args.benchmark_warmup < 0 or args.benchmark_repeats < 1:
++        parser.error("benchmark counts must be nonnegative warmup and positive repeats")
+     if args.do_sample and args.temperature <= 0.0:
+         parser.error("--do-sample needs --temperature > 0 "
+                      "(temperature 0 is greedy decoding, i.e. no --do-sample)")
+@@ -326,7 +330,7 @@ if __name__ == "__main__":
+ 
+         if args.profiling:
+             profiler_tensor = torch.zeros(
+-                3000 * 128, dtype=torch.uint64, device="cuda"
++                2 * 1024 * 1024, dtype=torch.uint64, device="cuda"
+             ).contiguous()
+         else:
+             profiler_tensor = None
+@@ -936,6 +940,7 @@ if __name__ == "__main__":
+                 "token_ids": token_ids,
+                 "text": tokenizer.decode(tokens[0, :end_idx], skip_special_tokens=True),
+                 "latency_ms_per_token": per_tok_ms,
++                "gpu_elapsed_ms": run_time,
+                 "prompt_length": prompt_len,
+                 "generate_length": tokens_generated,
+                 "mode": "torch",
+@@ -945,11 +950,54 @@ if __name__ == "__main__":
+             print(f"Saved tokens to {save_path}")
+ 
+     else:
+-        starter.record()
+-        mpk()
+-        ender.record()
+-        torch.cuda.synchronize()
+-        run_time = starter.elapsed_time(ender)
++        # Export only after timing. CPU trace serialization must not inflate
++        # the GPU elapsed time between the two CUDA events.
++        trace_buffer = mpk.profiler_tensor
++        mpk.profiler_tensor = None
++        capture_nsys = os.environ.get("MPK_NSYS_CAPTURE") == "1"
++        benchmark_trials = []
++        expected_trial_tokens = None
++        capture_started = False
++        try:
++            for trial in range(args.benchmark_warmup + args.benchmark_repeats):
++                # Reinitialize page allocation, request admission, and steps;
++                # launch_persistent_kernel separately resets task/event queues.
++                mpk.init_request_func()
++                if trace_buffer is not None:
++                    trace_buffer.zero_()
++                torch.cuda.synchronize()
++                measured = trial >= args.benchmark_warmup
++                if capture_nsys and measured and not capture_started:
++                    torch.cuda.cudart().cudaProfilerStart()
++                    capture_started = True
++                if capture_nsys and measured:
++                    torch.cuda.nvtx.range_push(f"MPK measured trial {trial - args.benchmark_warmup}")
++                starter.record()
++                mpk()
++                ender.record()
++                torch.cuda.synchronize()
++                run_time = starter.elapsed_time(ender)
++                if capture_nsys and measured:
++                    torch.cuda.nvtx.range_pop()
++                trial_tokens = [tokens[r, prompt_lengths[r].item():step[r].item()+1].tolist()
++                                for r in range(total_num_requests)]
++                if expected_trial_tokens is None:
++                    expected_trial_tokens = trial_tokens
++                elif trial_tokens != expected_trial_tokens:
++                    raise RuntimeError(f"Output changed in benchmark trial {trial}")
++                benchmark_trials.append({"trial": trial, "measured": measured,
++                                         "gpu_elapsed_ms": run_time,
++                                         "token_ids_by_request": trial_tokens})
++                print(f"BENCHMARK trial={trial} measured={measured} gpu_elapsed_ms={run_time:.6f}", flush=True)
++        finally:
++            if capture_started:
++                torch.cuda.cudart().cudaProfilerStop()
++            mpk.profiler_tensor = trace_buffer
++        if trace_buffer is not None:
++            from mirage.mpk.profiler_persistent import export_to_csv, export_to_perfetto_trace
++            stem = args.trace_name or f"mirage_{rank}"
++            export_to_csv(trace_buffer, stem + ".csv")
++        print(f"GPU elapsed (prefill and decode): {run_time:.3f} ms")
+ 
+         print("tokens.shape = ", tokens.shape)
+         for r in range(total_num_requests):
+@@ -981,9 +1029,12 @@ if __name__ == "__main__":
+                 "token_ids": token_ids,
+                 "text": response_text,
+                 "latency_ms_per_token": per_tok_ms,
++                "gpu_elapsed_ms": run_time,
+                 "prompt_length": prompt_len,
+                 "generate_length": tokens_generated,
+                 "mode": "mpk",
++                "benchmark_trials": benchmark_trials,
++                "timing_scope": "prefill plus decode; resets excluded",
+             }
+             with open(save_path, "w") as f:
+                 json.dump(out, f, indent=2)
+diff --git a/include/mirage/persistent_kernel/persistent_kernel.cuh b/include/mirage/persistent_kernel/persistent_kernel.cuh
+index 873e064b..68752729 100644
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -329,7 +329,8 @@ __device__ __forceinline__ bool
+       config.step[request_id] = step + num_tokens;
+       int step_advance = num_tokens;
+ #endif
+-#if defined(MPK_ENABLE_PROFILING) || defined(MPK_TEST_MODE)
++// Offline profiling follows the same request completion rule as baseline.
++#if defined(MPK_TEST_MODE)
+       if (true)
+ #else
+       if ((step + step_advance + 1 >= config.max_seq_length) ||
+@@ -979,10 +980,12 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
+ 
+ #ifdef MPK_ENABLE_PROFILING
+   PROFILER_CLOSURE_PARAMS_DECL;
+-  PROFILER_INIT(static_cast<uint64_t *>(config.profiler_buffer),
+-                0,
+-                1,
+-                (threadIdx.x % WORKER_NUM_THREADS == 0));
++  PROFILER_INIT_LAYOUT(
++      static_cast<uint64_t *>(config.profiler_buffer),
++      blockIdx.x,
++      config.num_workers + (config.num_local_schedulers +
++                            config.num_remote_schedulers) / SCHEDULERS_PER_BLOCK,
++      (threadIdx.x % WORKER_NUM_THREADS == 0));
+ 
+ #endif
+   int const worker_id = blockIdx.x;
+@@ -1084,6 +1087,15 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
+       queue_len = num_loaded_tasks;
+     }
+     TaskDesc *task_desc = task_descs + queue_pos;
++#ifdef MPK_ENABLE_PROFILING
++    if (task_desc->task_type != TASK_TERMINATE) {
++      PROFILER_TASK_METADATA(490, get_task_position_index(task_ids[queue_pos]));
++      PROFILER_TASK_METADATA(491, get_task_iteration_num(task_ids[queue_pos]));
++      PROFILER_TASK_METADATA(492, get_event_position_index(task_desc->dependent_event));
++      // Includes polling and the following block barrier, even if already ready.
++      PROFILER_EVENT_START(205, task_counter);
++    }
++#endif
+     // Make sure task is ready before start execution
+     if (threadIdx.x == 0) {
+       if (task_desc->dependent_event != EVENT_INVALID_ID) {
+@@ -1117,6 +1129,7 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
+ 
+ #ifdef MPK_ENABLE_PROFILING
+     if (task_desc->task_type != TASK_TERMINATE) {
++      PROFILER_EVENT_END(205, task_counter);
+       PROFILER_EVENT_START(task_desc->task_type, task_counter);
+     }
+ #endif
+@@ -1189,6 +1202,8 @@ __device__ __forceinline__ void execute_worker(RuntimeConfig config) {
+         if ((count + 1) == static_cast<EventCounter>(num_triggers) *
+                                get_task_iteration_num(task_ids[queue_pos])) {
+ #ifdef MPK_ENABLE_PROFILING
++          // Observed after the final completion-counter update, before enqueue.
++          PROFILER_EVENT_INSTANT(206, task_counter);
+           PROFILER_EVENT_START(TASK_SCHD_EVENTS, task_counter);
+ #endif
+           EventDesc event_desc = config.all_events[event_index];
+@@ -1284,8 +1299,11 @@ __device__ __forceinline__ void execute_scheduler(RuntimeConfig config,
+     // Up to 4 scheduler warps share one block but the profiler has one
+     // slot per block (num_groups=1).  Only warp 0 writes so events from
+     // different warps don't interleave.
+-    PROFILER_INIT(
+-        static_cast<uint64_t *>(config.profiler_buffer), 0, 1, (warp_id == 0));
++    PROFILER_INIT_LAYOUT(
++        static_cast<uint64_t *>(config.profiler_buffer),
++        config.num_workers + sched_id / SCHEDULERS_PER_BLOCK,
++        config.num_workers + num_schedulers / SCHEDULERS_PER_BLOCK,
++        (warp_id == 0));
+     uint32_t sched_profiling_cnt = 0;
+ #endif
+ 
+diff --git a/include/mirage/persistent_kernel/profiler.h b/include/mirage/persistent_kernel/profiler.h
+index cc046463..b3817e86 100644
+--- a/include/mirage/persistent_kernel/profiler.h
++++ b/include/mirage/persistent_kernel/profiler.h
+@@ -106,6 +106,7 @@ struct ProfilerEntry {
+ 
+ #define PROFILER_CLOSURE_PARAMS_DECL                                           \
+   volatile tb::ProfilerEntry entry;                                            \
++  uint64_t *profiler_write_limit;                                              \
+   uint64_t *profiler_write_ptr;                                                \
+   uint32_t profiler_write_stride;                                              \
+   uint32_t profiler_entry_tag_base;                                            \
+@@ -113,6 +114,7 @@ struct ProfilerEntry {
+ 
+ // #define PROFILER_PARAMS_DECL uint64_t *profiler_buffer;
+ 
++
+ #define PROFILER_INIT(                                                         \
+     profiler_buffer, group_idx, num_groups, write_thread_predicate)            \
+   if (tb::get_block_idx() == 0 && tb::get_thread_idx() == 0) {                 \
+@@ -120,6 +122,7 @@ struct ProfilerEntry {
+     entry.ngroups = num_groups;                                                \
+     profiler_buffer[0] = entry.raw;                                            \
+   }                                                                            \
++  profiler_write_limit = nullptr;                                              \
+   profiler_write_ptr =                                                         \
+       profiler_buffer + 1 + tb::get_block_idx() * num_groups + group_idx;      \
+   profiler_write_stride = tb::get_num_blocks() * num_groups;                   \
+@@ -127,12 +130,32 @@ struct ProfilerEntry {
+       tb::encode_tag(tb::get_block_idx() * num_groups + group_idx, 0, 0);      \
+   profiler_write_thread_predicate = write_thread_predicate;
+ 
++// Logical lanes span both grids when workers and schedulers launch separately.
++#define PROFILER_INIT_LAYOUT(buffer, lane, lanes, writer)                     \
++  if ((lane) == 0 && tb::get_thread_idx() == 0) {                              \
++    entry.nblocks = (lanes);                                                   \
++    entry.ngroups = 1;                                                        \
++    (buffer)[0] = entry.raw;                                                   \
++  }                                                                           \
++  /* Team 24 demo allocates exactly 2M uint64 entries; last is overflow. */   \
++  profiler_write_limit = (buffer) + 2 * 1024 * 1024 - 1;                       \
++  profiler_write_ptr = (buffer) + 1 + (lane);                                  \
++  profiler_write_stride = (lanes);                                            \
++  profiler_entry_tag_base = tb::encode_tag((lane), 0, 0);                      \
++  profiler_write_thread_predicate = (writer);
++
+ #define PROFILER_EVENT_START(event, event_no)                                  \
+   if (profiler_write_thread_predicate) {                                       \
+     entry.tag =                                                                \
+         tb::make_event_tag_start(profiler_entry_tag_base, event, event_no);    \
+     entry.delta_time = tb::get_timestamp();                                    \
+-    *profiler_write_ptr = entry.raw;                                           \
++    if (profiler_write_limit == nullptr ||                                   \
++        profiler_write_ptr < profiler_write_limit) {                         \
++      *profiler_write_ptr = entry.raw;                                       \
++    } else {                                                                \
++      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
++                 1ULL);                                                     \
++    }                                           \
+     profiler_write_ptr += profiler_write_stride;                               \
+   }                                                                            \
+   __threadfence_block();
+@@ -143,7 +166,13 @@ struct ProfilerEntry {
+     entry.tag =                                                                \
+         tb::make_event_tag_end(profiler_entry_tag_base, event, event_no);      \
+     entry.delta_time = tb::get_timestamp();                                    \
+-    *profiler_write_ptr = entry.raw;                                           \
++    if (profiler_write_limit == nullptr ||                                   \
++        profiler_write_ptr < profiler_write_limit) {                         \
++      *profiler_write_ptr = entry.raw;                                       \
++    } else {                                                                \
++      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
++                 1ULL);                                                     \
++    }                                           \
+     profiler_write_ptr += profiler_write_stride;                               \
+   }
+ 
+@@ -153,8 +182,29 @@ struct ProfilerEntry {
+     entry.tag =                                                                \
+         tb::make_event_tag_instant(profiler_entry_tag_base, event, event_no);  \
+     entry.delta_time = tb::get_timestamp();                                    \
+-    *profiler_write_ptr = entry.raw;                                           \
++    if (profiler_write_limit == nullptr ||                                   \
++        profiler_write_ptr < profiler_write_limit) {                         \
++      *profiler_write_ptr = entry.raw;                                       \
++    } else {                                                                \
++      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
++                 1ULL);                                                     \
++    }                                           \
++    profiler_write_ptr += profiler_write_stride;                              \
+   }                                                                            \
+   __threadfence_block();
+ 
++// Metadata records use event IDs 490..492; their payload is not a timestamp.
++#define PROFILER_TASK_METADATA(kind, value)                                    \
++  if (profiler_write_thread_predicate) {                                       \
++    entry.tag = tb::make_event_tag_instant(profiler_entry_tag_base, kind, 0);   \
++    entry.delta_time = static_cast<uint32_t>(value);                           \
++    if (profiler_write_ptr < profiler_write_limit) {                           \
++      *profiler_write_ptr = entry.raw;                                         \
++    } else {                                                                  \
++      atomicExch(reinterpret_cast<unsigned long long *>(profiler_write_limit), \
++                 1ULL);                                                       \
++    }                                                                         \
++    profiler_write_ptr += profiler_write_stride;                               \
++  }
++
+ } // namespace tb
+diff --git a/python/mirage/_cython/core.pyx b/python/mirage/_cython/core.pyx
+index 9fce3b8a..2c41bc8b 100644
+--- a/python/mirage/_cython/core.pyx
++++ b/python/mirage/_cython/core.pyx
+@@ -397,7 +397,7 @@ def convert_torch_type_to_dtype(type):
+         return float8
+     elif type is torch.float8_e5m2fnuz:
+         return float8
+-    elif type is torch.float8_e8m0fnu:
++    elif hasattr(torch, "float8_e8m0fnu") and type is torch.float8_e8m0fnu:
+         return float8
+     elif type is torch.int8:
+         return int8
+diff --git a/python/mirage/mpk/persistent_kernel.py b/python/mirage/mpk/persistent_kernel.py
+index 3fad5e71..89ecb41f 100644
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -3373,6 +3373,7 @@ class PersistentKernel:
+         mod = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(mod)
+         self.init_func = getattr(mod, "init_func")
++        self.init_request_func = getattr(mod, "init_request_func")
+         self.launch_func = getattr(mod, "launch_func")
+         self.wait_func = getattr(mod, "wait_func")
+         self.finalize_func = getattr(mod, "finalize_func")
+@@ -3506,6 +3507,7 @@ class PersistentKernel:
+         mod = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(mod)
+         self.init_func = getattr(mod, "init_func")
++        self.init_request_func = getattr(mod, "init_request_func")
+         self.launch_func = getattr(mod, "launch_func")
+         self.init_request_func = getattr(mod, "init_request_func")
+         self.wait_func = getattr(mod, "wait_func")
+diff --git a/python/mirage/mpk/profiler_persistent.py b/python/mirage/mpk/profiler_persistent.py
+index 7b66f40a..f2f612cf 100644
+--- a/python/mirage/mpk/profiler_persistent.py
++++ b/python/mirage/mpk/profiler_persistent.py
+@@ -51,6 +51,8 @@ event_name_list = {
+     202: "TASK_GET_EVENT",
+     203: "TASK_GET_NEXT_TASK",
+     204: "TASK_SCHD_PREPARE_BATCH",
++    205: "TASK_DEPENDENCY_WAIT_AND_BARRIER",
++    206: "EVENT_READY_OBSERVED",
+     230: "TASK_SM100_TASK_BEGIN",
+     248: "TASK_MOE_W13_FP8_SM100",
+     249: "TASK_MOE_W2_FP8_SM100",
+@@ -131,6 +133,10 @@ def _decode_events(profiler_buffer: torch.Tensor):
+     event_type, timestamp).
+     """
+     profiler_buffer_host = profiler_buffer.cpu()
++    if len(profiler_buffer_host) == 2 * 1024 * 1024:
++        if int(profiler_buffer_host[-1]) != 0:
++            raise RuntimeError("Profiler buffer overflow flag set; discard trace")
++        profiler_buffer_host = profiler_buffer_host[:-1]
+     num_blocks, num_groups = profiler_buffer_host[:1].view(dtype=torch.int32)
+     num_blocks = int(num_blocks)
+     num_groups = int(num_groups)
+@@ -207,8 +213,15 @@ def export_to_csv(
+ 
+     pending = {}  # (block, group, event_idx) -> (event_no, begin_ts)
+     rows = []
++    task_metadata = {}
+ 
+     for block_idx, group_idx, event_idx, event_no, event_type, timestamp in events:
++        lane = (block_idx, group_idx)
++        metadata = task_metadata.setdefault(lane, {})
++        if event_idx in (490, 491, 492):
++            metadata[event_idx] = timestamp
++            continue
++        extra = (metadata.get(490, ""), metadata.get(491, ""), metadata.get(492, ""))
+         key = (block_idx, group_idx, event_idx)
+         name = event_name_list.get(event_idx, f"UNKNOWN_{event_idx}")
+ 
+@@ -231,12 +244,12 @@ def export_to_csv(
+             duration = (timestamp - begin_ts) & 0xFFFFFFFF
+             rows.append(
+                 (event_idx, name, block_idx, group_idx, begin_no,
+-                 begin_ts, timestamp, duration)
++                 begin_ts, timestamp, duration) + extra
+             )
+         elif event_type == EventType.kInstant.value:
+             rows.append(
+                 (event_idx, name, block_idx, group_idx, event_no,
+-                 timestamp, timestamp, 0)
++                 timestamp, timestamp, 0) + extra
+             )
+ 
+     if pending:
+@@ -253,5 +266,6 @@ def export_to_csv(
+         writer.writerow([
+             "task_type_id", "task_type_name", "block_idx", "group_idx",
+             "event_no", "begin_ts", "end_ts", "duration_ns",
++            "task_id", "task_iteration", "dependency_event_id",
+         ])
+         writer.writerows(rows)

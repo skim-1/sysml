@@ -1,0 +1,44 @@
+{
+  "gpus": 4,
+  "case": "short",
+  "rank": 0,
+  "trial": 4,
+  "last_producer_not_started_ms": 15.497792666666665,
+  "last_producer_running_ms": 14.56005,
+  "last_producer_pre_signal_gap_ms": 0.4645023333333333,
+  "consumer_wait_with_local_ready_unstarted_producer_ms": 1.8170506666666668,
+  "by_type": {
+    "101": {
+      "not_started_ms": 0.0010503333333333332,
+      "running_ms": 0.062104
+    },
+    "119": {
+      "not_started_ms": 2.63165,
+      "running_ms": 1.316354
+    },
+    "120": {
+      "not_started_ms": 0.08153166666666667,
+      "running_ms": 0.101963
+    },
+    "116": {
+      "not_started_ms": 5.942098333333333,
+      "running_ms": 10.221696
+    },
+    "108": {
+      "not_started_ms": 5.966823,
+      "running_ms": 2.349379
+    },
+    "107": {
+      "not_started_ms": 0.131922,
+      "running_ms": 0.3036246666666667
+    },
+    "118": {
+      "not_started_ms": 0.7424986666666666,
+      "running_ms": 0.20446633333333333
+    },
+    "110": {
+      "not_started_ms": 0.00021866666666666665,
+      "running_ms": 0.000463
+    }
+  }
+}

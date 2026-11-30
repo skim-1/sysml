@@ -1,0 +1,77 @@
+[
+  {
+    "family": "math",
+    "declared_and_auxiliary_edges_verified": 896832,
+    "exact_once": true,
+    "control_positions_fixed": true,
+    "data_and_fifo_edges_acyclic": true,
+    "independent_python_and_native_models_agree": true,
+    "replays": [
+      {
+        "case": "worker-capacity-20261122-20",
+        "candidate_bound_ns": 171841920,
+        "baseline_bound_ns": 171865120
+      },
+      {
+        "case": "dynamic-unified-20261123-24",
+        "candidate_bound_ns": 172443712,
+        "baseline_bound_ns": 172470016
+      },
+      {
+        "case": "chunked-lending-20261123-25",
+        "candidate_bound_ns": 174104032,
+        "baseline_bound_ns": 174131616
+      }
+    ]
+  },
+  {
+    "family": "communication",
+    "declared_and_auxiliary_edges_verified": 896832,
+    "exact_once": true,
+    "control_positions_fixed": true,
+    "data_and_fifo_edges_acyclic": true,
+    "independent_python_and_native_models_agree": true,
+    "replays": [
+      {
+        "case": "worker-capacity-20261122-20",
+        "candidate_bound_ns": 171807872,
+        "baseline_bound_ns": 171865120
+      },
+      {
+        "case": "dynamic-unified-20261123-24",
+        "candidate_bound_ns": 172413408,
+        "baseline_bound_ns": 172470016
+      },
+      {
+        "case": "chunked-lending-20261123-25",
+        "candidate_bound_ns": 174073216,
+        "baseline_bound_ns": 174131616
+      }
+    ]
+  },
+  {
+    "family": "reductions",
+    "declared_and_auxiliary_edges_verified": 896832,
+    "exact_once": true,
+    "control_positions_fixed": true,
+    "data_and_fifo_edges_acyclic": true,
+    "independent_python_and_native_models_agree": true,
+    "replays": [
+      {
+        "case": "worker-capacity-20261122-20",
+        "candidate_bound_ns": 171786944,
+        "baseline_bound_ns": 171865120
+      },
+      {
+        "case": "dynamic-unified-20261123-24",
+        "candidate_bound_ns": 172391904,
+        "baseline_bound_ns": 172470016
+      },
+      {
+        "case": "chunked-lending-20261123-25",
+        "candidate_bound_ns": 174052928,
+        "baseline_bound_ns": 174131616
+      }
+    ]
+  }
+]

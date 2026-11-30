@@ -1,0 +1,19 @@
+{
+  "scope": "Same fixeddenseQwen3-8B TP4/115-token/3-generation/17-pass workload. Original100workers/8schedulers,FIFO,2communicationbuffers and local-reduction guard. Only physical event-counter indexing/allocation and untimed logical diagnostic export change.",
+  "modes": {
+    "0": "Contiguous;CounterStorage is original pointer type.",
+    "1": "16x16transposewithin256counterblocks;8byteview.",
+    "2": "32bytesperevent;8byteview.",
+    "3": "128bytesperevent;8byteview."
+  },
+  "protocol": {
+    "bare_processes": 38,
+    "screening": "Three separate processes pervariant;choose lowestmeanprocessmedian,exclude screens from confirmation.",
+    "confirmation": "12freshcounterbalanced processpairs versus exactcachedincumbent;retainallvalid observations;df11tinterval.",
+    "assigned_profiles": 2,
+    "expected_rank_trial_checks": 6168,
+    "acceptance": "Positivefirstpairedinterval plus independentnewallocation55withexactcachedlibrariesandpositive12freshpairedinterval;allnumerical/config/graph/tracechecks pass."
+  },
+  "correctness": "Alltrials musthave17passes,sametokens,logicalcountervalues,partialargmax,reductionconsistency,andexactcomparedtensorprefixes. Actualcompiledmode,logical/physicalcapacity,8bytefield,sizeofRuntimeConfig,basealignment checked. Countersnapshotexport islogicalorder;do not compare rawphysicalpadding.",
+  "limits": "Issue-range sectorco-residency is nothardwarecontention proof. Sameeventcontention unchanged. Staticinstruction/resourcecountsarenotruntimegain. Onefixedworkloadonly."
+}

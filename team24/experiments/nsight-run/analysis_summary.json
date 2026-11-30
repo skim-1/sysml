@@ -1,0 +1,31 @@
+{
+  "kernels": {
+    "prepare_kernel": {
+      "start_ns": 29989839,
+      "duration_ns": 3104,
+      "stream": 7,
+      "blocks": 96,
+      "end_ns": 29992943
+    },
+    "worker_kernel": {
+      "start_ns": 30039791,
+      "duration_ns": 97997012,
+      "stream": 13,
+      "blocks": 96,
+      "end_ns": 128036803
+    },
+    "scheduler_kernel": {
+      "start_ns": 30052655,
+      "duration_ns": 97982772,
+      "stream": 14,
+      "blocks": 12,
+      "end_ns": 128035427
+    }
+  },
+  "kernel_span_ns": 98046964,
+  "summed_kernel_duration_ns": 195982888,
+  "worker_scheduler_overlap_ns": 97982772,
+  "scheduler_start_after_worker_ns": 12864,
+  "worker_end_after_scheduler_ns": 1376,
+  "interpretation": "Overlapping kernel lifetimes are not a scheduler overhead breakdown."
+}

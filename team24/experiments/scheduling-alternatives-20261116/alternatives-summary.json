@@ -1,0 +1,194 @@
+{
+  "1g-bitmap-w96-s12": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      268.4200744628906,
+      268.42803955078125,
+      268.45404052734375,
+      268.2886657714844,
+      268.4281311035156
+    ],
+    "mean_ms": 268.40379028320314,
+    "min_ms": 268.2886657714844,
+    "max_ms": 268.45404052734375,
+    "queue_policy": "published_bitmap",
+    "workers": 96,
+    "scheduler_blocks": 12,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": 8.823451314699039
+  },
+  "1g-fifo-w96-s12": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      246.6240692138672,
+      246.5926971435547,
+      246.60435485839844,
+      246.7255096435547,
+      246.66085815429688
+    ],
+    "mean_ms": 246.64149780273436,
+    "min_ms": 246.5926971435547,
+    "max_ms": 246.7255096435547,
+    "queue_policy": "fifo",
+    "workers": 96,
+    "scheduler_blocks": 12,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": 0.0
+  },
+  "4g-bitmap-w96-s12": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      202.42828369140625,
+      201.5727081298828,
+      202.53199768066406,
+      201.75999450683594,
+      201.5905303955078
+    ],
+    "mean_ms": 201.97670288085936,
+    "min_ms": 201.5727081298828,
+    "max_ms": 202.53199768066406,
+    "queue_policy": "published_bitmap",
+    "workers": 96,
+    "scheduler_blocks": 12,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": 27.15007011399424
+  },
+  "4g-fifo-w100-s8": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      160.38812255859375,
+      153.7010498046875,
+      153.7487030029297,
+      153.70130920410156,
+      153.7060089111328
+    ],
+    "mean_ms": 155.04903869628907,
+    "min_ms": 153.7010498046875,
+    "max_ms": 160.38812255859375,
+    "queue_policy": "fifo",
+    "workers": 100,
+    "scheduler_blocks": 8,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": -2.3922271225032654
+  },
+  "4g-fifo-w96-s12": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      172.79974365234375,
+      155.2025604248047,
+      155.21725463867188,
+      155.27186584472656,
+      155.75392150878906
+    ],
+    "mean_ms": 158.84906921386718,
+    "min_ms": 155.2025604248047,
+    "max_ms": 172.79974365234375,
+    "queue_policy": "fifo",
+    "workers": 96,
+    "scheduler_blocks": 12,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": 0.0
+  },
+  "4g-fifo-w96-s2": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      163.31671142578125,
+      154.55078125,
+      154.52828979492188,
+      154.5879364013672,
+      154.7777557373047
+    ],
+    "mean_ms": 156.352294921875,
+    "min_ms": 154.52828979492188,
+    "max_ms": 163.31671142578125,
+    "queue_policy": "fifo",
+    "workers": 96,
+    "scheduler_blocks": 2,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": -1.571790319168087
+  },
+  "4g-fifo-w96-s4": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      164.77926635742188,
+      154.8922576904297,
+      154.83631896972656,
+      154.79837036132812,
+      154.93772888183594
+    ],
+    "mean_ms": 156.84878845214843,
+    "min_ms": 154.79837036132812,
+    "max_ms": 164.77926635742188,
+    "queue_policy": "fifo",
+    "workers": 96,
+    "scheduler_blocks": 4,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": -1.2592335426439671
+  },
+  "4g-fifo-w96-s8": {
+    "exit_code": 0,
+    "trials_max_rank_ms": [
+      160.9886474609375,
+      154.59890747070312,
+      154.72166442871094,
+      154.62879943847656,
+      154.53109741210938
+    ],
+    "mean_ms": 155.8938232421875,
+    "min_ms": 154.53109741210938,
+    "max_ms": 160.9886474609375,
+    "queue_policy": "fifo",
+    "workers": 96,
+    "scheduler_blocks": 8,
+    "prompt_length": 115,
+    "tokens": [
+      151667,
+      198,
+      32313
+    ],
+    "all_rank_trial_tokens_match": true,
+    "relative_latency_change_pct": -1.8604112610196566
+  }
+}

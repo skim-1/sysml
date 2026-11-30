@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "cpu_tests": {
+    "check_queue_policy.py": "passed including C++17/UBSan and 5000 bitmap trials",
+    "check_dispatch_order.py": "passed current snapshot API",
+    "check_fixed_head_partitions.py": "passed",
+    "check_local_reduce_ready.py": "passed",
+    "check_runtime_alternatives.py": "passed"
+  },
+  "root_runtime_source_matches_saved_confirmation": "15/15 SHA256 hashes",
+  "launch_helper": "bash -n passed; no GPU rerun",
+  "new_gpu_experiments": false
+}

@@ -1,0 +1,27 @@
+{
+  "capture": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/profile-reference",
+  "warmups": 10,
+  "passes": 17,
+  "used_for_search_or_candidate_selection": false,
+  "results": [
+    {
+      "family": "math",
+      "baseline_bound_ns": 152464416,
+      "candidate_bound_ns": 152454400,
+      "reduction_ns": 10016
+    },
+    {
+      "family": "communication",
+      "baseline_bound_ns": 152464416,
+      "candidate_bound_ns": 152525280,
+      "reduction_ns": -60864
+    },
+    {
+      "family": "reductions",
+      "baseline_bound_ns": 152464416,
+      "candidate_bound_ns": 152534464,
+      "reduction_ns": -70048
+    }
+  ],
+  "limit": "Unseen instrumented durations fixed; model validation only, not a GPU latency prediction or extra independent GPU benchmark."
+}

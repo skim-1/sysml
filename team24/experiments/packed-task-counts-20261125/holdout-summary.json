@@ -1,0 +1,123 @@
+{
+  "selected": "compile-dependency",
+  "fresh_pairs": [
+    {
+      "reference": 144.08258056640625,
+      "candidate": 144.06352996826172,
+      "benefit_ms": 0.01905059814453125
+    },
+    {
+      "candidate": 143.43675231933594,
+      "reference": 144.5078887939453,
+      "benefit_ms": 1.071136474609375
+    },
+    {
+      "reference": 143.10193634033203,
+      "candidate": 143.114990234375,
+      "benefit_ms": -0.01305389404296875
+    },
+    {
+      "candidate": 144.15103912353516,
+      "reference": 144.1063690185547,
+      "benefit_ms": -0.04467010498046875
+    },
+    {
+      "reference": 144.4316635131836,
+      "candidate": 143.89131927490234,
+      "benefit_ms": 0.54034423828125
+    },
+    {
+      "candidate": 145.12479400634766,
+      "reference": 143.60785675048828,
+      "benefit_ms": -1.516937255859375
+    },
+    {
+      "reference": 143.034912109375,
+      "candidate": 145.78880310058594,
+      "benefit_ms": -2.7538909912109375
+    },
+    {
+      "candidate": 144.2307357788086,
+      "reference": 143.2046890258789,
+      "benefit_ms": -1.0260467529296875
+    },
+    {
+      "reference": 144.33020782470703,
+      "candidate": 142.76266479492188,
+      "benefit_ms": 1.5675430297851562
+    },
+    {
+      "candidate": 148.1768035888672,
+      "reference": 143.8120346069336,
+      "benefit_ms": -4.364768981933594
+    },
+    {
+      "reference": 143.09024047851562,
+      "candidate": 142.99913787841797,
+      "benefit_ms": 0.09110260009765625
+    },
+    {
+      "candidate": 143.05252838134766,
+      "reference": 144.33355712890625,
+      "benefit_ms": 1.2810287475585938
+    }
+  ],
+  "arms": {
+    "reference": {
+      "process_medians_ms": [
+        144.08258056640625,
+        144.5078887939453,
+        143.10193634033203,
+        144.1063690185547,
+        144.4316635131836,
+        143.60785675048828,
+        143.034912109375,
+        143.2046890258789,
+        144.33020782470703,
+        143.8120346069336,
+        143.09024047851562,
+        144.33355712890625
+      ],
+      "median_process_ms": 143.94730758666992,
+      "mean_process_ms": 143.80366134643555,
+      "range_ms": [
+        143.034912109375,
+        144.5078887939453
+      ]
+    },
+    "candidate": {
+      "process_medians_ms": [
+        144.06352996826172,
+        143.43675231933594,
+        143.114990234375,
+        144.15103912353516,
+        143.89131927490234,
+        145.12479400634766,
+        145.78880310058594,
+        144.2307357788086,
+        142.76266479492188,
+        148.1768035888672,
+        142.99913787841797,
+        143.05252838134766
+      ],
+      "median_process_ms": 143.97742462158203,
+      "mean_process_ms": 144.23275820414224,
+      "range_ms": [
+        142.76266479492188,
+        148.1768035888672
+      ]
+    }
+  },
+  "mean_paired_benefit_ms": -0.42909685770670575,
+  "descriptive_95pct_t_interval_ms": [
+    -1.5350427822469892,
+    0.6768490668335776
+  ],
+  "median_ratio_speedup": 0.9997908211305261,
+  "interval_excludes_no_benefit": false,
+  "limits": [
+    "Screening excluded. Twelve process pairs are the uncertainty units, not 720 repeated invocations.",
+    "Single workload/allocation. Candidate selected using separate screening data, excluded here.",
+    "Fixed-duration training bounds are not predictions for uninstrumented latency."
+  ]
+}

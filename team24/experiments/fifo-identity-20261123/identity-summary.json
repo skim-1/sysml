@@ -1,0 +1,201 @@
+{
+  "arms": {
+    "reference": {
+      "process_medians_ms": [
+        156.2801742553711,
+        155.48805236816406,
+        156.26834869384766
+      ],
+      "median_process_ms": 156.26834869384766,
+      "mean_process_ms": 156.01219177246094,
+      "range_ms": [
+        155.48805236816406,
+        156.2801742553711
+      ]
+    },
+    "sync": {
+      "process_medians_ms": [
+        156.1666030883789,
+        155.080322265625,
+        156.43875122070312
+      ],
+      "median_process_ms": 156.1666030883789,
+      "mean_process_ms": 155.89522552490234,
+      "range_ms": [
+        155.080322265625,
+        156.43875122070312
+      ]
+    },
+    "state": {
+      "process_medians_ms": [
+        155.39183044433594,
+        155.6484375,
+        154.84264373779297
+      ],
+      "median_process_ms": 155.39183044433594,
+      "mean_process_ms": 155.29430389404297,
+      "range_ms": [
+        154.84264373779297,
+        155.6484375
+      ]
+    },
+    "split": {
+      "process_medians_ms": [
+        153.4098129272461,
+        154.5904998779297,
+        153.65825653076172
+      ],
+      "median_process_ms": 153.65825653076172,
+      "mean_process_ms": 153.88618977864584,
+      "range_ms": [
+        153.4098129272461,
+        154.5904998779297
+      ]
+    },
+    "unified": {
+      "process_medians_ms": [
+        157.41111755371094,
+        157.85601806640625,
+        158.41302490234375
+      ],
+      "median_process_ms": 157.85601806640625,
+      "mean_process_ms": 157.8933868408203,
+      "range_ms": [
+        157.41111755371094,
+        158.41302490234375
+      ]
+    }
+  },
+  "paired_blocks": [
+    {
+      "reference": 156.2801742553711,
+      "sync": 156.1666030883789,
+      "state": 155.39183044433594,
+      "split": 153.4098129272461,
+      "unified": 157.41111755371094
+    },
+    {
+      "unified": 157.85601806640625,
+      "split": 154.5904998779297,
+      "state": 155.6484375,
+      "sync": 155.080322265625,
+      "reference": 155.48805236816406
+    },
+    {
+      "state": 154.84264373779297,
+      "reference": 156.26834869384766,
+      "unified": 158.41302490234375,
+      "sync": 156.43875122070312,
+      "split": 153.65825653076172
+    }
+  ],
+  "comparisons": [
+    {
+      "control": "sync",
+      "paired_slowdown_ms": [
+        -0.1135711669921875,
+        -0.4077301025390625,
+        0.17040252685546875
+      ],
+      "mean_paired_slowdown_ms": -0.11696624755859375,
+      "descriptive_95pct_t_interval_ms": [
+        -0.8350839259527806,
+        0.6011514308355931
+      ],
+      "caution": "Three fresh process blocks only; four comparisons, no multiplicity correction"
+    },
+    {
+      "control": "state",
+      "paired_slowdown_ms": [
+        -0.8883438110351562,
+        0.1603851318359375,
+        -1.4257049560546875
+      ],
+      "mean_paired_slowdown_ms": -0.7178878784179688,
+      "descriptive_95pct_t_interval_ms": [
+        -2.7217601197689927,
+        1.2859843629330552
+      ],
+      "caution": "Three fresh process blocks only; four comparisons, no multiplicity correction"
+    },
+    {
+      "control": "split",
+      "paired_slowdown_ms": [
+        -2.870361328125,
+        -0.897552490234375,
+        -2.6100921630859375
+      ],
+      "mean_paired_slowdown_ms": -2.126001993815104,
+      "descriptive_95pct_t_interval_ms": [
+        -4.788496049796901,
+        0.5364920621666927
+      ],
+      "caution": "Three fresh process blocks only; four comparisons, no multiplicity correction"
+    },
+    {
+      "control": "unified",
+      "paired_slowdown_ms": [
+        1.1309432983398438,
+        2.3679656982421875,
+        2.1446762084960938
+      ],
+      "mean_paired_slowdown_ms": 1.881195068359375,
+      "descriptive_95pct_t_interval_ms": [
+        0.2435041544116432,
+        3.518885982307107
+      ],
+      "caution": "Three fresh process blocks only; four comparisons, no multiplicity correction"
+    }
+  ],
+  "instrumentation_scopes": [
+    {
+      "case": "osprofile-reference",
+      "max_rank_ms": 157.22061157226562,
+      "warmups": 10
+    },
+    {
+      "case": "osprofile-unified",
+      "max_rank_ms": 156.90133666992188,
+      "warmups": 10
+    },
+    {
+      "case": "profile-reference",
+      "max_rank_ms": 190.2001953125,
+      "warmups": 10
+    },
+    {
+      "case": "profile-unified",
+      "max_rank_ms": 194.2001953125,
+      "warmups": 10
+    }
+  ],
+  "full_trace_worker_ownership_checks": [
+    {
+      "rank": 0,
+      "passes": 17,
+      "workers_by_task_identical": true
+    },
+    {
+      "rank": 1,
+      "passes": 17,
+      "workers_by_task_identical": true
+    },
+    {
+      "rank": 2,
+      "passes": 17,
+      "workers_by_task_identical": true
+    },
+    {
+      "rank": 3,
+      "passes": 17,
+      "workers_by_task_identical": true
+    }
+  ],
+  "limits": [
+    "Only three fresh processes per arm; screen/anchor excluded from paired comparison.",
+    "Numerical checks establish agreement with FIFO, not an independent full-model reference.",
+    "Static stack and instruction counts are compiled allocations, not measured executed spill cost.",
+    "Zero-lending controls preserve FIFO control routing and worker ownership. Active lending also changes resource count/assignment; subtracting timings does not isolate one cause.",
+    "Full and scheduler-only tracing change code and runtime; one instrumented invocation per scope, not a speedup measurement."
+  ]
+}

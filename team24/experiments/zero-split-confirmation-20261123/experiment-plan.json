@@ -1,0 +1,16 @@
+{
+  "objective": "Independently confirm the zero-lending split-path lead observed in run 26",
+  "selection": "Candidate fixed before this allocation. Run-26 timings are excluded from confirmation.",
+  "candidate": "FIFO queues with dynamic_state runtime, zero borrowed blocks, split worker entry, original FIFO control routing",
+  "reference": "Original FIFO",
+  "workload": "Qwen3-8B, 115 formatted input tokens, 3 generated tokens, batch 1, 17 graph passes, four A100s",
+  "fixed": "100 workers, 8 scheduler CTAs, 100 head partitions, two receive buffers, local reduction guard, exact task graph",
+  "warmups": 10,
+  "measured_invocations_per_process": 30,
+  "fresh_pairs": 6,
+  "order": ["reference","candidate","candidate","reference","reference","candidate","candidate","reference","reference","candidate","candidate","reference"],
+  "profiles": "One separate assigned SM-profiler invocation per arm after ten warmups",
+  "validation": "Bitwise selected active-row tensors against FIFO, reduction sums, counters, partial argmax, tokens, exact graph identity, zero-role counters, full-trace worker assignment identity",
+  "primary_metric": "Paired difference of process medians of max-rank CUDA-event duration; descriptive 95% t interval",
+  "limitations": "This is a runtime/compiler-configuration confirmation, not work stealing or dynamic reassignment. No block is actually lent. Compiled instruction/stack counts do not identify a cause. No speedup claimed before confirmation."
+}

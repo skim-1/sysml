@@ -1,0 +1,41 @@
+"""Download compact evidence after a run; preserve large raw traces remotely."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+
+name = sys.argv[1]
+assert re.fullmatch(r'[a-z0-9-]+-\d+', name)
+socket = sys.argv[2] if len(sys.argv) > 2 else '/tmp/team24-mpk-runtime-v5'
+folder = Path(__file__).resolve().parents[1] / name.rsplit('-', 1)[0]
+folder.mkdir(exist_ok=True)
+remote_base = '/pscratch/sd/r/rb895/team24-mpk/runs'
+script = '''from pathlib import Path
+import tarfile
+p=Path(BASE)/NAME;path=p.parent/(p.name+'-compact-evidence.tar.gz')
+with tarfile.open(path,'w:gz') as out:
+ for f in p.iterdir():
+  if f.is_file() and (f.suffix in ['.json','.py','.sh','.log','.tsv','.txt','.csv'] or f.name=='executed-source-overlay.tar.gz'):
+   out.add(f,arcname=f.name)
+  elif f.is_dir() and f.name not in ['source','__pycache__']:
+   for child in f.iterdir():
+    if child.is_file() and (child.name in ['case-config.json','output.json','run.log','exit-code.txt','gpu-state.txt','global-chain-tasks.csv','fifo-chain-tasks.csv'] or child.name.endswith('.trials.json') or child.name.endswith('.validation.json') or (child.suffix=='.npz' and child.name.startswith('block-timeline-'))):
+     out.add(child,arcname=str(child.relative_to(p)))
+print(path.stat().st_size)
+'''
+script = f'BASE={remote_base!r}\nNAME={name!r}\n' + script
+subprocess.run(['ssh', '-S', socket, '-o', 'BatchMode=yes', 'rb895@perlmutter.nersc.gov', 'python3 -'],
+               input=script, text=True, check=True)
+archive = folder / 'compact-evidence.tar.gz'
+subprocess.run(['scp', '-o', 'BatchMode=yes', '-o', f'ControlPath={socket}',
+                f'rb895@perlmutter.nersc.gov:{remote_base}/{name}-compact-evidence.tar.gz', str(archive)], check=True)
+with tarfile.open(archive) as compressed:
+    compressed.extractall(folder / 'evidence', filter='data')
+for filename in ['latency-summary.json', 'correctness-analysis.json', 'profile-accounting.json',
+                 'fast-selection.json', 'source-sha256.json', 'executed-source-overlay.tar.gz',
+                 'wait-causes-and-global-bounds.json', 'local-chain-bounds.json', 'identical-task-graphs.json']:
+    saved = folder / 'evidence' / filename
+    if saved.exists():
+        (folder / filename).write_bytes(saved.read_bytes())
+print('Saved compact evidence:', folder)

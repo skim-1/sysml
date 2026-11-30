@@ -1,0 +1,26 @@
+{
+  "cpu_only": true,
+  "results": [
+    {
+      "batch": 1,
+      "published_updates": 509099,
+      "exact_fifo": true,
+      "partial_event_flush": true,
+      "immediate_control_and_termination": true
+    },
+    {
+      "batch": 4,
+      "published_updates": 128936,
+      "exact_fifo": true,
+      "partial_event_flush": true,
+      "immediate_control_and_termination": true
+    },
+    {
+      "batch": 16,
+      "published_updates": 33468,
+      "exact_fifo": true,
+      "partial_event_flush": true,
+      "immediate_control_and_termination": true
+    }
+  ]
+}

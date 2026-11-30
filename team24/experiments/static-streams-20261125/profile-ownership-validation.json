@@ -1,0 +1,30 @@
+[
+  {
+    "rank": 0,
+    "passes": 17,
+    "ordinary_tasks_per_epoch": 29946,
+    "graph_identical_and_stable_control_assignment_matches": true,
+    "rotating_to_stable_owner_differences": 30300
+  },
+  {
+    "rank": 1,
+    "passes": 17,
+    "ordinary_tasks_per_epoch": 29946,
+    "graph_identical_and_stable_control_assignment_matches": true,
+    "rotating_to_stable_owner_differences": 30300
+  },
+  {
+    "rank": 2,
+    "passes": 17,
+    "ordinary_tasks_per_epoch": 29946,
+    "graph_identical_and_stable_control_assignment_matches": true,
+    "rotating_to_stable_owner_differences": 30300
+  },
+  {
+    "rank": 3,
+    "passes": 17,
+    "ordinary_tasks_per_epoch": 29946,
+    "graph_identical_and_stable_control_assignment_matches": true,
+    "rotating_to_stable_owner_differences": 30300
+  }
+]

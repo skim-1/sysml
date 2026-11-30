@@ -1,0 +1,35 @@
+{
+  "cpu_only": true,
+  "graphs": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled",
+  "ranks": [
+    {
+      "rank": 0,
+      "local_dependent_tasks": 25337,
+      "unique_local_dependencies": 6727,
+      "unchanged_nvshmem_dependent_tasks": 4608,
+      "every_local_dependency_has_expected_same_gpu_producers": true
+    },
+    {
+      "rank": 1,
+      "local_dependent_tasks": 25337,
+      "unique_local_dependencies": 6727,
+      "unchanged_nvshmem_dependent_tasks": 4608,
+      "every_local_dependency_has_expected_same_gpu_producers": true
+    },
+    {
+      "rank": 2,
+      "local_dependent_tasks": 25337,
+      "unique_local_dependencies": 6727,
+      "unchanged_nvshmem_dependent_tasks": 4608,
+      "every_local_dependency_has_expected_same_gpu_producers": true
+    },
+    {
+      "rank": 3,
+      "local_dependent_tasks": 25337,
+      "unique_local_dependencies": 6727,
+      "unchanged_nvshmem_dependent_tasks": 4608,
+      "every_local_dependency_has_expected_same_gpu_producers": true
+    }
+  ],
+  "limit": "Checks graph ownership/counts, not GPU memory ordering or all possible model graphs."
+}

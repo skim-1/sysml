@@ -1,0 +1,24 @@
+{
+  "selected": "compile-gridreference",
+  "candidates": [
+    {
+      "candidate": "compile-argreference",
+      "process_medians_ms": [
+        155.73995208740234,
+        158.0572509765625,
+        156.7217788696289
+      ],
+      "mean_process_median_ms": 156.83966064453125
+    },
+    {
+      "candidate": "compile-gridreference",
+      "process_medians_ms": [
+        155.7271957397461,
+        154.26979064941406,
+        154.2510223388672
+      ],
+      "mean_process_median_ms": 154.74933624267578
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

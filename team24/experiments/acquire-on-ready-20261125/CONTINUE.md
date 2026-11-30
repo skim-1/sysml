@@ -1,0 +1,19 @@
+# STOPPED — do not resume
+
+User explicitly stopped hill-climbing. Goal is paused. Job62010907 was canceled;post/finalizewaiters were stopped. Seventeenfreshprocessescompleted,repeat18wasinterrupted;no complete12-pairresultorprofiles. Do not start63ornewexperiments. See stopped-at-user-request.json and ../consolidated-findings-20261126/README.md.
+
+## Historical running-state record
+
+# Active study62
+
+SSH `/tmp/team24-mpk-runtime-v16` authenticatedbackgroundmaster. Remote `/pscratch/sd/r/rb895/team24-mpk/runs/acquire-on-ready-20261125-62`. GPUjob62010907 on nid200488,owner1247326,post1250380,finalize1250381. Launched19:10PST Nov25. NootherGPUallocation.
+
+Implementedfromcleanparent34:mode0original;mode1firstacquirefastpath,relaxedsys64readwhileblocked,confirmingacquiresys64beforeordinarylocalcompute;mode2samepluslocalreductionguard. Existing sleeps,CTAbarrier,releases,NVSHMEM,64bitcounters,FIFO,math,tiles,GPUallocationsunchanged. Source17frozenfiles,3changed(mp k_atoms.cuh,persistent_kernel.cuh,Pythonpersistent.py);121taskfilesunchanged. Sourcecache/scopechecks and3CUDApreflights pass. Kernelresources255/896/2288same. Defaultcontrol21288instructions differsfrom34only19assertlineconstantsverifiedsameasserttexts. Mode1entry21336/mode221360;staticcountsnotperformance. GeneratedloopswithoutCCTL:control0,ordinary2,both4;allsixencodedrelaxedexitpathsreviewedwithconfirmload+CCTLandfailedconfirmationretry. Thisisstaticreview,notformalmemoryproof.
+
+Beforemodeltests,CUDAdiagnosticactualMPKhelperspassedall16,000publicationrounds:100producerCTAs×128payloads,oneconsumer,1000rounds×4original/deferredwaitforms×4GPUs=204,800,000payloadchecks. Source/binary/commandhashesinpublication-build.json;runtimepassinpublication-validation.json. Notperformancetiming.
+
+35bareprocesses(2eligiblevariants)+2assignedcaptures=>5688numeric/configchecks. Eachbare10warmups30measurements;3screenprocessespervariant;selectlowestmean;12freshcounterbalancedprocesspairsagainstexactcachedcurrentincumbent;allvalidobservationsretained,df11interval. PositivefirstCIplusallchecks/freeze required before63independentallocation(excludefirstnode)usingexactcachedlibs;two positiveintervalsrequiredfornewgain. Baselinecurrent100workers/8schedulerFIFOzero-lendingincumbentnotchanged. NewgainNOTyetachieved.
+
+GPUdriver/sourceimmutableonce launched. Do not restartstudiesinplace. PostprocessanalyzesSMprofiles,chains,ownership;finalizer sourceaudits/freezesafterpost0. Needpollactualjob62010907logs/exit,initialcandidate numericchecks,screens,freshpairs,profiles. Prepare62reportwriterfrom60butdeferredmode/method/17source andpublicationtest. Afterpost0collect/freeze/allsourcehashverify/patchvs34/plotsvisualQA/ZIPCRC&local+remoteSHA. Ifpositivefirstresultfinishthen63;ifnegativekeepincumbent.
+
+60finishednegativeall5208checks;meanbenefit−0.350945ms CI[-1.655241,+0.953351]. ZIP1b7cdad6fb8e12e7925de7a973a76ecac80c0d65ef1109f7b51a09f335ddcad3verifiedremote. 54negative6168checks,+.303CI[-.387,+.993]. Originalpreviousgo alturnwasprogress(actualevidence/artifacts),notblocked.

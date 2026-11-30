@@ -1,0 +1,22 @@
+[
+  {
+    "rank": 0,
+    "passes": 17,
+    "graph_and_fifo_worker_assignment_identical": true
+  },
+  {
+    "rank": 1,
+    "passes": 17,
+    "graph_and_fifo_worker_assignment_identical": true
+  },
+  {
+    "rank": 2,
+    "passes": 17,
+    "graph_and_fifo_worker_assignment_identical": true
+  },
+  {
+    "rank": 3,
+    "passes": 17,
+    "graph_and_fifo_worker_assignment_identical": true
+  }
+]

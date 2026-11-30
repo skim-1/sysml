@@ -1,0 +1,1088 @@
+{
+  "scope": {
+    "model": "Qwen/Qwen3-8B",
+    "input_tokens": 115,
+    "output_tokens": 3,
+    "batch": 1,
+    "initial_job": 61437056,
+    "diagnostic_job": 61438150
+  },
+  "initial": {
+    "1g-bitmap-w96-s12": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        268.4200744628906,
+        268.42803955078125,
+        268.45404052734375,
+        268.2886657714844,
+        268.4281311035156
+      ],
+      "mean_ms": 268.40379028320314,
+      "min_ms": 268.2886657714844,
+      "max_ms": 268.45404052734375,
+      "queue_policy": "published_bitmap",
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": 8.823451314699039
+    },
+    "1g-fifo-w96-s12": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        246.6240692138672,
+        246.5926971435547,
+        246.60435485839844,
+        246.7255096435547,
+        246.66085815429688
+      ],
+      "mean_ms": 246.64149780273436,
+      "min_ms": 246.5926971435547,
+      "max_ms": 246.7255096435547,
+      "queue_policy": "fifo",
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": 0.0
+    },
+    "4g-bitmap-w96-s12": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        202.42828369140625,
+        201.5727081298828,
+        202.53199768066406,
+        201.75999450683594,
+        201.5905303955078
+      ],
+      "mean_ms": 201.97670288085936,
+      "min_ms": 201.5727081298828,
+      "max_ms": 202.53199768066406,
+      "queue_policy": "published_bitmap",
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": 27.15007011399424
+    },
+    "4g-fifo-w100-s8": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        160.38812255859375,
+        153.7010498046875,
+        153.7487030029297,
+        153.70130920410156,
+        153.7060089111328
+      ],
+      "mean_ms": 155.04903869628907,
+      "min_ms": 153.7010498046875,
+      "max_ms": 160.38812255859375,
+      "queue_policy": "fifo",
+      "workers": 100,
+      "scheduler_blocks": 8,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": -2.3922271225032654
+    },
+    "4g-fifo-w96-s12": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        172.79974365234375,
+        155.2025604248047,
+        155.21725463867188,
+        155.27186584472656,
+        155.75392150878906
+      ],
+      "mean_ms": 158.84906921386718,
+      "min_ms": 155.2025604248047,
+      "max_ms": 172.79974365234375,
+      "queue_policy": "fifo",
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": 0.0
+    },
+    "4g-fifo-w96-s2": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        163.31671142578125,
+        154.55078125,
+        154.52828979492188,
+        154.5879364013672,
+        154.7777557373047
+      ],
+      "mean_ms": 156.352294921875,
+      "min_ms": 154.52828979492188,
+      "max_ms": 163.31671142578125,
+      "queue_policy": "fifo",
+      "workers": 96,
+      "scheduler_blocks": 2,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": -1.571790319168087
+    },
+    "4g-fifo-w96-s4": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        164.77926635742188,
+        154.8922576904297,
+        154.83631896972656,
+        154.79837036132812,
+        154.93772888183594
+      ],
+      "mean_ms": 156.84878845214843,
+      "min_ms": 154.79837036132812,
+      "max_ms": 164.77926635742188,
+      "queue_policy": "fifo",
+      "workers": 96,
+      "scheduler_blocks": 4,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": -1.2592335426439671
+    },
+    "4g-fifo-w96-s8": {
+      "exit_code": 0,
+      "trials_max_rank_ms": [
+        160.9886474609375,
+        154.59890747070312,
+        154.72166442871094,
+        154.62879943847656,
+        154.53109741210938
+      ],
+      "mean_ms": 155.8938232421875,
+      "min_ms": 154.53109741210938,
+      "max_ms": 160.9886474609375,
+      "queue_policy": "fifo",
+      "workers": 96,
+      "scheduler_blocks": 8,
+      "prompt_length": 115,
+      "tokens": [
+        151667,
+        198,
+        32313
+      ],
+      "all_rank_trial_tokens_match": true,
+      "relative_latency_change_pct": -1.8604112610196566
+    }
+  },
+  "static_redistribution_repeats": {
+    "1-4g-fifo-w96-s12": {
+      "trials_max_rank_ms": [
+        155.67420959472656,
+        155.64630126953125,
+        155.6117401123047,
+        155.684326171875,
+        155.68313598632812,
+        155.6676788330078,
+        156.28746032714844,
+        155.69580078125,
+        155.74925231933594,
+        155.65548706054688
+      ],
+      "mean_ms": 155.73553924560548,
+      "min_ms": 155.6117401123047,
+      "max_ms": 156.28746032714844,
+      "all_tokens_match": true
+    },
+    "2-4g-fifo-w100-s8": {
+      "trials_max_rank_ms": [
+        154.50169372558594,
+        154.55197143554688,
+        154.48931884765625,
+        154.96397399902344,
+        154.71270751953125,
+        154.583740234375,
+        154.6269073486328,
+        154.6280975341797,
+        154.52096557617188,
+        154.89369201660156
+      ],
+      "mean_ms": 154.64730682373047,
+      "min_ms": 154.48931884765625,
+      "max_ms": 154.96397399902344,
+      "all_tokens_match": true
+    },
+    "3-4g-fifo-w100-s8": {
+      "trials_max_rank_ms": [
+        153.6486358642578,
+        154.37542724609375,
+        154.51622009277344,
+        153.70278930664062,
+        153.71372985839844,
+        153.58950805664062,
+        154.0162811279297,
+        153.74864196777344,
+        153.6853485107422,
+        153.86087036132812
+      ],
+      "mean_ms": 153.8857452392578,
+      "min_ms": 153.58950805664062,
+      "max_ms": 154.51622009277344,
+      "all_tokens_match": true
+    },
+    "4-4g-fifo-w96-s12": {
+      "trials_max_rank_ms": [
+        154.60870361328125,
+        154.62973022460938,
+        154.4974365234375,
+        154.63510131835938,
+        154.55996704101562,
+        154.70870971679688,
+        154.69314575195312,
+        154.73837280273438,
+        154.7010498046875,
+        154.72186279296875
+      ],
+      "mean_ms": 154.64940795898437,
+      "min_ms": 154.4974365234375,
+      "max_ms": 154.73837280273438,
+      "all_tokens_match": true
+    }
+  },
+  "static_redistribution_means_ms": {
+    "baseline": 155.1924736022949,
+    "static_redistribution": 154.26652603149415
+  },
+  "static_redistribution_latency_change_pct": -0.5966446370161305,
+  "fixed_worker_repeat_blocks": {
+    "1-s12": {
+      "scheduler_blocks": 12,
+      "workers": 96,
+      "trials_max_rank_ms": [
+        154.66934204101562,
+        154.759521484375,
+        154.97222900390625,
+        154.68873596191406,
+        154.9812774658203,
+        155.00186157226562,
+        155.04115295410156,
+        154.86972045898438,
+        154.85833740234375,
+        154.8021697998047
+      ],
+      "mean_ms": 154.86443481445312,
+      "all_tokens_match": true
+    },
+    "2-s8": {
+      "scheduler_blocks": 8,
+      "workers": 96,
+      "trials_max_rank_ms": [
+        154.59117126464844,
+        154.51968383789062,
+        154.7349090576172,
+        154.6017303466797,
+        154.9858856201172,
+        155.22720336914062,
+        154.6478729248047,
+        154.7150115966797,
+        154.69696044921875,
+        154.68885803222656
+      ],
+      "mean_ms": 154.74092864990234,
+      "all_tokens_match": true
+    },
+    "3-s8": {
+      "scheduler_blocks": 8,
+      "workers": 96,
+      "trials_max_rank_ms": [
+        154.85813903808594,
+        154.81430053710938,
+        154.76707458496094,
+        154.89007568359375,
+        155.01382446289062,
+        154.9397430419922,
+        154.8936004638672,
+        154.93734741210938,
+        155.06930541992188,
+        154.93711853027344
+      ],
+      "mean_ms": 154.91205291748048,
+      "all_tokens_match": true
+    },
+    "4-s12": {
+      "scheduler_blocks": 12,
+      "workers": 96,
+      "trials_max_rank_ms": [
+        155.6689910888672,
+        155.64163208007812,
+        155.74887084960938,
+        155.7895050048828,
+        155.87811279296875,
+        155.76553344726562,
+        155.87461853027344,
+        155.7427215576172,
+        156.0154571533203,
+        155.69606018066406
+      ],
+      "mean_ms": 155.7821502685547,
+      "all_tokens_match": true
+    }
+  },
+  "fixed_worker_means": {
+    "12": {
+      "mean_ms": 155.32329254150392,
+      "trials_ms": [
+        154.66934204101562,
+        154.759521484375,
+        154.97222900390625,
+        154.68873596191406,
+        154.9812774658203,
+        155.00186157226562,
+        155.04115295410156,
+        154.86972045898438,
+        154.85833740234375,
+        154.8021697998047,
+        155.6689910888672,
+        155.64163208007812,
+        155.74887084960938,
+        155.7895050048828,
+        155.87811279296875,
+        155.76553344726562,
+        155.87461853027344,
+        155.7427215576172,
+        156.0154571533203,
+        155.69606018066406
+      ],
+      "measured_trials": 20,
+      "process_blocks": 2
+    },
+    "8": {
+      "mean_ms": 154.8264907836914,
+      "trials_ms": [
+        154.59117126464844,
+        154.51968383789062,
+        154.7349090576172,
+        154.6017303466797,
+        154.9858856201172,
+        155.22720336914062,
+        154.6478729248047,
+        154.7150115966797,
+        154.69696044921875,
+        154.68885803222656,
+        154.85813903808594,
+        154.81430053710938,
+        154.76707458496094,
+        154.89007568359375,
+        155.01382446289062,
+        154.9397430419922,
+        154.8936004638672,
+        154.93734741210938,
+        155.06930541992188,
+        154.93711853027344
+      ],
+      "measured_trials": 20,
+      "process_blocks": 2
+    }
+  },
+  "fixed_worker_latency_change_pct": -0.3198501330248016,
+  "profiled": {
+    "baseline": {
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "cuda_max_rank_trials_ms": [
+        193.74911499023438,
+        189.6941375732422
+      ],
+      "mean_cuda_max_rank_ms": 191.72162628173828,
+      "mean_rank_span_ms": 191.38250399999998,
+      "phase_ms_per_worker": {
+        "compute": 58.56912729166667,
+        "communication_task": 19.151061333333335,
+        "dependency_poll": 92.72108691666666,
+        "ready_selection_wait": 0.0,
+        "signaling": 4.664030125,
+        "queue_load": 1.6476619583333334,
+        "barrier": 1.5596217916666666,
+        "other": 13.069914583333336
+      },
+      "scheduler_processing_fraction": 0.052264663503600296,
+      "ranks_trials": [
+        {
+          "rank": 0,
+          "trial": 0,
+          "span_ms": 193.61936,
+          "phase_ms_per_worker": {
+            "compute": 59.507375,
+            "communication_task": 19.795359,
+            "dependency_poll": 93.46486166666668,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.651647666666667,
+            "queue_load": 1.648148,
+            "barrier": 1.5524793333333333,
+            "other": 12.999489333333315
+          },
+          "scheduler_processing_fraction": 0.05195802739213625,
+          "scheduler_queue_fraction": 0.9478975113251767
+        },
+        {
+          "rank": 0,
+          "trial": 1,
+          "span_ms": 189.135424,
+          "phase_ms_per_worker": {
+            "compute": 59.94043666666666,
+            "communication_task": 19.72363066666667,
+            "dependency_poll": 88.59238866666666,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.637028,
+            "queue_load": 1.6818813333333333,
+            "barrier": 1.554405,
+            "other": 13.00565366666666
+          },
+          "scheduler_processing_fraction": 0.05320611164735868,
+          "scheduler_queue_fraction": 0.9466385320104345
+        },
+        {
+          "rank": 1,
+          "trial": 0,
+          "span_ms": 193.632928,
+          "phase_ms_per_worker": {
+            "compute": 57.960560666666666,
+            "communication_task": 18.77919533333333,
+            "dependency_poll": 95.857021,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.652007,
+            "queue_load": 1.6409256666666667,
+            "barrier": 1.5508223333333333,
+            "other": 13.192395999999974
+          },
+          "scheduler_processing_fraction": 0.051919562779265294,
+          "scheduler_queue_fraction": 0.9479333782756636
+        },
+        {
+          "rank": 1,
+          "trial": 1,
+          "span_ms": 189.16672,
+          "phase_ms_per_worker": {
+            "compute": 58.078743333333335,
+            "communication_task": 18.76033766666667,
+            "dependency_poll": 91.29170766666667,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.656413333333333,
+            "queue_load": 1.639696,
+            "barrier": 1.551423,
+            "other": 13.188399000000032
+          },
+          "scheduler_processing_fraction": 0.05313506451368507,
+          "scheduler_queue_fraction": 0.9467127504980928
+        },
+        {
+          "rank": 2,
+          "trial": 0,
+          "span_ms": 193.613568,
+          "phase_ms_per_worker": {
+            "compute": 58.77471466666666,
+            "communication_task": 19.497623333333333,
+            "dependency_poll": 93.680481,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.817126333333333,
+            "queue_load": 1.6833066666666667,
+            "barrier": 1.6162043333333334,
+            "other": 13.54411166666668
+          },
+          "scheduler_processing_fraction": 0.05334462245707365,
+          "scheduler_queue_fraction": 0.9465005360870117
+        },
+        {
+          "rank": 2,
+          "trial": 1,
+          "span_ms": 189.14016,
+          "phase_ms_per_worker": {
+            "compute": 58.242670333333336,
+            "communication_task": 18.921110666666667,
+            "dependency_poll": 91.15274033333333,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.638844,
+            "queue_load": 1.6277956666666666,
+            "barrier": 1.551192,
+            "other": 13.005807000000033
+          },
+          "scheduler_processing_fraction": 0.05230111162057716,
+          "scheduler_queue_fraction": 0.9475472883078783
+        },
+        {
+          "rank": 3,
+          "trial": 0,
+          "span_ms": 193.604544,
+          "phase_ms_per_worker": {
+            "compute": 57.961274,
+            "communication_task": 18.87808766666667,
+            "dependency_poll": 96.14235933333333,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.627763666666667,
+            "queue_load": 1.6346353333333332,
+            "barrier": 1.5499066666666668,
+            "other": 12.810517333333337
+          },
+          "scheduler_processing_fraction": 0.050534736922268134,
+          "scheduler_queue_fraction": 0.9493182781168165
+        },
+        {
+          "rank": 3,
+          "trial": 1,
+          "span_ms": 189.147328,
+          "phase_ms_per_worker": {
+            "compute": 58.087243666666666,
+            "communication_task": 18.85314633333333,
+            "dependency_poll": 91.58713566666667,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.631411,
+            "queue_load": 1.624907,
+            "barrier": 1.5505416666666667,
+            "other": 12.812942666666657
+          },
+          "scheduler_processing_fraction": 0.051718070696438134,
+          "scheduler_queue_fraction": 0.9481250986162664
+        }
+      ]
+    },
+    "published-bitmap": {
+      "workers": 96,
+      "scheduler_blocks": 12,
+      "cuda_max_rank_trials_ms": [
+        247.75894165039062,
+        247.1934356689453
+      ],
+      "mean_cuda_max_rank_ms": 247.47618865966797,
+      "mean_rank_span_ms": 246.97500399999998,
+      "phase_ms_per_worker": {
+        "compute": 56.117197625,
+        "communication_task": 18.24627195833333,
+        "dependency_poll": 6.55335575,
+        "ready_selection_wait": 138.62583179166666,
+        "signaling": 4.939618291666667,
+        "queue_load": 1.7540630416666667,
+        "barrier": 1.5590703750000001,
+        "other": 19.179595166666658
+      },
+      "scheduler_processing_fraction": 0.03984556292858829,
+      "ranks_trials": [
+        {
+          "rank": 0,
+          "trial": 0,
+          "span_ms": 247.207104,
+          "phase_ms_per_worker": {
+            "compute": 56.634101,
+            "communication_task": 18.330572333333333,
+            "dependency_poll": 6.626904333333333,
+            "ready_selection_wait": 138.08892833333334,
+            "signaling": 4.94206,
+            "queue_load": 1.7670603333333332,
+            "barrier": 1.559029,
+            "other": 19.258448666666624
+          },
+          "scheduler_processing_fraction": 0.039703421411072526,
+          "scheduler_queue_fraction": 0.9601850196669632
+        },
+        {
+          "rank": 0,
+          "trial": 1,
+          "span_ms": 246.744992,
+          "phase_ms_per_worker": {
+            "compute": 56.620976,
+            "communication_task": 18.315891333333333,
+            "dependency_poll": 6.621818666666667,
+            "ready_selection_wait": 137.68549233333334,
+            "signaling": 4.944239666666667,
+            "queue_load": 1.75693,
+            "barrier": 1.55843,
+            "other": 19.241213999999957
+          },
+          "scheduler_processing_fraction": 0.039769292387446004,
+          "scheduler_queue_fraction": 0.96011822905692
+        },
+        {
+          "rank": 1,
+          "trial": 0,
+          "span_ms": 247.205728,
+          "phase_ms_per_worker": {
+            "compute": 55.913345666666665,
+            "communication_task": 18.213426,
+            "dependency_poll": 6.472925333333333,
+            "ready_selection_wait": 139.20065166666666,
+            "signaling": 4.942452666666667,
+            "queue_load": 1.7606646666666668,
+            "barrier": 1.558132,
+            "other": 19.14413000000002
+          },
+          "scheduler_processing_fraction": 0.03979243561843952,
+          "scheduler_queue_fraction": 0.9601007356043058
+        },
+        {
+          "rank": 1,
+          "trial": 1,
+          "span_ms": 246.758496,
+          "phase_ms_per_worker": {
+            "compute": 55.91174766666666,
+            "communication_task": 18.203300666666667,
+            "dependency_poll": 6.472130666666667,
+            "ready_selection_wait": 138.77495833333333,
+            "signaling": 4.941269333333333,
+            "queue_load": 1.7609163333333333,
+            "barrier": 1.5577546666666668,
+            "other": 19.136418333333324
+          },
+          "scheduler_processing_fraction": 0.03986655004950735,
+          "scheduler_queue_fraction": 0.9600230442064107
+        },
+        {
+          "rank": 2,
+          "trial": 0,
+          "span_ms": 247.204288,
+          "phase_ms_per_worker": {
+            "compute": 56.078121,
+            "communication_task": 18.28081733333333,
+            "dependency_poll": 6.487829666666667,
+            "ready_selection_wait": 139.06206766666665,
+            "signaling": 4.934166666666667,
+            "queue_load": 1.7599586666666667,
+            "barrier": 1.5596883333333333,
+            "other": 19.04163866666667
+          },
+          "scheduler_processing_fraction": 0.039246709777742785,
+          "scheduler_queue_fraction": 0.9606462232548698
+        },
+        {
+          "rank": 2,
+          "trial": 1,
+          "span_ms": 246.74128,
+          "phase_ms_per_worker": {
+            "compute": 56.06346533333333,
+            "communication_task": 18.280708,
+            "dependency_poll": 6.4880423333333335,
+            "ready_selection_wait": 138.64590333333334,
+            "signaling": 4.934598666666667,
+            "queue_load": 1.7331776666666667,
+            "barrier": 1.5593056666666667,
+            "other": 19.036079
+          },
+          "scheduler_processing_fraction": 0.03931495227798602,
+          "scheduler_queue_fraction": 0.9605775394402498
+        },
+        {
+          "rank": 3,
+          "trial": 0,
+          "span_ms": 247.198432,
+          "phase_ms_per_worker": {
+            "compute": 55.888634,
+            "communication_task": 18.207216,
+            "dependency_poll": 6.633064,
+            "ready_selection_wait": 138.91499233333334,
+            "signaling": 4.94158,
+            "queue_load": 1.7467796666666668,
+            "barrier": 1.5617736666666668,
+            "other": 19.30439233333334
+          },
+          "scheduler_processing_fraction": 0.04080298648495738,
+          "scheduler_queue_fraction": 0.9590860171680985
+        },
+        {
+          "rank": 3,
+          "trial": 1,
+          "span_ms": 246.739712,
+          "phase_ms_per_worker": {
+            "compute": 55.827190333333334,
+            "communication_task": 18.138244,
+            "dependency_poll": 6.624131,
+            "ready_selection_wait": 138.63366033333335,
+            "signaling": 4.936579333333333,
+            "queue_load": 1.747017,
+            "barrier": 1.5584496666666667,
+            "other": 19.27444033333333
+          },
+          "scheduler_processing_fraction": 0.04026815542155474,
+          "scheduler_queue_fraction": 0.9596227656985795
+        }
+      ]
+    },
+    "fewer-schedulers": {
+      "workers": 96,
+      "scheduler_blocks": 8,
+      "cuda_max_rank_trials_ms": [
+        203.9171905517578,
+        189.97914123535156
+      ],
+      "mean_cuda_max_rank_ms": 196.9481658935547,
+      "mean_rank_span_ms": 196.751784,
+      "phase_ms_per_worker": {
+        "compute": 58.95986870833333,
+        "communication_task": 19.744684624999998,
+        "dependency_poll": 96.69215554166666,
+        "ready_selection_wait": 0.0,
+        "signaling": 4.7713025,
+        "queue_load": 1.667888,
+        "barrier": 1.5970360000000001,
+        "other": 13.318848624999994
+      },
+      "scheduler_processing_fraction": 0.0718556351807812,
+      "ranks_trials": [
+        {
+          "rank": 0,
+          "trial": 0,
+          "span_ms": 203.780544,
+          "phase_ms_per_worker": {
+            "compute": 59.440897,
+            "communication_task": 20.00868033333333,
+            "dependency_poll": 103.561663,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.640235333333333,
+            "queue_load": 1.6000646666666667,
+            "barrier": 1.5514516666666667,
+            "other": 12.977552000000003
+          },
+          "scheduler_processing_fraction": 0.06668042975585445,
+          "scheduler_queue_fraction": 0.9331667660903854
+        },
+        {
+          "rank": 0,
+          "trial": 1,
+          "span_ms": 189.72656,
+          "phase_ms_per_worker": {
+            "compute": 60.15605,
+            "communication_task": 19.94036966666667,
+            "dependency_poll": 88.816608,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.661791666666667,
+            "queue_load": 1.6186973333333332,
+            "barrier": 1.5544486666666668,
+            "other": 12.97859466666668
+          },
+          "scheduler_processing_fraction": 0.07160226945744487,
+          "scheduler_queue_fraction": 0.9282444381180569
+        },
+        {
+          "rank": 1,
+          "trial": 0,
+          "span_ms": 203.788736,
+          "phase_ms_per_worker": {
+            "compute": 57.921888,
+            "communication_task": 19.063284333333332,
+            "dependency_poll": 105.97467666666667,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.641351,
+            "queue_load": 1.6688676666666666,
+            "barrier": 1.54881,
+            "other": 12.96985833333332
+          },
+          "scheduler_processing_fraction": 0.066788452215972,
+          "scheduler_queue_fraction": 0.9330536993186334
+        },
+        {
+          "rank": 1,
+          "trial": 1,
+          "span_ms": 189.746304,
+          "phase_ms_per_worker": {
+            "compute": 58.054506,
+            "communication_task": 18.952042,
+            "dependency_poll": 91.90480066666667,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.639847333333333,
+            "queue_load": 1.6687013333333331,
+            "barrier": 1.550883,
+            "other": 12.975523666666646
+          },
+          "scheduler_processing_fraction": 0.07173207593517042,
+          "scheduler_queue_fraction": 0.9281130033605791
+        },
+        {
+          "rank": 2,
+          "trial": 0,
+          "span_ms": 203.766944,
+          "phase_ms_per_worker": {
+            "compute": 59.76617366666667,
+            "communication_task": 20.836501666666667,
+            "dependency_poll": 100.36179366666667,
+            "ready_selection_wait": 0.0,
+            "signaling": 5.112115666666667,
+            "queue_load": 1.761973,
+            "barrier": 1.7199383333333333,
+            "other": 14.208447999999976
+          },
+          "scheduler_processing_fraction": 0.07431208680895407,
+          "scheduler_queue_fraction": 0.9255256992058366
+        },
+        {
+          "rank": 2,
+          "trial": 1,
+          "span_ms": 189.729408,
+          "phase_ms_per_worker": {
+            "compute": 58.48679633333334,
+            "communication_task": 19.410192,
+            "dependency_poll": 91.18046866666667,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.657435333333333,
+            "queue_load": 1.603894,
+            "barrier": 1.5514686666666668,
+            "other": 12.83915300000001
+          },
+          "scheduler_processing_fraction": 0.07147025399346826,
+          "scheduler_queue_fraction": 0.9283765773402243
+        },
+        {
+          "rank": 3,
+          "trial": 0,
+          "span_ms": 203.765696,
+          "phase_ms_per_worker": {
+            "compute": 59.728397,
+            "communication_task": 20.72548133333333,
+            "dependency_poll": 99.973605,
+            "ready_selection_wait": 0.0,
+            "signaling": 5.186032333333333,
+            "queue_load": 1.7983226666666667,
+            "barrier": 1.748453,
+            "other": 14.60540466666663
+          },
+          "scheduler_processing_fraction": 0.07820878802722832,
+          "scheduler_queue_fraction": 0.9216095464470546
+        },
+        {
+          "rank": 3,
+          "trial": 1,
+          "span_ms": 189.71008,
+          "phase_ms_per_worker": {
+            "compute": 58.12424166666666,
+            "communication_task": 19.020925666666667,
+            "dependency_poll": 91.76362866666668,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.631611333333333,
+            "queue_load": 1.6225833333333333,
+            "barrier": 1.5508346666666668,
+            "other": 12.996254666666687
+          },
+          "scheduler_processing_fraction": 0.07405072525215713,
+          "scheduler_queue_fraction": 0.9257887416880412
+        }
+      ]
+    },
+    "static-redistribution": {
+      "workers": 100,
+      "scheduler_blocks": 8,
+      "cuda_max_rank_trials_ms": [
+        201.09280395507812,
+        186.33692932128906
+      ],
+      "mean_cuda_max_rank_ms": 193.7148666381836,
+      "mean_rank_span_ms": 193.575836,
+      "phase_ms_per_worker": {
+        "compute": 56.63975056,
+        "communication_task": 18.340867,
+        "dependency_poll": 98.34178320000001,
+        "ready_selection_wait": 0.0,
+        "signaling": 4.53948632,
+        "queue_load": 1.6656854,
+        "barrier": 1.52001344,
+        "other": 12.528250079999992
+      },
+      "scheduler_processing_fraction": 0.07287949789941177,
+      "ranks_trials": [
+        {
+          "rank": 0,
+          "trial": 0,
+          "span_ms": 200.942016,
+          "phase_ms_per_worker": {
+            "compute": 56.88267264,
+            "communication_task": 18.1118752,
+            "dependency_poll": 106.07293344,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.45449408,
+            "queue_load": 1.6381308799999998,
+            "barrier": 1.4891488,
+            "other": 12.29276096000001
+          },
+          "scheduler_processing_fraction": 0.06922270786366441,
+          "scheduler_queue_fraction": 0.9306079963058529
+        },
+        {
+          "rank": 0,
+          "trial": 1,
+          "span_ms": 186.22672,
+          "phase_ms_per_worker": {
+            "compute": 57.18364096,
+            "communication_task": 18.031641920000002,
+            "dependency_poll": 91.1074224,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.45796448,
+            "queue_load": 1.6511958400000002,
+            "barrier": 1.49252,
+            "other": 12.302334399999978
+          },
+          "scheduler_processing_fraction": 0.0746462061183277,
+          "scheduler_queue_fraction": 0.9251794485068522
+        },
+        {
+          "rank": 1,
+          "trial": 0,
+          "span_ms": 200.94176,
+          "phase_ms_per_worker": {
+            "compute": 56.46009088,
+            "communication_task": 18.37643616,
+            "dependency_poll": 105.35839840000001,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.608126400000001,
+            "queue_load": 1.71510304,
+            "barrier": 1.5409228799999999,
+            "other": 12.882682239999951
+          },
+          "scheduler_processing_fraction": 0.07131659175320301,
+          "scheduler_queue_fraction": 0.9285188248768289
+        },
+        {
+          "rank": 1,
+          "trial": 1,
+          "span_ms": 186.222688,
+          "phase_ms_per_worker": {
+            "compute": 56.15905888,
+            "communication_task": 17.870306879999998,
+            "dependency_poll": 92.11253376,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.464523519999999,
+            "queue_load": 1.6683388799999999,
+            "barrier": 1.4908819199999999,
+            "other": 12.45704416000001
+          },
+          "scheduler_processing_fraction": 0.07393785856507913,
+          "scheduler_queue_fraction": 0.9258904657102942
+        },
+        {
+          "rank": 2,
+          "trial": 0,
+          "span_ms": 200.940448,
+          "phase_ms_per_worker": {
+            "compute": 57.78311936,
+            "communication_task": 19.921877440000003,
+            "dependency_poll": 100.99531168,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.98077888,
+            "queue_load": 1.7889283200000001,
+            "barrier": 1.6776681599999999,
+            "other": 13.792764160000019
+          },
+          "scheduler_processing_fraction": 0.07712713297762806,
+          "scheduler_queue_fraction": 0.9226947054733671
+        },
+        {
+          "rank": 2,
+          "trial": 1,
+          "span_ms": 186.208896,
+          "phase_ms_per_worker": {
+            "compute": 56.44274688,
+            "communication_task": 18.26157824,
+            "dependency_poll": 91.66296095999999,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.44897248,
+            "queue_load": 1.6161148799999998,
+            "barrier": 1.49101824,
+            "other": 12.28550432000003
+          },
+          "scheduler_processing_fraction": 0.0732446868027978,
+          "scheduler_queue_fraction": 0.9265845337144087
+        },
+        {
+          "rank": 3,
+          "trial": 0,
+          "span_ms": 200.926976,
+          "phase_ms_per_worker": {
+            "compute": 56.01439904,
+            "communication_task": 18.11225408,
+            "dependency_poll": 107.13913376,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.44668,
+            "queue_load": 1.62296832,
+            "barrier": 1.48782048,
+            "other": 12.10372031999998
+          },
+          "scheduler_processing_fraction": 0.06904159072835193,
+          "scheduler_queue_fraction": 0.9307958289258951
+        },
+        {
+          "rank": 3,
+          "trial": 1,
+          "span_ms": 186.197184,
+          "phase_ms_per_worker": {
+            "compute": 56.19227584,
+            "communication_task": 18.040966079999997,
+            "dependency_poll": 92.2855712,
+            "ready_selection_wait": 0.0,
+            "signaling": 4.45435072,
+            "queue_load": 1.62470304,
+            "barrier": 1.49012704,
+            "other": 12.109190079999962
+          },
+          "scheduler_processing_fraction": 0.07449920838624209,
+          "scheduler_queue_fraction": 0.9253341782083427
+        }
+      ]
+    }
+  },
+  "graph_comparisons": {
+    "4g-fifo-w96-s12": {
+      "tasks": 29940,
+      "structure_sha256": "784bd03860f8dfb3904f4573014249c436260058446e86e4cffbfd04f531196e"
+    },
+    "4g-fifo-w96-s8": {
+      "tasks": 29940,
+      "structure_sha256": "784bd03860f8dfb3904f4573014249c436260058446e86e4cffbfd04f531196e"
+    },
+    "4g-fifo-w96-s4": {
+      "tasks": 29940,
+      "structure_sha256": "784bd03860f8dfb3904f4573014249c436260058446e86e4cffbfd04f531196e"
+    },
+    "4g-fifo-w96-s2": {
+      "tasks": 29940,
+      "structure_sha256": "784bd03860f8dfb3904f4573014249c436260058446e86e4cffbfd04f531196e"
+    },
+    "4g-fifo-w100-s8": {
+      "tasks": 29948,
+      "structure_sha256": "824bb171b32ee138b6c4ec3d048b1cbb16f3168cef114bcadc148e4ad40a5f11"
+    },
+    "4g-bitmap-w96-s12": {
+      "tasks": 29940,
+      "structure_sha256": "784bd03860f8dfb3904f4573014249c436260058446e86e4cffbfd04f531196e"
+    }
+  },
+  "limitations": [
+    "The first four-GPU pilot baseline has a slow first measured trial; every trial is retained.",
+    "Published bitmap changes local readiness publication and worker-local ready-first selection; remote dependencies still use existing counters/NVSHMEM.",
+    "Published bitmap is single-request offline only, with an epoch-specific bit page and one selected-task acquire check retained.",
+    "Static scheduler-count tuning is not dynamic SM role reassignment.",
+    "100-worker redistribution changes LM-head and sampling tiling and cannot isolate scheduler-resource effects.",
+    "Timing statistic is maximum CUDA-event duration over ranks per paired trial, not subtraction of unaligned GPU clocks.",
+    "Repeated trials are from two process blocks per setting in one allocation, not a multi-node reproducibility study.",
+    "Generated token agreement is not full numerical or concurrency correctness validation."
+  ]
+}

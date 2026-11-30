@@ -1,0 +1,903 @@
+{
+  "source": {
+    "demo/qwen3/demo.py": "cba2323d149efdd27fba20e8932cedbfca453129b0ced8431c2c27e11bb6dd31",
+    "demo/qwen3/assigned_sm_adapter.py": "76914a295d95bdfb81bb99faf72ce8dcb848d01bc00081cc37f6d9aa8f39d8f3",
+    "include/mirage/persistent_kernel/persistent_kernel.cuh": "9248e77954419165c73c09ae59a71125ae6666b0cb7f93f2c1fcc4e0a11a88e4",
+    "include/mirage/persistent_kernel/runtime_header.h": "5822dbda541a1005b98beb4c21553ef99125c55c6cb0248368147ced889b23d6",
+    "include/mirage/persistent_kernel/dynamic_roles.cuh": "b36bf01569ce2bf23072bfe7fec18aac5f1c1bd4db93db8802689f39142129f5",
+    "include/mirage/persistent_kernel/mpk_atoms.cuh": "aefad1c4112b36a613e5a12d8933b79f6edfbbeb92c91bf710970d5c6de1636d",
+    "include/mirage/persistent_kernel/queue_policy.h": "a480fdf4584d8333a16caa1e68d050859eeb1ecab5fb4179d637c9baedcaa988",
+    "include/mirage/persistent_kernel/profiler.h": "4cd67b6c11bd8d409f158686cf9b5887513177bb712697a522678671b695bedf",
+    "include/mirage/persistent_kernel/assigned_sm_hooks.cuh": "7105af0425d7d8dddbc378bfe00539bb4e7c0472590fb1f23fb5f7cf01eb3ec1",
+    "python/mirage/mpk/persistent_kernel.py": "924f27c709b8e7e3509148ccea37d1e88215268658cab6158418a162a9029506",
+    "python/mirage/mpk/profiler_persistent.py": "6e9d6928a82efbcc28d8ec778c513564616e8090e6bf585019013a0ad5d97082",
+    "python/mirage/mpk/dispatch_order.py": "053d1b8a56f5fa1e02699192f46838407cf02ae484d6f0085c243fa15479e5bf",
+    "python/mirage/_cython/core.pyx": "2b43d73efd15384185fab838c6cafb7fd50bf56f55a5adba48cfe06efddd82af",
+    "include/mirage/persistent_kernel/unified_lending.cuh": "2ba698ed03c00a06a0c8b87677454d0ba5989cb06a5a124e6a47e9a1adfb2949",
+    "include/mirage/persistent_kernel/chunked_lending.cuh": "dede6a21608e65aad178cfbac2f84dcba75c1a9be9dcdd7bbe3a3b9836b677ce"
+  },
+  "assigned_profiler_commit": "71fb1c1629ded75ada34422951f264aa2f3a0832",
+  "assigned_profiler_git_status": "",
+  "libraries": [
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e2ac5d986533a7b578368701d138df3b48efdaf69e497b99fc405ebe26ecc469"
+    },
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e82efe83af3e770677371dc68dca1337e12e698d475c635db0f13e39d9f3cb95"
+    },
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "326d636e4614a9ce63baa04edf0a60634e43ede8d5b5055169ccac31d862458b"
+    },
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "80d87fe40125ecaf0579afb038b3678f7e7a0d89c7ae453ad915d8188aef99ed"
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2b8e0c542d6ad750d4d0965a799e41ae2faa702750b48f939f8bddf2229bc95d"
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1b848e9a6ccc944d28788921114c9e9970f5e1ecd296cce936f7950bd4ce8989"
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "13ce1fa8017362b719a9e4eaafe395a54d0694523ddd84aae6101ef8daea40e6"
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3a5ee7aa9af793005d4d86851ddb600b7a6ed5d572e0c8e9640fe8f76112ac9"
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4450ede0308f2c5399e2f71a9938b3937a47c97e486b331faf5707a0faf28a33"
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ab2182a3fefd9a49bc81f55cf82d3127de948a701b3a3a5ad532d4fb95f349ae"
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3e62e9fb194eff15f0306e50fbd579b1e069fdd01f2c6c44cc3fc4d60de3f30"
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ad9467b36d4113a518e95138385562dfd2f40c45f97318109c24ebea2a9afd7d"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2d2867172fd6f14fa3793eb1790d1b62d8e714ae01de59bbd104b5962f5d364f"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "12408f1ef1b0810fb9e0671bc4a99ce75e227910ba0acf8e4410eb28c004a025"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d4eb05a7ebd443fc5ce5f6d4441d5afa8616232567b07b9d2c53ad6d1e5a1ba"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "dac88ab11013bab21483bb725ecf835febb95176da180e6c6c2828ba16ba264c"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a7ef299268c3c2dceca9b2a2d33cbfc3d8b5d71a902404aaf7168b1b66486df4"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "bfbf0fa6675067afe38778f51f0b1efa3e9842d7a336c26042966f1c9388dcc9"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "39fb5912fa6be85d73c96c2cf38b8695b4043fafd084cbb808c88babe0cc711d"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "668aa3bca95dee106969e22f56e2e3e5325fea6e08ccf97a3316253835fc1fff"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3bfadff65fd383fa6544ad70214e1e81986cb26dbb87c9983d357bc162e7a539"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "740892e79105e5e0ac2437cc9f26a7a91f962f3c295817431bb204f850ebaff5"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "aa19b04e1cb863cec6f57cc4ac23eebdefa0144f906e2bdad1c437402531e293"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "52b2547194f107a740a5b6b59438d50a049b3aad06e97594847b0fb7c2c04286"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6e91066de38fee08a345b0344d65b3f62ebd179de3066927c84ee0cc654af607"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "af0545f86abad744d881338639b2a14f6c7388ee5508a6ad6c1f902c5d3d0667"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "59162a33bf885969b99ef4b45f753085a6d836f97c6e6d898aefb47dcbfd142c"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e8f5709890b7117dcfb12e4d02f43a1d808450b314f732729f045b79930d3d67"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4450ede0308f2c5399e2f71a9938b3937a47c97e486b331faf5707a0faf28a33"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ab2182a3fefd9a49bc81f55cf82d3127de948a701b3a3a5ad532d4fb95f349ae"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3e62e9fb194eff15f0306e50fbd579b1e069fdd01f2c6c44cc3fc4d60de3f30"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ad9467b36d4113a518e95138385562dfd2f40c45f97318109c24ebea2a9afd7d"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2d2867172fd6f14fa3793eb1790d1b62d8e714ae01de59bbd104b5962f5d364f"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "12408f1ef1b0810fb9e0671bc4a99ce75e227910ba0acf8e4410eb28c004a025"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d4eb05a7ebd443fc5ce5f6d4441d5afa8616232567b07b9d2c53ad6d1e5a1ba"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "dac88ab11013bab21483bb725ecf835febb95176da180e6c6c2828ba16ba264c"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2d2867172fd6f14fa3793eb1790d1b62d8e714ae01de59bbd104b5962f5d364f"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "12408f1ef1b0810fb9e0671bc4a99ce75e227910ba0acf8e4410eb28c004a025"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d4eb05a7ebd443fc5ce5f6d4441d5afa8616232567b07b9d2c53ad6d1e5a1ba"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "dac88ab11013bab21483bb725ecf835febb95176da180e6c6c2828ba16ba264c"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4450ede0308f2c5399e2f71a9938b3937a47c97e486b331faf5707a0faf28a33"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ab2182a3fefd9a49bc81f55cf82d3127de948a701b3a3a5ad532d4fb95f349ae"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3e62e9fb194eff15f0306e50fbd579b1e069fdd01f2c6c44cc3fc4d60de3f30"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ad9467b36d4113a518e95138385562dfd2f40c45f97318109c24ebea2a9afd7d"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4450ede0308f2c5399e2f71a9938b3937a47c97e486b331faf5707a0faf28a33"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ab2182a3fefd9a49bc81f55cf82d3127de948a701b3a3a5ad532d4fb95f349ae"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3e62e9fb194eff15f0306e50fbd579b1e069fdd01f2c6c44cc3fc4d60de3f30"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ad9467b36d4113a518e95138385562dfd2f40c45f97318109c24ebea2a9afd7d"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2d2867172fd6f14fa3793eb1790d1b62d8e714ae01de59bbd104b5962f5d364f"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "12408f1ef1b0810fb9e0671bc4a99ce75e227910ba0acf8e4410eb28c004a025"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d4eb05a7ebd443fc5ce5f6d4441d5afa8616232567b07b9d2c53ad6d1e5a1ba"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "dac88ab11013bab21483bb725ecf835febb95176da180e6c6c2828ba16ba264c"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "2d2867172fd6f14fa3793eb1790d1b62d8e714ae01de59bbd104b5962f5d364f"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "12408f1ef1b0810fb9e0671bc4a99ce75e227910ba0acf8e4410eb28c004a025"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d4eb05a7ebd443fc5ce5f6d4441d5afa8616232567b07b9d2c53ad6d1e5a1ba"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/dynamic-unified-20261123-24/compile-unified104/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "dac88ab11013bab21483bb725ecf835febb95176da180e6c6c2828ba16ba264c"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "6817e4e3095ceb136c275543434019f1e87be4eb5add3532c7cf85a7890574f4"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3d41122c0f4b1aa1e1b044cb3779d5e6d6863bd43a6b8ba05411476d5a209173"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1dbb547cb0c7effaa6b79db5cc0a545d4a197104f078914b8db3b4312c33704a"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-confirmation-20261122-16/compile-baseline/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ee06d291911acdece86dd4e00b7857cb07cb6a0e655ef9d7da37aa2d0ded9e0f"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank0.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4450ede0308f2c5399e2f71a9938b3937a47c97e486b331faf5707a0faf28a33"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank1.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ab2182a3fefd9a49bc81f55cf82d3127de948a701b3a3a5ad532d4fb95f349ae"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e3e62e9fb194eff15f0306e50fbd579b1e069fdd01f2c6c44cc3fc4d60de3f30"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/compiled/mpk_launcher_rank3.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ad9467b36d4113a518e95138385562dfd2f40c45f97318109c24ebea2a9afd7d"
+    }
+  ],
+  "generated_tensor_sources": [
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk16",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk16/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk4",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk4/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-chunk64",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-chunk64/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca",
+      "matches_prior_generated_tensor_source": true
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-reference/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-reference/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-reference/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "compile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-reference/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-whole/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-whole/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-whole/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "compile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/compile-whole/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "profile-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "profile-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "profile-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-1-reference/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-1-reference/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-1-reference/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-1-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-1-reference/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-10-reference/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-10-reference/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-10-reference/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-10-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-10-reference/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-11-fast/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-11-fast/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-11-fast/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-11-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-11-fast/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-12-whole/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-12-whole/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-12-whole/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-12-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-12-whole/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-2-whole/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-2-whole/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-2-whole/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-2-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-2-whole/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-3-fast/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-3-fast/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-3-fast/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-3-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-3-fast/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-4-fast/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-4-fast/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-4-fast/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-4-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-4-fast/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-5-whole/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-5-whole/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-5-whole/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-5-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-5-whole/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-6-reference/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-6-reference/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-6-reference/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-6-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-6-reference/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-7-whole/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-7-whole/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-7-whole/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-7-whole",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-7-whole/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-8-reference/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-8-reference/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-8-reference/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-8-reference",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-8-reference/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-9-fast/kernel_0.cu",
+      "sha256": "57ccd9a6722453a77514d6a6e529764f6863c66f9d6b7fd7daa1b244026ffd3b"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-9-fast/kernel_1.cu",
+      "sha256": "864ae49027c087818bc1fda7290922bdee710f516a5cc2333963aedb5a5c2fdd"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-9-fast/kernel_2.cu",
+      "sha256": "627ef0a9fb73e55b5fc3a6065061ff548d71de811376c5e33cef1e2f0b0e0bb7"
+    },
+    {
+      "case": "repeat-9-fast",
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/repeat-9-fast/kernel_3.cu",
+      "sha256": "52326207e426f549137dae8ade98f8c4b98fb8d494e3a939ada459164d89deca"
+    }
+  ],
+  "raw_assigned_profiler_csv": [
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/assigned.rank0.trial-00.csv",
+      "bytes": 202775976,
+      "sha256": "fbd1ce22cf9f535d367db98768124e50893852b07cdd2ebf731f3e48acabf938"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/assigned.rank1.trial-00.csv",
+      "bytes": 202742658,
+      "sha256": "49a35a8d6c1818005d601c187e49c602c36b6d972ee942efc48a4f7aa67c7006"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/assigned.rank2.trial-00.csv",
+      "bytes": 202733985,
+      "sha256": "f3647cd8f31c4fdba19397fc98d49b8d3b29fb4518b7f5ac46e234b6cc276219"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-fast/assigned.rank3.trial-00.csv",
+      "bytes": 202739240,
+      "sha256": "f63a766a59a459200c04512292b876a3e72b1604338bd1ef6cee4f3d851d28fa"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/assigned.rank0.trial-00.csv",
+      "bytes": 201705505,
+      "sha256": "086c6022a06817f2d819fb3b443922e2fef8cc821f03f85ba17ca2184ed8b029"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/assigned.rank1.trial-00.csv",
+      "bytes": 201717102,
+      "sha256": "7f8421c4777690fd5c995d2595c7e916eb719acccc16d3227d0436e506bf4701"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/assigned.rank2.trial-00.csv",
+      "bytes": 201686141,
+      "sha256": "141ce1b3762b64711286e936c2db6206078f13437021ea72f648070bb9895caf"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-reference/assigned.rank3.trial-00.csv",
+      "bytes": 201707304,
+      "sha256": "54142880095d137283f717f015d28f0d44ec48eda8a370338c914a8253873cb6"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/assigned.rank0.trial-00.csv",
+      "bytes": 201906251,
+      "sha256": "f3f43766f1aa0f1c5958186185bebd7c2d9a0fa7861e85950b1f5af955b74e70"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/assigned.rank1.trial-00.csv",
+      "bytes": 201910151,
+      "sha256": "2765e8b0ad0d9ed107480aec51e77ef486b274e711b357b9212a801903bef83c"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/assigned.rank2.trial-00.csv",
+      "bytes": 201911716,
+      "sha256": "bd682c5d562966d7fcf3e47ea89251e97d999e6b55a42186e1ff53e521672a1c"
+    },
+    {
+      "path": "/pscratch/sd/r/rb895/team24-mpk/runs/chunked-lending-20261123-25/profile-whole/assigned.rank3.trial-00.csv",
+      "bytes": 201908601,
+      "sha256": "348ca244f55a783dae42c3a0b603ef8709a4eee06eb8f633a4bfdc2c43e3c764"
+    }
+  ],
+  "submitted-script.sh_sha256": "5f9abed086926aa06b41c0c714c79b20e64c23317152ca9d383c4bf2626b5ad6",
+  "run-chunks.sh_sha256": "5f9abed086926aa06b41c0c714c79b20e64c23317152ca9d383c4bf2626b5ad6",
+  "experiment-plan.json_sha256": "c506dc55481cf3084d0dac97f1d048a6f36d5e7b03298cbc036a03094e22157f",
+  "worker_body_unchanged_from_whole_pass_control": true
+}

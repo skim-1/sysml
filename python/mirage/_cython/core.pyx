@@ -397,7 +397,7 @@ def convert_torch_type_to_dtype(type):
         return float8
     elif type is torch.float8_e5m2fnuz:
         return float8
-    elif type is torch.float8_e8m0fnu:
+    elif hasattr(torch, "float8_e8m0fnu") and type is torch.float8_e8m0fnu:
         return float8
     elif type is torch.int8:
         return int8

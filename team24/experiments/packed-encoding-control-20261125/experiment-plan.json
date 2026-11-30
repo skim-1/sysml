@@ -1,0 +1,17 @@
+{
+  "scope": "Same workload and graph as39. CPU-only preparation for an encoding control; no GPU launch yet.",
+  "cases": {
+    "0": "Original descriptor and lookups",
+    "1": "Existing cached dependency count",
+    "4": "Same packed descriptor representation as1, with original global dependency/trigger count lookups"
+  },
+  "purpose": "Separate packed representation from removing immutable-count lookups; do not attribute a net benefit to caching from a layout-changing comparison alone.",
+  "invariants": [
+    "All tensor task sources and tiling",
+    "FIFO mapping/order",
+    "Release/acquire atomics and NVSHMEM",
+    "128-byte descriptor size and field offsets",
+    "No extra GPU allocation"
+  ],
+  "priority": "Complete39and any positive41replication first; no concurrent GPU study."
+}

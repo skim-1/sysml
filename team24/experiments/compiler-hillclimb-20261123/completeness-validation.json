@@ -1,0 +1,6 @@
+{
+  "untraced_processes": 16,
+  "fresh_paired_blocks": 6,
+  "measured_holdout_invocations": 360,
+  "all_planned_untraced_cases_present_and_numerically_valid": true
+}

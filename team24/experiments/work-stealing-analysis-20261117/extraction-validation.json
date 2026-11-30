@@ -1,0 +1,6 @@
+{
+  "traces": 20,
+  "queue_phase_sums_reconcile": true,
+  "scheduler_phase_sums_reconcile": true,
+  "archive": "/Users/ravnoorbedi/Documents/Codex/2026-11-04/the-in-kernel-operating-system-scheduler/outputs/multigpu-20261108/multigpu-20261108-01-evidence.tar.gz"
+}

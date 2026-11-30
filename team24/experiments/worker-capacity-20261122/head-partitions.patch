@@ -1,0 +1,189 @@
+--- a/demo/qwen3/demo.py
++++ b/demo/qwen3/demo.py
+@@ -178,6 +178,8 @@
+                         help="Static scheduler CTA count; each contains four scheduler warps")
+     parser.add_argument("--worker-blocks", type=int, default=None,
+                         help="Static worker CTA count; may change worker-dependent task tiling")
++    parser.add_argument("--lm-head-partitions", type=int, default=None,
++                        help="Keep greedy LM-head/argmax tiling fixed while varying runtime workers")
+     parser.add_argument("--load-compiled", default=None,
+                         help="Load a matching saved kernel instead of recompiling")
+     args = parser.parse_args()
+@@ -395,8 +397,14 @@
+             raise ValueError("Worker plus scheduler blocks exceed the GPU SM budget")
+         if num_workers < num_schedulers:
+             raise ValueError("Each scheduler warp needs at least one worker")
+-        if vocab_size % num_workers or (vocab_size // num_workers) % 64:
+-            raise ValueError("LM-head output tiles must be divisible by 64; choose compatible workers")
++        lm_head_partitions = args.lm_head_partitions if args.lm_head_partitions is not None else num_workers
++        if args.lm_head_partitions is not None and (args.do_sample or args.spec_decode):
++            raise ValueError("Fixed head partitions currently support greedy non-speculative decoding")
++        if lm_head_partitions < 1 or vocab_size % lm_head_partitions or (vocab_size // lm_head_partitions) % 64:
++            raise ValueError("Choose positive compatible LM-head partitions")
++        if args.lm_head_partitions is not None and (vocab_size // lm_head_partitions) % 128:
++            raise ValueError("Explicit LM-head partitions require aligned 128-column tiles")
++        os.environ["MPK_LM_HEAD_PARTITIONS"] = str(lm_head_partitions)
+         print(f"RESOURCE_CONFIG workers={num_workers} scheduler_blocks={num_schedulers // 4}")
+         assigned_profiles = None
+         if args.assigned_sm_profiler:
+@@ -556,13 +564,13 @@
+             io_category="cuda_tensor",
+         )
+         argmax_part_value = mpk.new_tensor(
+-            dims=(args.max_num_batched_tokens, mpk.num_workers),
++            dims=(args.max_num_batched_tokens, lm_head_partitions),
+             dtype=mi.bfloat16,
+             name="argmax_part_value",
+             io_category="cuda_tensor",
+         )
+         argmax_part_index = mpk.new_tensor(
+-            dims=(args.max_num_batched_tokens, mpk.num_workers),
++            dims=(args.max_num_batched_tokens, lm_head_partitions),
+             dtype=mi.int64,
+             name="argmax_part_index",
+             io_category="cuda_tensor",
+@@ -573,14 +581,14 @@
+         if args.do_sample:
+             sampling_part_value = mpk.new_tensor(
+                 dims=(args.max_num_batched_tokens,
+-                      mpk.num_workers * (args.sampling_topk_max + 2)),
++                      lm_head_partitions * (args.sampling_topk_max + 2)),
+                 dtype=mi.float32,
+                 name="sampling_part_value",
+                 io_category="cuda_tensor",
+             )
+             sampling_part_index = mpk.new_tensor(
+                 dims=(args.max_num_batched_tokens,
+-                      mpk.num_workers * args.sampling_topk_max),
++                      lm_head_partitions * args.sampling_topk_max),
+                 dtype=mi.int64,
+                 name="sampling_part_index",
+                 io_category="cuda_tensor",
+@@ -867,7 +875,7 @@
+             input=rmsnorm_out,
+             weight=w_proj,
+             output=argmax_in,
+-            grid_dim=(mpk.num_workers, 1, 1),
++            grid_dim=(lm_head_partitions, 1, 1),
+             block_dim=(128, 1, 1),
+         )
+         #mpk.rmsnorm_linear_layer(
+@@ -883,7 +891,7 @@
+             mpk.sampling_partial_layer(
+                 input=argmax_in,
+                 output=(sampling_part_value, sampling_part_index),
+-                grid_dim=(mpk.num_workers, 1, 1),
++                grid_dim=(lm_head_partitions, 1, 1),
+                 block_dim=(128, 1, 1),
+                 vocab_size=model.config.vocab_size,
+                 topk_max=args.sampling_topk_max,
+@@ -906,7 +914,7 @@
+                                            1)
+                 argmax_reduce_grid_dim = (1, spec_decode_config.spec_length + 1, 1)
+             else:
+-                argmax_partial_grid_dim = (mpk.num_workers, 1, 1)
++                argmax_partial_grid_dim = (lm_head_partitions, 1, 1)
+                 argmax_reduce_grid_dim = (1, 1, 1)
+             mpk.argmax_partial_layer(
+                 input=argmax_in,
+@@ -1146,6 +1154,7 @@
+                 "lending_blocks": args.lending_blocks if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state") else 0,
+                 "physical_blocks": physical_blocks,
+                 "num_workers": num_workers,
++                "lm_head_partitions": lm_head_partitions,
+                 "num_scheduler_blocks": num_schedulers // 4,
+                 "benchmark_trials": benchmark_trials,
+                 "timing_scope": "prefill plus decode; resets excluded",
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -753,6 +753,7 @@
+             "communication_buffers": int(os.environ.get("MPK_COMMUNICATION_BUFFERS", "1")),
+             "lending_blocks": int(os.environ.get("MPK_LENDING_BLOCKS", "4")) if os.environ.get("MPK_RUNTIME_POLICY") in ("dynamic", "dynamic_sync", "dynamic_state") else 0,
+             "num_workers": self.num_workers,
++            "lm_head_partitions": int(os.environ.get("MPK_LM_HEAD_PARTITIONS", str(self.num_workers))),
+             "num_local_schedulers": self.num_local_schedulers,
+             "num_remote_schedulers": self.num_remote_schedulers,
+             "max_seq_length": self.max_seq_length,
+@@ -775,6 +776,10 @@
+             saved = json.load(f)
+         
+         errors = []
++        if "MPK_LM_HEAD_PARTITIONS" in os.environ:
++            requested_parts = int(os.environ["MPK_LM_HEAD_PARTITIONS"])
++            if saved.get("lm_head_partitions", saved.get("num_workers")) != requested_parts:
++                errors.append("lm_head_partitions: compiled head task graph mismatch")
+         if bool(saved.get("local_reduce_ready", False)) != _local_reduce_ready_enabled():
+             errors.append("local_reduce_ready: compiled kernel readiness check mismatch")
+         # Metadata predating this experiment describes the FIFO baseline.
+--- /dev/null
++++ b/tests/check_fixed_head_partitions.py
+@@ -0,0 +1,69 @@
++"""Run actual configuration statements and actual metadata validation via AST."""
++import ast
++import json
++import os
++from pathlib import Path
++import sys
++import tempfile
++import types
++from unittest.mock import patch
++
++root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
++demo = ast.parse((root / 'demo/qwen3/demo.py').read_text())
++body = next(node.body for node in ast.walk(demo) if hasattr(node, 'body')
++            and isinstance(node.body, list) and any(
++                isinstance(s, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'lm_head_partitions'
++                                                 for t in s.targets) for s in node.body))
++start = next(i for i, s in enumerate(body) if isinstance(s, ast.Assign)
++             and any(isinstance(t, ast.Name) and t.id == 'lm_head_partitions' for t in s.targets))
++end = next(i + 1 for i in range(start, len(body)) if isinstance(body[i], ast.Assign)
++           and any(isinstance(t, ast.Subscript) and isinstance(t.slice, ast.Constant)
++                   and t.slice.value == 'MPK_LM_HEAD_PARTITIONS' for t in body[i].targets))
++actual_config = compile(ast.Module(body=body[start:end], type_ignores=[]), '<actual-demo-config>', 'exec')
++with patch.dict(os.environ, {}, clear=True):
++    for workers in (100, 102, 104, 106):
++        ns = dict(os=os, vocab_size=153600, num_workers=workers,
++                  args=types.SimpleNamespace(lm_head_partitions=100, do_sample=False, spec_decode=None))
++        exec(actual_config, ns)
++        assert ns['lm_head_partitions'] == 100 and os.environ['MPK_LM_HEAD_PARTITIONS'] == '100'
++    for count, sample, spec in [(0, False, None), (96, False, None), (101, False, None),
++                                (100, True, None), (100, False, 'promptlookup')]:
++        ns = dict(os=os, vocab_size=153600, num_workers=104,
++                  args=types.SimpleNamespace(lm_head_partitions=count, do_sample=sample, spec_decode=spec))
++        try:
++            exec(actual_config, ns)
++            raise AssertionError('Invalid explicit configuration accepted')
++        except ValueError:
++            pass
++
++source = root / 'python/mirage/mpk/persistent_kernel.py'
++tree = ast.parse(source.read_text())
++names = ['_gpu_local_poll', '_fast_empty_signals', '_skip_ready_sleep',
++         '_stable_root_assignment', '_queue_publish_batch', '_local_reduce_ready_enabled']
++functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
++method = next(node for cls in tree.body if isinstance(cls, ast.ClassDef) for node in cls.body
++              if isinstance(node, ast.FunctionDef) and node.name == '_validate_kernel_compatibility')
++ns = dict(os=os, json=json)
++exec(compile(ast.Module(body=functions + [method], type_ignores=[]), str(source), 'exec'), ns)
++fields = dict(mode='offline', max_seq_length=118, max_num_batched_requests=1,
++              max_num_batched_tokens=8, max_tokens_per_request=8, max_num_pages=2,
++              page_size=4096, world_size=4, rank=0, cuda_cc=80)
++with patch.dict(os.environ, {'MPK_LM_HEAD_PARTITIONS': '100'}, clear=True), tempfile.TemporaryDirectory() as d:
++    f = Path(d) / 'metadata.json'
++    for workers in (100, 104):
++        obj = types.SimpleNamespace(**{k: v for k, v in fields.items() if k not in ('rank', 'cuda_cc')},
++                                    num_workers=workers, num_local_schedulers=16,
++                                    num_remote_schedulers=0, mpi_rank=0, target_cc=80, _model_tensors={})
++        for saved_head in (None, 100, 104):
++            saved = dict(fields, num_workers=workers, num_local_schedulers=16, num_remote_schedulers=0,
++                         queue_policy='fifo', runtime_policy='fifo', tensor_names=[])
++            if saved_head is not None:
++                saved['lm_head_partitions'] = saved_head
++            f.write_text(json.dumps(saved))
++            expect_pass = saved_head == 100 or (saved_head is None and workers == 100)
++            try:
++                ns['_validate_kernel_compatibility'](obj, str(f))
++                assert expect_pass, 'Incompatible head partition cache accepted'
++            except ValueError as error:
++                assert not expect_pass and 'lm_head_partitions' in str(error)
++print('PASS: fixed head tiling for four worker capacities, invalid options and legacy/new cache compatibility')

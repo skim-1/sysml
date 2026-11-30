@@ -1,0 +1,33 @@
+{
+  "analysis": "baseline four-GPU long-prompt producer states and relaxed global dependency chain",
+  "gpu_runs_added": false,
+  "policy_modified": false,
+  "trials": 5,
+  "rank_traces": 20,
+  "input_tokens": 115,
+  "graph_passes": 17,
+  "direct_local_wait_examples_identified": true,
+  "exact_queued_only_time_identified": false,
+  "observed_global_critical_path_proven": false,
+  "relaxed_model_longest_chain_ms": 132.1134144,
+  "source_files": [
+    {
+      "path": "outputs/multigpu-20261108/source-snapshot/include/mirage/persistent_kernel/persistent_kernel.cuh",
+      "sha256": "0f765a0af2c080831326d17af776d2ef04a42602a9c8ec89a0f851523845264a"
+    },
+    {
+      "path": "outputs/multigpu-20261108/source-snapshot/demo/qwen3/demo.py",
+      "sha256": "a88ec9ef486ea0aa445b9754ccf7abf2f70d084f761ff1df8d44da83fafd08c6"
+    },
+    {
+      "path": "work/mirage/include/mirage/persistent_kernel/tasks/ampere/allreduce.cuh",
+      "sha256": "c4c4211221370ac46b4714e09792caac0dbbc5c55d2303f911d8522c4f4358fc"
+    },
+    {
+      "path": "work/mirage/src/kernel/task_register.cc",
+      "sha256": "e4aa617cec0104fa9626804515ebf1b34e19d8df6457bd0e4bb9a767d650226e"
+    }
+  ],
+  "original_archive_sha256": "712344504f67b4db0273077757aa75773ca070cb4d0f673c99dbae127446f4eb",
+  "raw_traces_and_mapped_arrays_bundled": false
+}

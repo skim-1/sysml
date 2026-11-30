@@ -1,0 +1,123 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/trigger-metadata-20261125-34/profile-reference",
+  "rows": [
+    {
+      "rank": 0,
+      "ordinary_local_wait_instances": 430729,
+      "one_entry_reuse_hits": 0,
+      "unlimited_per_worker_cache_hits": 0,
+      "hit_fraction": 0.0,
+      "recorded_poll_ms_per_worker_on_hits": 0.0,
+      "hits_per_epoch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_task_type_counts": {}
+    },
+    {
+      "rank": 1,
+      "ordinary_local_wait_instances": 430729,
+      "one_entry_reuse_hits": 0,
+      "unlimited_per_worker_cache_hits": 0,
+      "hit_fraction": 0.0,
+      "recorded_poll_ms_per_worker_on_hits": 0.0,
+      "hits_per_epoch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_task_type_counts": {}
+    },
+    {
+      "rank": 2,
+      "ordinary_local_wait_instances": 430729,
+      "one_entry_reuse_hits": 0,
+      "unlimited_per_worker_cache_hits": 0,
+      "hit_fraction": 0.0,
+      "recorded_poll_ms_per_worker_on_hits": 0.0,
+      "hits_per_epoch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_task_type_counts": {}
+    },
+    {
+      "rank": 3,
+      "ordinary_local_wait_instances": 430729,
+      "one_entry_reuse_hits": 0,
+      "unlimited_per_worker_cache_hits": 0,
+      "hit_fraction": 0.0,
+      "recorded_poll_ms_per_worker_on_hits": 0.0,
+      "hits_per_epoch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_task_type_counts": {}
+    }
+  ],
+  "status": "Read-only audit; no check reuse implemented.",
+  "limits": [
+    "Same event and iteration only; remote/control events excluded. A one-entry cache remembers the last ordinary local event, even across intervening remote/no-dependency tasks.",
+    "A future implementation must preserve the first acquire and the existing CTA barrier. It must reset at kernel entry and reject other scheduling modes.",
+    "Recorded hit poll time includes profiler overhead; it is concurrent worker accounting, not promised recoverable wall time."
+  ]
+}

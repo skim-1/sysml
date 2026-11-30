@@ -1,0 +1,19 @@
+{
+  "scope": "Four GPUs, 20 rank traces per prompt, sums of consumer worker wait/96 averaged across ranks and trials",
+  "fields": [
+    "last_producer_not_started_ms",
+    "last_producer_running_ms",
+    "last_producer_pre_signal_gap_ms"
+  ],
+  "short": [
+    17.107401866666667,
+    14.721995866666667,
+    0.47104721666666666
+  ],
+  "long": [
+    41.36978895,
+    39.96375273333334,
+    1.1259836333333333
+  ],
+  "interpretation": "Selected witness producer maximizes signaling-start. Unstarted may include own dependency waits. These are consumer-worker time categories, not producer residence or recoverable wall time."
+}

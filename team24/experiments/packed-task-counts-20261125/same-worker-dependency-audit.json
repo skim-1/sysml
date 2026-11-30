@@ -1,0 +1,187 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/trigger-metadata-20261125-34/profile-reference",
+  "rows": [
+    {
+      "rank": 0,
+      "local_ordinary_wait_instances": 430729,
+      "observed_same_worker_preceding_producer_instances": 4148,
+      "tasks_matching_in_all_passes": 244,
+      "recorded_poll_ms_per_worker_for_these_instances": 0.0622176,
+      "examples": [
+        {
+          "consumer": 154,
+          "producers": [
+            54
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 155,
+          "producers": [
+            55
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 626,
+          "producers": [
+            526
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 627,
+          "producers": [
+            527
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 980,
+          "producers": [
+            880
+          ],
+          "task_type": 301
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "local_ordinary_wait_instances": 430729,
+      "observed_same_worker_preceding_producer_instances": 4148,
+      "tasks_matching_in_all_passes": 244,
+      "recorded_poll_ms_per_worker_for_these_instances": 0.06000224,
+      "examples": [
+        {
+          "consumer": 154,
+          "producers": [
+            54
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 155,
+          "producers": [
+            55
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 626,
+          "producers": [
+            526
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 627,
+          "producers": [
+            527
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 980,
+          "producers": [
+            880
+          ],
+          "task_type": 301
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "local_ordinary_wait_instances": 430729,
+      "observed_same_worker_preceding_producer_instances": 4148,
+      "tasks_matching_in_all_passes": 244,
+      "recorded_poll_ms_per_worker_for_these_instances": 0.060471040000000004,
+      "examples": [
+        {
+          "consumer": 154,
+          "producers": [
+            54
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 155,
+          "producers": [
+            55
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 626,
+          "producers": [
+            526
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 627,
+          "producers": [
+            527
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 980,
+          "producers": [
+            880
+          ],
+          "task_type": 301
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "local_ordinary_wait_instances": 430729,
+      "observed_same_worker_preceding_producer_instances": 4148,
+      "tasks_matching_in_all_passes": 244,
+      "recorded_poll_ms_per_worker_for_these_instances": 0.061268800000000005,
+      "examples": [
+        {
+          "consumer": 154,
+          "producers": [
+            54
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 155,
+          "producers": [
+            55
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 626,
+          "producers": [
+            526
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 627,
+          "producers": [
+            527
+          ],
+          "task_type": 301
+        },
+        {
+          "consumer": 980,
+          "producers": [
+            880
+          ],
+          "task_type": 301
+        }
+      ]
+    }
+  ],
+  "status": "Read-only future-candidate audit; no elision implemented.",
+  "limits": [
+    "Observed same-worker order is not a general compile-time proof. Any future check elision needs a static all-epoch FIFO producer/consumer proof and CUDA memory-order analysis.",
+    "Recorded poll timers include instrumentation. Their sum is concurrent worker accounting, not promised recoverable wall time.",
+    "Remote events and control events are excluded. No GPU clock alignment is assumed."
+  ]
+}

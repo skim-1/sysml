@@ -1,0 +1,44 @@
+{
+  "static_control": {
+    "policy": "static_control",
+    "ranks": 4,
+    "workers": 96,
+    "tasks_per_rank": 29940,
+    "changed_slots_per_rank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "graph_tasks": 119752,
+    "event_nodes": 45328,
+    "dependency_edges": 239500,
+    "weighted_chain_bound_ns": 7979264,
+    "exactly_once": true,
+    "same_worker_residue": true,
+    "dependency_and_fifo_union_acyclic": null,
+    "planner_seconds": 0.3520215409807861,
+    "independent_expanded_dependency_plus_fifo_dag_check": true
+  },
+  "static_critical": {
+    "policy": "static_critical",
+    "ranks": 4,
+    "workers": 96,
+    "tasks_per_rank": 29940,
+    "changed_slots_per_rank": [
+      10682,
+      7643,
+      8611,
+      6658
+    ],
+    "graph_tasks": 119752,
+    "event_nodes": 45328,
+    "dependency_edges": 239500,
+    "weighted_chain_bound_ns": 7979264,
+    "exactly_once": true,
+    "same_worker_residue": true,
+    "dependency_and_fifo_union_acyclic": true,
+    "planner_seconds": 0.39543087501078844,
+    "independent_expanded_dependency_plus_fifo_dag_check": true
+  }
+}

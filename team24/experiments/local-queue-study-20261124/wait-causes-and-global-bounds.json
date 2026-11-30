@@ -1,0 +1,340 @@
+[
+  {
+    "case": "profile-candidate",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "all_task_types_and_signal_ranges_checked": true,
+    "maximum_rank_actor_span_ms": 189.594496,
+    "per_rank_work_bounds_ms": [
+      76.62857792,
+      74.14545695999999,
+      74.42514431999999,
+      74.11448064
+    ],
+    "pooled_work_bound_ms": 74.82841495999999,
+    "cross_gpu_dependency_chain_bound_ms": 141.545024,
+    "fixed_queue_chain_bound_ms": 152.001376,
+    "additional_bound_from_fixed_queues_ms": 10.456352,
+    "fifo_chain_task_count": 8653,
+    "fifo_chain_edge_counts": {
+      "iteration boundary": 17,
+      "declared dependency": 6272,
+      "fixed-worker FIFO": 2364
+    },
+    "chain_task_count": 7429,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.8017280000000002,
+      "119": 4.3996480000000044,
+      "120": 50.31059199999987,
+      "116": 45.162208,
+      "108": 17.871391999999982,
+      "301": 10.71779199999999,
+      "107": 9.857472,
+      "118": 1.0250240000000017,
+      "110": 0.25568,
+      "111": 0.14348799999999998
+    },
+    "chain_definitely_local_ready_to_start_ms_by_task_type": {
+      "119": 1.6249600000000057,
+      "120": 1.661664000000006,
+      "116": 1.1002880000000002,
+      "108": 2.2409600000000003,
+      "301": 6.182527999999988,
+      "118": 1.4446719999999973,
+      "110": 0.074176,
+      "111": 0.022975999999999996
+    },
+    "cross_rank_chain_edges": 1224,
+    "local_poll_attribution": [
+      {
+        "rank": 0,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 212713,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.0,
+          0.48,
+          0.64,
+          1.216
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.632,
+          1.984,
+          2.176,
+          3.584
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 84.49833184,
+          "release_uncertainty_overlap": 3.42534048,
+          "after_all_producer_signaling_ends": 3.11165952,
+          "selected_producer_computing_overlap": 39.957946240000005,
+          "selected_producer_not_started_overlap": 43.42984544,
+          "selected_producer_finished_compute_overlap": 7.64754016,
+          "selected_producer_definitely_ready_not_started_overlap": 4.39314016
+        }
+      },
+      {
+        "rank": 1,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 212233,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.544,
+          0.704,
+          1.472
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.664,
+          2.016,
+          2.176,
+          3.072
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 85.44486592,
+          "release_uncertainty_overlap": 3.4073552,
+          "after_all_producer_signaling_ends": 3.27166976,
+          "selected_producer_computing_overlap": 39.28820576,
+          "selected_producer_not_started_overlap": 45.03376,
+          "selected_producer_finished_compute_overlap": 7.80192512,
+          "selected_producer_definitely_ready_not_started_overlap": 4.4270096
+        }
+      },
+      {
+        "rank": 2,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 211879,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.512,
+          0.672,
+          1.536
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.632,
+          1.984,
+          2.176,
+          3.328
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 85.4038032,
+          "release_uncertainty_overlap": 3.38476512,
+          "after_all_producer_signaling_ends": 3.19566112,
+          "selected_producer_computing_overlap": 39.455486719999996,
+          "selected_producer_not_started_overlap": 44.822803840000006,
+          "selected_producer_finished_compute_overlap": 7.70593888,
+          "selected_producer_definitely_ready_not_started_overlap": 4.346069440000001
+        }
+      },
+      {
+        "rank": 3,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 212781,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.544,
+          0.704,
+          1.344
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.632,
+          1.984,
+          2.176,
+          3.168
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 85.44148768000001,
+          "release_uncertainty_overlap": 3.40119904,
+          "after_all_producer_signaling_ends": 3.23796608,
+          "selected_producer_computing_overlap": 39.220492799999995,
+          "selected_producer_not_started_overlap": 45.09030496,
+          "selected_producer_finished_compute_overlap": 7.76985504,
+          "selected_producer_definitely_ready_not_started_overlap": 4.43824256
+        }
+      }
+    ],
+    "limits": [
+      "Task durations are instrumented and held fixed; signaling/transport/dispatch durations are relaxed to zero.",
+      "Per-rank sequential iteration boundaries are retained.",
+      "The FIFO chain bound is specific to observed worker ownership/order; its difference from the data-DAG bound is not a predicted speedup.",
+      "Max-rank actor duration is not a clock-aligned global span.",
+      "Local wait sums count simultaneous consumers; they are not serial wall time or predicted recoverable latency.",
+      "Readiness lies inside producer signaling ranges. Detection bounds include instrumentation.",
+      "Chain ready-to-start intervals include earlier worker work, polling, barriers and profiler/runtime work; they are not isolated queue dwell or a promised speedup.",
+      "Selected producer has the latest signaling-start; the final atomic update may be from another producer.",
+      "Remote poll overlap cannot be assigned to remote producer states without additional clock constraints."
+    ]
+  },
+  {
+    "case": "profile-reference",
+    "workers_per_gpu": 100,
+    "passes": 17,
+    "mapped_tasks": 2036328,
+    "all_task_types_and_signal_ranges_checked": true,
+    "maximum_rank_actor_span_ms": 187.984928,
+    "per_rank_work_bounds_ms": [
+      75.49145408,
+      74.59478048,
+      76.31455423999999,
+      74.647584
+    ],
+    "pooled_work_bound_ms": 75.26209320000001,
+    "cross_gpu_dependency_chain_bound_ms": 141.03888,
+    "fixed_queue_chain_bound_ms": 150.987488,
+    "additional_bound_from_fixed_queues_ms": 9.948608,
+    "fifo_chain_task_count": 8652,
+    "fifo_chain_edge_counts": {
+      "iteration boundary": 17,
+      "declared dependency": 6614,
+      "fixed-worker FIFO": 2021
+    },
+    "chain_task_count": 7429,
+    "chain_compute_ms_by_task_type": {
+      "101": 1.7818880000000004,
+      "119": 4.374560000000008,
+      "120": 50.20358399999995,
+      "116": 44.60966400000001,
+      "108": 17.651424000000013,
+      "301": 10.858432000000013,
+      "107": 10.129215999999996,
+      "118": 1.0227840000000008,
+      "110": 0.26236800000000005,
+      "111": 0.14496
+    },
+    "chain_definitely_local_ready_to_start_ms_by_task_type": {
+      "119": 1.6415360000000063,
+      "120": 1.666496000000003,
+      "116": 1.0928319999999998,
+      "108": 2.297376,
+      "301": 6.229439999999989,
+      "118": 1.4994239999999988,
+      "110": 0.068288,
+      "111": 0.026112000000000003
+    },
+    "cross_rank_chain_edges": 1224,
+    "local_poll_attribution": [
+      {
+        "rank": 0,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 211317,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.512,
+          0.672,
+          1.184
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.6,
+          1.952,
+          2.112,
+          3.392
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 83.74629087999999,
+          "release_uncertainty_overlap": 3.339576,
+          "after_all_producer_signaling_ends": 3.16727232,
+          "selected_producer_computing_overlap": 39.49841504,
+          "selected_producer_not_started_overlap": 43.14210432,
+          "selected_producer_finished_compute_overlap": 7.61261984,
+          "selected_producer_definitely_ready_not_started_overlap": 4.32873472
+        }
+      },
+      {
+        "rank": 1,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 210878,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.512,
+          0.672,
+          1.344
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.6,
+          1.952,
+          2.144,
+          3.072
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 84.02429216,
+          "release_uncertainty_overlap": 3.3190863999999998,
+          "after_all_producer_signaling_ends": 3.192824,
+          "selected_producer_computing_overlap": 38.914124799999996,
+          "selected_producer_not_started_overlap": 43.97724704,
+          "selected_producer_finished_compute_overlap": 7.64483072,
+          "selected_producer_definitely_ready_not_started_overlap": 4.3711552000000005
+        }
+      },
+      {
+        "rank": 2,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 210801,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.512,
+          0.672,
+          1.376
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.6,
+          1.952,
+          2.144,
+          3.808
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 83.26446464,
+          "release_uncertainty_overlap": 3.3131923199999997,
+          "after_all_producer_signaling_ends": 3.1501033599999997,
+          "selected_producer_computing_overlap": 39.17339328,
+          "selected_producer_not_started_overlap": 42.9693328,
+          "selected_producer_finished_compute_overlap": 7.585034240000001,
+          "selected_producer_definitely_ready_not_started_overlap": 4.27739392
+        }
+      },
+      {
+        "rank": 3,
+        "local_dependency_polls": 430729,
+        "remote_dependency_polls_unresolved": 78336,
+        "definitely_blocked_local_polls": 212297,
+        "ready_to_poll_end_lower_bound_us_p50_p95_p99_max": [
+          0.032,
+          0.512,
+          0.672,
+          1.28
+        ],
+        "ready_to_poll_end_upper_bound_us_p50_p95_p99_max": [
+          1.6,
+          1.92,
+          2.112,
+          3.52
+        ],
+        "consumer_weighted_ms_per_worker": {
+          "before_latest_producer_signaling_start": 84.0170816,
+          "release_uncertainty_overlap": 3.31956704,
+          "after_all_producer_signaling_ends": 3.1659683199999997,
+          "selected_producer_computing_overlap": 38.8829184,
+          "selected_producer_not_started_overlap": 44.004718079999996,
+          "selected_producer_finished_compute_overlap": 7.614980480000001,
+          "selected_producer_definitely_ready_not_started_overlap": 4.38332416
+        }
+      }
+    ],
+    "limits": [
+      "Task durations are instrumented and held fixed; signaling/transport/dispatch durations are relaxed to zero.",
+      "Per-rank sequential iteration boundaries are retained.",
+      "The FIFO chain bound is specific to observed worker ownership/order; its difference from the data-DAG bound is not a predicted speedup.",
+      "Max-rank actor duration is not a clock-aligned global span.",
+      "Local wait sums count simultaneous consumers; they are not serial wall time or predicted recoverable latency.",
+      "Readiness lies inside producer signaling ranges. Detection bounds include instrumentation.",
+      "Chain ready-to-start intervals include earlier worker work, polling, barriers and profiler/runtime work; they are not isolated queue dwell or a promised speedup.",
+      "Selected producer has the latest signaling-start; the final atomic update may be from another producer.",
+      "Remote poll overlap cannot be assigned to remote producer states without additional clock constraints."
+    ]
+  }
+]

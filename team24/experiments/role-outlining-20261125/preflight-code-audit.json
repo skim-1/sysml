@@ -1,0 +1,156 @@
+{
+  "rows": [
+    {
+      "case": "control",
+      "mask": 0,
+      "instructions": 21288,
+      "normalized_instruction_sha256": "6e5a7455382e510429bed610a1fc139c2b6848bc6af7589d912cee956cca632d",
+      "static_opcode_counts": {
+        "LDG.E.64": 72,
+        "LDG.E": 151,
+        "MEMBAR.ALL.GPU": 52,
+        "ATOM.E.ADD.64.STRONG.GPU": 35,
+        "ATOMS.CAST.SPIN.64": 37,
+        "LDGSTS.E.LTC128B.128": 80,
+        "LDGDEPBAR": 20,
+        "LDG.E.64.STRONG.SYS": 4,
+        "LDG.E.64.CONSTANT": 4,
+        "MEMBAR.SC.SYS": 4,
+        "ATOM.E.ADD.64.STRONG.SYS": 2,
+        "LDG.E.128": 2,
+        "MEMBAR.ALL.CTA": 24,
+        "REDUX": 24,
+        "ATOM.E.AND.STRONG.SM": 24,
+        "ATOM.E.OR.STRONG.SM": 20,
+        "ATOM.E.CAS.64.STRONG.GPU": 3,
+        "STG.E.64": 24,
+        "STG.E": 77
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "lender",
+      "mask": 1,
+      "instructions": 11352,
+      "normalized_instruction_sha256": "6fa1c1dedbf15422cf6e6159e49ee09c8d592e92b591ea11784944276bb21530",
+      "static_opcode_counts": {
+        "LDG.E.64": 47,
+        "LDG.E": 105,
+        "MEMBAR.ALL.GPU": 28,
+        "ATOM.E.ADD.64.STRONG.GPU": 19,
+        "ATOMS.CAST.SPIN.64": 20,
+        "STG.E.64": 21,
+        "STG.E": 77,
+        "ATOM.E.CAS.64.STRONG.GPU": 2,
+        "LDGSTS.E.LTC128B.128": 40,
+        "LDGDEPBAR": 10,
+        "LDG.E.64.STRONG.SYS": 2,
+        "LDG.E.64.CONSTANT": 2,
+        "MEMBAR.SC.SYS": 2,
+        "ATOM.E.ADD.64.STRONG.SYS": 1,
+        "LDG.E.128": 1,
+        "MEMBAR.ALL.CTA": 12,
+        "REDUX": 12,
+        "ATOM.E.AND.STRONG.SM": 12,
+        "ATOM.E.OR.STRONG.SM": 10
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "scheduler",
+      "mask": 2,
+      "instructions": 18104,
+      "normalized_instruction_sha256": "7fa68548b509b43d1dd257e3fb25f808259378871330259519fe78f817d589da",
+      "static_opcode_counts": {
+        "LDG.E.64": 29,
+        "LDG.E": 91,
+        "MEMBAR.ALL.GPU": 27,
+        "ATOM.E.ADD.64.STRONG.GPU": 18,
+        "ATOMS.CAST.SPIN.64": 20,
+        "LDGSTS.E.LTC128B.128": 80,
+        "LDGDEPBAR": 20,
+        "LDG.E.64.STRONG.SYS": 4,
+        "LDG.E.64.CONSTANT": 4,
+        "MEMBAR.SC.SYS": 4,
+        "ATOM.E.ADD.64.STRONG.SYS": 2,
+        "LDG.E.128": 2,
+        "MEMBAR.ALL.CTA": 24,
+        "REDUX": 24,
+        "ATOM.E.AND.STRONG.SM": 24,
+        "ATOM.E.OR.STRONG.SM": 20,
+        "ATOM.E.CAS.64.STRONG.GPU": 2,
+        "STG.E.64": 3
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "both",
+      "mask": 3,
+      "instructions": 8232,
+      "normalized_instruction_sha256": "a5e253105cf37d0c24c0d4fc18b67665a6cf6df9a5a3c8ed69766abf12830ef2",
+      "static_opcode_counts": {
+        "LDG.E.64": 4,
+        "LDGSTS.E.LTC128B.128": 40,
+        "LDGDEPBAR": 10,
+        "LDG.E": 45,
+        "LDG.E.64.STRONG.SYS": 2,
+        "LDG.E.64.CONSTANT": 2,
+        "MEMBAR.SC.SYS": 2,
+        "ATOM.E.ADD.64.STRONG.SYS": 1,
+        "ATOMS.CAST.SPIN.64": 3,
+        "LDG.E.128": 1,
+        "MEMBAR.ALL.CTA": 12,
+        "REDUX": 12,
+        "ATOM.E.AND.STRONG.SM": 12,
+        "ATOM.E.OR.STRONG.SM": 10,
+        "MEMBAR.ALL.GPU": 3,
+        "ATOM.E.ADD.64.STRONG.GPU": 2,
+        "ATOM.E.CAS.64.STRONG.GPU": 1
+      },
+      "same_stream_as": null
+    },
+    {
+      "case": "previous-static-entry",
+      "mask": 0,
+      "instructions": 11216,
+      "normalized_instruction_sha256": "74129bfa87ba3ac93b54c53e75611ea1e6eb77e210ec0fc35d9c29946c42ef3f",
+      "static_opcode_counts": {
+        "LDG.E.64": 47,
+        "LDG.E": 105,
+        "MEMBAR.ALL.GPU": 28,
+        "ATOM.E.ADD.64.STRONG.GPU": 19,
+        "ATOMS.CAST.SPIN.64": 20,
+        "STG.E.64": 21,
+        "STG.E": 77,
+        "ATOM.E.CAS.64.STRONG.GPU": 2,
+        "LDGSTS.E.LTC128B.128": 40,
+        "LDGDEPBAR": 10,
+        "LDG.E.64.STRONG.SYS": 2,
+        "LDG.E.64.CONSTANT": 2,
+        "MEMBAR.SC.SYS": 2,
+        "ATOM.E.ADD.64.STRONG.SYS": 1,
+        "LDG.E.128": 1,
+        "MEMBAR.ALL.CTA": 12,
+        "REDUX": 12,
+        "ATOM.E.AND.STRONG.SM": 12,
+        "ATOM.E.OR.STRONG.SM": 10
+      },
+      "same_stream_as": null
+    }
+  ],
+  "eligible_candidates": [
+    {
+      "name": "lender",
+      "mask": 1
+    },
+    {
+      "name": "scheduler",
+      "mask": 2
+    },
+    {
+      "name": "both",
+      "mask": 3
+    }
+  ],
+  "rule": "Keep distinct generated instruction streams only; no timing data used to filter. Static counts are not executed work or proof of speedup."
+}

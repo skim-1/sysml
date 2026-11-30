@@ -1,0 +1,7 @@
+{
+  "prior_study_accepted": false,
+  "parent_mask": 0,
+  "library": "/pscratch/sd/r/rb895/team24-mpk/runs/fifo-identity-20261123-26/compile-split/compiled",
+  "profile_library": "/pscratch/sd/r/rb895/team24-mpk/runs/zero-split-confirmation-20261123-28/profile-candidate/compiled",
+  "selection_rule": "Completed prior paired lower 95% interval must exceed zero; median alone cannot promote"
+}

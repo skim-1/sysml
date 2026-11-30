@@ -1,0 +1,146 @@
+{
+  "means": {
+    "short": {
+      "actor_span_ms": 107.2385216,
+      "compute": 68.61794873333334,
+      "communication_task": 0.0,
+      "dependency_poll": 33.540051733333335,
+      "block_barrier": 0.30685206666666665,
+      "queue_load": 0.5772318666666667,
+      "completion_signal": 1.3501547333333332,
+      "other": 2.8462824666666564
+    },
+    "long": {
+      "actor_span_ms": 268.4239296,
+      "compute": 167.7464334,
+      "communication_task": 0.0,
+      "dependency_poll": 88.40582733333333,
+      "block_barrier": 0.7448527333333333,
+      "queue_load": 1.3727424,
+      "completion_signal": 3.2796631333333335,
+      "other": 6.874410599999988
+    }
+  },
+  "trials": [
+    {
+      "case": "short",
+      "trial": 1,
+      "actor_span_ms": 107.231328,
+      "compute": 68.60955633333333,
+      "communication_task": 0.0,
+      "dependency_poll": 33.53976866666667,
+      "block_barrier": 0.306863,
+      "queue_load": 0.5785936666666667,
+      "completion_signal": 1.3501066666666668,
+      "other": 2.8464396666666687
+    },
+    {
+      "case": "short",
+      "trial": 2,
+      "actor_span_ms": 107.215296,
+      "compute": 68.60874766666667,
+      "communication_task": 0.0,
+      "dependency_poll": 33.521423,
+      "block_barrier": 0.3068246666666667,
+      "queue_load": 0.578732,
+      "completion_signal": 1.3517433333333333,
+      "other": 2.8478253333333186
+    },
+    {
+      "case": "short",
+      "trial": 3,
+      "actor_span_ms": 107.23152,
+      "compute": 68.61261666666667,
+      "communication_task": 0.0,
+      "dependency_poll": 33.54084566666667,
+      "block_barrier": 0.3068723333333333,
+      "queue_load": 0.572139,
+      "completion_signal": 1.3510873333333333,
+      "other": 2.847958999999989
+    },
+    {
+      "case": "short",
+      "trial": 4,
+      "actor_span_ms": 107.274656,
+      "compute": 68.63692833333333,
+      "communication_task": 0.0,
+      "dependency_poll": 33.558563666666664,
+      "block_barrier": 0.3068396666666667,
+      "queue_load": 0.5821363333333334,
+      "completion_signal": 1.348464,
+      "other": 2.841723999999985
+    },
+    {
+      "case": "short",
+      "trial": 5,
+      "actor_span_ms": 107.239808,
+      "compute": 68.62189466666668,
+      "communication_task": 0.0,
+      "dependency_poll": 33.53965766666667,
+      "block_barrier": 0.30686066666666667,
+      "queue_load": 0.5745583333333334,
+      "completion_signal": 1.3493723333333332,
+      "other": 2.8474643333333205
+    },
+    {
+      "case": "long",
+      "trial": 1,
+      "actor_span_ms": 268.385568,
+      "compute": 167.735012,
+      "communication_task": 0.0,
+      "dependency_poll": 88.35887366666667,
+      "block_barrier": 0.744925,
+      "queue_load": 1.391418,
+      "completion_signal": 3.2806616666666666,
+      "other": 6.874677666666628
+    },
+    {
+      "case": "long",
+      "trial": 2,
+      "actor_span_ms": 268.411712,
+      "compute": 167.754532,
+      "communication_task": 0.0,
+      "dependency_poll": 88.38297366666667,
+      "block_barrier": 0.744827,
+      "queue_load": 1.3772576666666667,
+      "completion_signal": 3.2790183333333336,
+      "other": 6.873103333333347
+    },
+    {
+      "case": "long",
+      "trial": 3,
+      "actor_span_ms": 268.4592,
+      "compute": 167.75088566666665,
+      "communication_task": 0.0,
+      "dependency_poll": 88.44357433333333,
+      "block_barrier": 0.7447873333333334,
+      "queue_load": 1.3664003333333332,
+      "completion_signal": 3.279911,
+      "other": 6.873641333333353
+    },
+    {
+      "case": "long",
+      "trial": 4,
+      "actor_span_ms": 268.432416,
+      "compute": 167.73659,
+      "communication_task": 0.0,
+      "dependency_poll": 88.427989,
+      "block_barrier": 0.7448583333333334,
+      "queue_load": 1.367454,
+      "completion_signal": 3.2797706666666664,
+      "other": 6.875753999999972
+    },
+    {
+      "case": "long",
+      "trial": 5,
+      "actor_span_ms": 268.430752,
+      "compute": 167.75514733333335,
+      "communication_task": 0.0,
+      "dependency_poll": 88.415726,
+      "block_barrier": 0.744866,
+      "queue_load": 1.361182,
+      "completion_signal": 3.278954,
+      "other": 6.874876666666637
+    }
+  ]
+}

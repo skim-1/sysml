@@ -1,0 +1,17 @@
+{
+  "scope": "Same fixed dense Qwen3-8B TP4,115-token,3-generation,17-pass workload;100workers/8schedulerCTAs,FIFO,local-reduce readiness guard. Only local readiness loads/updates use32-bit instructions. Original64-bit slots/allocation and remoteNVSHMEM64 unchanged.",
+  "modes": {
+    "64": "Original matching64-bit local acquire/release operations.",
+    "32": "Matching32-bit local acquire.sys/release.gpu operations in lowword;highword zero,remote64 unchanged."
+  },
+  "protocol": {
+    "bare_processes": 32,
+    "screening": "Three candidate processes,independent confirmation excludes screens.",
+    "confirmation": "12freshcounterbalanced processpairs versus exactcachedincumbent;allvalid observations retained.",
+    "assigned_profiles": 2,
+    "expected_rank_trial_checks": 5208,
+    "acceptance": "PositivefirstCI plus independent allocation61 using exactcachedlibraries,positive12pairedCI;allnumeric/source/config/graph/tracechecks."
+  },
+  "correctness": "Actualfour-rank graph proof:local/remote writers disjoint,local readclasses match,maxfan-in100,119epoch limit,maxcount11900;trap at graph admission before bound exceeded. All trials17passes/FIFO counters/tokens/reductions/tensorprefixes. Actual compiled width proof each trial.",
+  "limits": "Onefixedworkload. Mixedwidth accesses to same event forbidden during execution. All local loads/updates changed together;wideclear before kernel and snapshots after. No physicalbuffer or memorytransaction reduction claim;only instructionwidth hypothesis."
+}

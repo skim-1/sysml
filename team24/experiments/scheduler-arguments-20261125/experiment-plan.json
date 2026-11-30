@@ -1,0 +1,34 @@
+{
+  "scope": "Same fixed four-A100 workload, graph, task math, layouts and FIFO mapping. Only permanent scheduler function boundary/argument storage changes.",
+  "modes": {
+    "0": "Original inline scheduler by value",
+    "1": "Outlined scheduler by value; diagnostic reproduces42mask2",
+    "2": "Outlined scheduler const-reference, ordinary kernel parameter",
+    "3": "Outlined scheduler const-reference, grid-constant kernel parameter"
+  },
+  "hypothesis": "42outlined scheduler has staticlocal loads at configuration argument offsets. Reference/grid-constant forms may avoid addressable per-thread argument copies. Local-load counts alone do not prove runtime cost or explain regression.",
+  "GPU_launch": "After completed negative study46 and allocation release, subject to code audit; positive46 triggers independent replication47 first.",
+  "protocol": {
+    "screening": "Three separate process medians per distinct reference variant; choose lowest mean, exclude these data from confirmation.",
+    "confirmation": "12 fresh counterbalanced process pairs versus exact cached incumbent; all valid observations retained; df11 t interval.",
+    "acceptance": "Positive first paired interval and positive independent second-allocation exact-library replication51, plus numerical and trace checks.",
+    "expected_candidates": [
+      "reference",
+      "gridreference"
+    ],
+    "expected_untraced_processes": 35,
+    "expected_rank_trial_checks_with_profiles": 5688
+  },
+  "invariants": [
+    "Four A100s, Qwen3-8B, TP4, batch1,115 formatted tokens,3 generated tokens,17 graph passes",
+    "100 workers,8 scheduler CTAs,zero lending,2 communication buffers,local-reduction readiness guard",
+    "FIFO assignment,task math,layouts,tile sizes and acquire/release memory ordering unchanged"
+  ],
+  "preflight": {
+    "control_scheduler": "inline by value",
+    "value_diagnostic": "outlined by value,3480 instructions,124 static LDL",
+    "reference": "outlined reference,3888 instructions,309 static LDL",
+    "gridreference": "outlined grid reference,3920 instructions,32 static LDL",
+    "limit": "Static counts include unexecuted paths and do not prove runtime cost or predict speedup."
+  }
+}

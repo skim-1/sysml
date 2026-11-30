@@ -1,0 +1,245 @@
+--- a/include/mirage/persistent_kernel/persistent_kernel.cuh
++++ b/include/mirage/persistent_kernel/persistent_kernel.cuh
+@@ -130,6 +130,15 @@
+ #error "Invalid ring index scope mask"
+ #endif
+ #include "queue_ring_index.h"
++#include "static_worker_stream.h"
++#if MPK_STATIC_STREAM_MODE>0
++#if !defined(MPK_ALLOW_ZERO_LENDING) || MPK_LENDING_BLOCKS!=0 || !defined(MPK_EXPLICIT_WORKER_STATE) || MPK_QUEUE_POLICY!=0 || defined(MPK_ZERO_STATIC_ENTRY) || !defined(MPK_STABLE_ROOT_ASSIGNMENT)
++#error "Static stream experiment requires stable-root original zero-lending FIFO entry"
++#endif
++#if !defined(MODE_OFFLINE) || !defined(USE_NVSHMEM)
++#error "Static stream experiment supports multi-GPU offline mode only"
++#endif
++#endif
+ #ifndef MPK_TRIGGER_METADATA_MODE
+ #define MPK_TRIGGER_METADATA_MODE 0
+ #endif
+@@ -1176,6 +1185,67 @@
+       }
+ #endif
+       SM_W_START(1); // queue wait and descriptor loading
++#if MPK_STATIC_STREAM_MODE==2
++      // Shared cursor aliases are private to this worker in direct-stream mode:
++      // next_pos[0]=next ordinary row, last_pos[0]=current epoch,
++      // next_pos[1]=loaded count, last_pos[1]=active,
++      // queue_ids[0]=whether the one loaded descriptor is BEGIN.
++      // The extra global scheduler producer cursor is otherwise unused here.
++      const int control_slot=config.num_local_schedulers+config.num_remote_schedulers;
++      const size_t total_tasks=config.all_events[1].last_task_id;
++      const size_t rows=mpk_stream::row_count(total_tasks,config.num_workers,worker_id);
++      if(threadIdx.x==0) {
++        worker_queue_ids[0]=0;
++        last_task_pos[1]=1;
++        if(last_task_pos[0]==0 || next_task_pos[0]==rows) {
++          const unsigned long long next_epoch=last_task_pos[0]+1;
++          if(static_cast<size_t>(worker_id)==mpk_stream::control_worker(next_epoch,total_tasks,config.num_workers,config.num_local_schedulers)) {
++            // END alone does NOT drain other workers. Every worker retains its
++            // own previous-epoch order before reaching this admission point.
++            if(last_task_pos[0]) {
++              const size_t end=config.num_events-1;
++              const EventCounter needed=static_cast<EventCounter>(config.all_event_num_triggers[end])*last_task_pos[0];
++              while(ld_acquire_local_dependency_u64(&config.all_event_counters[end])<needed) __nanosleep(10);
++            }
++            bool more=prepare_next_batch(config);
++            if(more) {
++              last_task_pos[0]=next_epoch;next_task_pos[0]=0;
++              worker_queue_ids[0]=1;
++            } else {
++              // Publish a failed-next-epoch marker, never a global early exit.
++              st_release_gpu_u64(&config.sched_queue_next_free_event_id[control_slot],next_epoch);
++              last_task_pos[1]=0;
++            }
++          } else {
++            const EventCounter needed=static_cast<EventCounter>(config.all_event_num_triggers[1])*next_epoch;
++            while(true) {
++              if(ld_acquire_local_dependency_u64(&config.all_event_counters[1])>=needed) break;
++              if(ld_acquire_gpu_u64(&config.sched_queue_next_free_event_id[control_slot])>=next_epoch) {
++                // STOP may have overtaken a stale first ROOT read. Reacquire
++                // ROOT after acquiring STOP so lagging workers drain all epochs.
++                if(ld_acquire_local_dependency_u64(&config.all_event_counters[1])<needed) last_task_pos[1]=0;
++                break;
++              }
++              __nanosleep(10);
++            }
++            if(last_task_pos[1]) {last_task_pos[0]=next_epoch;next_task_pos[0]=0;}
++          }
++        }
++        if(last_task_pos[1]) {
++          next_task_pos[1]=worker_queue_ids[0] ? 1 : mpk_stream::batch_size(rows,next_task_pos[0],TASK_DESCS_BUFFER_LENGTH);
++          if(!worker_queue_ids[0]) next_task_pos[0]+=next_task_pos[1];
++        }
++      }
++      __syncthreads();
++      if(!last_task_pos[1]) {SM_W_END(1);return;}
++      const int num_loaded_tasks=static_cast<int>(next_task_pos[1]);
++      assert(num_loaded_tasks>0);
++      if(threadIdx.x<num_loaded_tasks) {
++        const size_t position=worker_queue_ids[0] ? 1 : mpk_stream::task_position(config.num_workers,worker_id,next_task_pos[0]-num_loaded_tasks+threadIdx.x);
++        task_ids[threadIdx.x]=compute_task_id(last_task_pos[0],position);
++      }
++      __syncthreads();
++#else
+       int queue_idx = 0;
+       if (threadIdx.x == 0) {
+         while (next_task_pos[queue_idx] == last_task_pos[queue_idx]) {
+@@ -1230,6 +1300,7 @@
+ #endif
+         next_task_pos[queue_idx] += num_loaded_tasks;
+       }
++#endif // direct stream versus ordinary scheduler queue
+       // Load task descs
+       static_assert(sizeof(TaskDesc) % 16 == 0);
+       constexpr int TASK_SIZE = sizeof(TaskDesc) / 16; // 128b copy-async
+@@ -1550,6 +1621,7 @@
+           if (event_desc.event_type == EVENT_EMPTY) {
+             // Do nothing for empty event
+           } else {
++#if MPK_STATIC_STREAM_MODE!=2
+             bool use_bcast_queue = false;
+             if (event_desc.event_type == EVENT_LAUNCH_MASSIVE_TASKS ||
+                 event_desc.event_type == EVENT_LAUNCH_DEPENDENT_TASKS) {
+@@ -1580,6 +1652,7 @@
+                   last_event_pos,
+                   last_event_pos + 1);
+             } while (old != last_event_pos);
++#endif // direct streams retain counters but do not publish scheduler events
+           }
+ #ifdef MPK_ENABLE_PROFILING
+           PROFILER_EVENT_END(TASK_SCHD_EVENTS, task_counter++);
+@@ -1977,6 +2050,13 @@
+ #ifdef MPK_EXPLICIT_WORKER_STATE
+   __shared__ DynamicWorkerShared worker_state;
+ #endif
++#if MPK_STATIC_STREAM_MODE==2
++  // Keep the original grid dimensions visible to unchanged tensor task code.
++  if(blockIdx.x>=config.num_workers) return;
++  SM_W_START(0);
++  execute_worker(config,worker_state);
++  SM_W_END(0);
++#else
+ #if defined(MPK_DYNAMIC_ROLES) && !defined(MPK_ZERO_STATIC_ENTRY)
+   int base_workers = config.num_workers - MPK_LENDING_BLOCKS;
+   int scheduler_block = static_cast<int>(blockIdx.x) - base_workers;
+@@ -2038,6 +2118,7 @@
+     execute_scheduler(config, -(SCHEDULERS_PER_BLOCK * config.num_workers));
+   }
+ #endif
++#endif // MPK_STATIC_STREAM_MODE
+ }
+ 
+ __global__ __launch_bounds__(WORKER_NUM_THREADS,
+@@ -2355,6 +2436,16 @@
+         event.event_type!=EVENT_END_OF_TASK_GRAPH && event.event_type!=EVENT_TERMINATION)
+       throw std::invalid_argument("Unsupported single-queue experiment event type");
+   }
++#endif
++#if MPK_STATIC_STREAM_MODE>0
++  if(npes!=4 || total_num_requests!=1 || num_workers!=100 || num_local_schedulers!=32 || num_remote_schedulers!=0 || all_fulltasks.size()!=29948 || all_events.size()<3)
++    throw std::invalid_argument("Static streams currently require the audited fixed TP4 graph and 100/32 worker/scheduler partition");
++  if(all_fulltasks[0].task_type!=TASK_TERMINATE || all_fulltasks[1].task_type!=TASK_BEGIN_TASK_GRAPH || all_events[0].event_type!=EVENT_TERMINATION || all_events[1].event_type!=EVENT_LAUNCH_DEPENDENT_TASKS || all_events[1].num_triggers!=1 || all_events[1].first_task_id!=2 || all_events[1].last_task_id!=all_fulltasks.size() || all_events.back().event_type!=EVENT_END_OF_TASK_GRAPH || all_events.back().num_triggers!=1)
++    throw std::invalid_argument("Static stream control events differ from audited protocol");
++  if((all_fulltasks.back().trigger_event&0xffffffffull)!=all_events.size()-1 || ((all_fulltasks.back().trigger_event>>32)&0xffffull)!=static_cast<unsigned>(mype) || (all_fulltasks.back().trigger_event&0x1e00000000000000ull))
++    throw std::invalid_argument("Static streams require the audited final local END producer");
++  for(size_t i=2;i+1<all_events.size();++i)
++    if(all_events[i].event_type!=EVENT_EMPTY) throw std::invalid_argument("Static streams support only one full-graph root launch and one end event");
+ #endif
+ #if defined(MPK_SKIP_UNUSED_EPOCH_WORK) && (!defined(MPK_ALLOW_ZERO_LENDING) || MPK_LENDING_BLOCKS!=0)
+ #error "Epoch-work ablation requires the zero-lending identity control"
+--- a/python/mirage/mpk/persistent_kernel.py
++++ b/python/mirage/mpk/persistent_kernel.py
+@@ -62,6 +62,18 @@
+     if setting=="1" and not enabled:
+         raise ValueError("Scheduler-only scope requires the assigned profiler")
+     return "scheduler" if setting=="1" else "full" if enabled else "off"
++
++
++def _static_stream_mode():
++    raw=os.environ.get("MPK_STATIC_STREAM_MODE","0")
++    if raw not in ("0","1","2"):raise ValueError("Invalid static_stream_mode")
++    mode=int(raw)
++    if mode:
++        if _identity_control()!="zero_split" or os.environ.get("MPK_QUEUE_POLICY","fifo")!="fifo" or not _stable_root_assignment():
++            raise ValueError("static_stream_mode requires stable-root zero-lending FIFO")
++        if not _local_reduce_ready_enabled() or _trigger_metadata_mode() or _single_producer_store() or _fast_empty_signals() or _gpu_local_poll() or _zero_static_entry():
++            raise ValueError("static_stream_mode cannot mix with other runtime experiments")
++    return mode
+ 
+ 
+ def _trigger_metadata_mode():
+@@ -368,6 +380,14 @@
+ 
+ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
+   PyObject *result = PyDict_New();
++#ifdef MPK_STABLE_ROOT_ASSIGNMENT
++  const int stream_stable=1;
++#else
++  const int stream_stable=0;
++#endif
++  PyObject *stream_proof=Py_BuildValue("(iii)",MPK_STATIC_STREAM_MODE,
++      static_cast<int>(MPK_STATIC_STREAM_MODE==2),stream_stable);
++  PyDict_SetItemString(result,"compiled_static_stream_mode",stream_proof);Py_DECREF(stream_proof);
+   int metadata_mode=MPK_TRIGGER_METADATA_MODE;
+   unsigned long long metadata_proof=0;
+ #if MPK_TRIGGER_METADATA_MODE==2 || MPK_TRIGGER_METADATA_MODE==3
+@@ -570,6 +590,7 @@
+         "-O3",
+         f"-DMPK_QUEUE_POLICY={policy_codes[queue_policy]}",
+         *runtime_defines[runtime_policy],
++        "-DMPK_STATIC_STREAM_MODE="+str(_static_stream_mode()),
+         "-DMPK_TRIGGER_METADATA_MODE="+str(_trigger_metadata_mode()),
+         *(["-DMPK_SINGLE_PRODUCER_STORE"] if _single_producer_store() else []),
+         *(["-DMPK_RING_INDEX_MASK="+str(_ring_index_mask())] if _ring_index_mask() else []),
+@@ -1004,6 +1025,7 @@
+             "queue_prefetch_cap": _queue_prefetch_cap(),
+             "single_producer_store": _single_producer_store(),
+             "trigger_metadata_mode": _trigger_metadata_mode(),
++            "static_stream_mode": _static_stream_mode(),
+             "ring_index_mask": _ring_index_mask(),
+             "runtime_config_cold_tail": _runtime_config_cold_tail(),
+             "single_local_queue": _single_local_queue(),
+@@ -1043,6 +1065,8 @@
+             saved = json.load(f)
+         
+         errors = []
++        if saved.get("static_stream_mode",0)!=_static_stream_mode():
++            errors.append("static_stream_mode: compiled worker-stream mismatch")
+         if saved.get("trigger_metadata_mode",0)!=_trigger_metadata_mode():
+             errors.append("trigger_metadata_mode: compiled metadata implementation mismatch")
+         if saved.get("single_producer_store",0)!=_single_producer_store():
+--- /dev/null
++++ b/include/mirage/persistent_kernel/static_worker_stream.h
+@@ -0,0 +1,32 @@
++#pragma once
++#include <cstddef>
++#ifndef MPK_STATIC_STREAM_MODE
++#define MPK_STATIC_STREAM_MODE 0
++#endif
++#if MPK_STATIC_STREAM_MODE<0 || MPK_STATIC_STREAM_MODE>2
++#error "Invalid static worker stream mode"
++#endif
++#ifdef __CUDACC__
++#define MPK_STREAM_INLINE __host__ __device__ __forceinline__
++#else
++#define MPK_STREAM_INLINE inline
++#endif
++namespace mpk_stream {
++MPK_STREAM_INLINE std::size_t control_worker(std::size_t epoch, std::size_t tasks, std::size_t workers, std::size_t schedulers) {
++  if(epoch==1) return 0;
++  const std::size_t end_owner=(tasks-3)%workers;
++  const std::size_t sid=end_owner/((workers+schedulers-1)/schedulers);
++  const std::size_t q=workers/schedulers,rem=workers%schedulers;
++  return sid<rem ? (q+1)*sid : q*sid+rem;
++}
++MPK_STREAM_INLINE std::size_t row_count(std::size_t tasks, std::size_t workers, std::size_t worker) {
++  return tasks<=2+worker ? 0 : 1+(tasks-3-worker)/workers;
++}
++MPK_STREAM_INLINE std::size_t task_position(std::size_t workers, std::size_t worker, std::size_t row) {
++  return 2+worker+row*workers;
++}
++MPK_STREAM_INLINE std::size_t batch_size(std::size_t rows, std::size_t next_row, std::size_t capacity) {
++  return rows-next_row<capacity ? rows-next_row : capacity;
++}
++}
++#undef MPK_STREAM_INLINE

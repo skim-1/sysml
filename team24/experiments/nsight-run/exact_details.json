@@ -1,0 +1,117 @@
+{
+  "kernel_details": [
+    {
+      "name": "prepare_kernel(mirage::runtime::RuntimeConfig, int)",
+      "start": 29989839,
+      "end": 29992943,
+      "duration_ns": 3104,
+      "streamId": 7,
+      "gridX": 96,
+      "blockX": 128,
+      "registersPerThread": 32,
+      "staticSharedMemory": 0,
+      "dynamicSharedMemory": 0,
+      "localMemoryPerThread": 0
+    },
+    {
+      "name": "worker_kernel(mirage::runtime::RuntimeConfig)",
+      "start": 30039791,
+      "end": 128036803,
+      "duration_ns": 97997012,
+      "streamId": 13,
+      "gridX": 96,
+      "blockX": 128,
+      "registersPerThread": 255,
+      "staticSharedMemory": 2256,
+      "dynamicSharedMemory": 163840,
+      "localMemoryPerThread": 0
+    },
+    {
+      "name": "scheduler_kernel(mirage::runtime::RuntimeConfig)",
+      "start": 30052655,
+      "end": 128035427,
+      "duration_ns": 97982772,
+      "streamId": 14,
+      "gridX": 12,
+      "blockX": 128,
+      "registersPerThread": 65,
+      "staticSharedMemory": 0,
+      "dynamicSharedMemory": 0,
+      "localMemoryPerThread": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "Info",
+      "text": "Process was launched by the profiler, see /tmp/nvidia/nsight_systems/quadd_session_10136798/streams/pid_136812_stdout.log and stderr.log for program output"
+    },
+    {
+      "severity": "Info",
+      "text": "Common injection library initialized successfully."
+    },
+    {
+      "severity": "Info",
+      "text": "Buffers holding CUDA trace data will be flushed on CudaProfilerStop() call. See --flush-on-cudaprofilerstop to control this behavior."
+    },
+    {
+      "severity": "Info",
+      "text": "Loaded CUPTI library: /opt/nvidia/hpc_sdk/Linux_x86_64/26.5/profilers/13.2/Nsight_Systems/target-linux-x64/libcupti.so.13.2"
+    },
+    {
+      "severity": "Info",
+      "text": "Enabling trace for device graph launch"
+    },
+    {
+      "severity": "Info",
+      "text": "CUDA injection initialized successfully."
+    },
+    {
+      "severity": "Info",
+      "text": "Profiling has started."
+    },
+    {
+      "severity": "Info",
+      "text": "Profiling started due to cudaProfilerStart API invoked in the application."
+    },
+    {
+      "severity": "Info",
+      "text": "NVTX injection initialized successfully."
+    },
+    {
+      "severity": "Warning",
+      "text": "Not all NVTX events might have been collected."
+    },
+    {
+      "severity": "Info",
+      "text": "Number of NVTX events collected: \t1."
+    },
+    {
+      "severity": "Warning",
+      "text": "Not all CUDA events might have been collected."
+    },
+    {
+      "severity": "Info",
+      "text": "Number of CUDA events collected: \t19."
+    },
+    {
+      "severity": "Info",
+      "text": "Profiling has stopped."
+    },
+    {
+      "severity": "Info",
+      "text": "CUDA hardware tracing is not supported on this system. A legacy (software instrumented) trace was collected instead."
+    },
+    {
+      "severity": "Info",
+      "text": "Number of CUPTI events produced: \t169, CUPTI buffers: 50."
+    }
+  ],
+  "nvtx": [
+    {
+      "start": 29660043,
+      "end": 128081109,
+      "duration_ns": 98421066,
+      "text": "MPK inference: prefill + decode"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "1g-short": {
+    "traces": 5,
+    "mean_per_trace_median_ready_before_poll_us": 0.0,
+    "mean_per_trace_p95_ready_before_poll_us": 5.023999999999998,
+    "max_ready_before_poll_us": 12.832,
+    "mean_fraction_ready_before_poll": 0.20280192143511042,
+    "mean_unique_producers_per_trace": 1527.6,
+    "mean_per_trace_median_ready_to_start_us": 2.592,
+    "per_trace_median_range_us": [
+      2.592,
+      2.592
+    ],
+    "mean_per_trace_p95_ready_to_start_us": 8.463039999999998,
+    "p95_range_us": [
+      8.256,
+      8.93759999999999
+    ],
+    "max_ready_to_start_us": 16.608,
+    "mean_union_wall_overlap_ms_per_rank": 5.1104512,
+    "mean_normalized_consumer_wait_ms": 2.553422266666667
+  },
+  "1g-long": {
+    "traces": 5,
+    "mean_per_trace_median_ready_before_poll_us": 0.0,
+    "mean_per_trace_p95_ready_before_poll_us": 4.884479999999999,
+    "max_ready_before_poll_us": 14.56,
+    "mean_fraction_ready_before_poll": 0.1991803866024146,
+    "mean_unique_producers_per_trace": 3709.2,
+    "mean_per_trace_median_ready_to_start_us": 2.592,
+    "per_trace_median_range_us": [
+      2.592,
+      2.592
+    ],
+    "mean_per_trace_p95_ready_to_start_us": 8.392639999999997,
+    "p95_range_us": [
+      8.113599999999991,
+      8.659199999999997
+    ],
+    "max_ready_to_start_us": 17.984,
+    "mean_union_wall_overlap_ms_per_rank": 12.3016384,
+    "mean_normalized_consumer_wait_ms": 6.145880933333333
+  },
+  "4g-short": {
+    "traces": 20,
+    "mean_per_trace_median_ready_before_poll_us": 0.0,
+    "mean_per_trace_p95_ready_before_poll_us": 0.0,
+    "max_ready_before_poll_us": 15.136,
+    "mean_fraction_ready_before_poll": 0.03627724901221815,
+    "mean_unique_producers_per_trace": 7060.9,
+    "mean_per_trace_median_ready_to_start_us": 1.9216,
+    "per_trace_median_range_us": [
+      1.824,
+      2.4
+    ],
+    "mean_per_trace_p95_ready_to_start_us": 2.96,
+    "p95_range_us": [
+      2.816,
+      3.552
+    ],
+    "max_ready_to_start_us": 18.016,
+    "mean_union_wall_overlap_ms_per_rank": 4.5570976000000005,
+    "mean_normalized_consumer_wait_ms": 1.85566705
+  },
+  "4g-long": {
+    "traces": 20,
+    "mean_per_trace_median_ready_before_poll_us": 0.0,
+    "mean_per_trace_p95_ready_before_poll_us": 0.0,
+    "max_ready_before_poll_us": 12.672,
+    "mean_fraction_ready_before_poll": 0.03607708353146315,
+    "mean_unique_producers_per_trace": 17143.85,
+    "mean_per_trace_median_ready_to_start_us": 1.8496000000000001,
+    "per_trace_median_range_us": [
+      1.824,
+      1.856
+    ],
+    "mean_per_trace_p95_ready_to_start_us": 2.8655999999999997,
+    "p95_range_us": [
+      2.784,
+      2.912
+    ],
+    "max_ready_to_start_us": 14.624,
+    "mean_union_wall_overlap_ms_per_rank": 10.6742784,
+    "mean_normalized_consumer_wait_ms": 4.346788616666667
+  }
+}

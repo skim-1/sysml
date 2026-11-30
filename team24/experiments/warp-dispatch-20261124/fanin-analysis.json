@@ -1,0 +1,494 @@
+{
+  "source_folder": "/pscratch/sd/r/rb895/team24-mpk/runs/local-queue-study-20261124-30/profile-reference",
+  "buckets": [
+    {
+      "bucket": "local_fanin_1",
+      "task_instances": 320212,
+      "recorded_ms_per_worker": 1.2380952799999998,
+      "median_us": 1.504,
+      "p95_us": 1.952
+    },
+    {
+      "bucket": "local_fanin_8_31",
+      "task_instances": 98464,
+      "recorded_ms_per_worker": 0.30471696,
+      "median_us": 1.216,
+      "p95_us": 1.6
+    },
+    {
+      "bucket": "local_fanin_2_7",
+      "task_instances": 239904,
+      "recorded_ms_per_worker": 0.8208733600000001,
+      "median_us": 1.344,
+      "p95_us": 1.696
+    },
+    {
+      "bucket": "remote_signal_path",
+      "task_instances": 940032,
+      "recorded_ms_per_worker": 0.82820248,
+      "median_us": 0.352,
+      "p95_us": 0.352
+    },
+    {
+      "bucket": "local_fanin_32_plus",
+      "task_instances": 437648,
+      "recorded_ms_per_worker": 1.2580803200000001,
+      "median_us": 1.12,
+      "p95_us": 1.376
+    },
+    {
+      "bucket": "local_control",
+      "task_instances": 68,
+      "recorded_ms_per_worker": 0.0006181600000000001,
+      "median_us": 3.616,
+      "p95_us": 3.8608
+    }
+  ],
+  "largest_local_events": [
+    {
+      "rank": 2,
+      "event_index": 11336,
+      "declared_fanin": 100,
+      "local_producer_tasks": 100,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.9728320000000004,
+      "median_signaling_us": 1.12,
+      "p95_signaling_us": 1.472,
+      "median_producer_finish_spread_us": 28.352
+    },
+    {
+      "rank": 3,
+      "event_index": 11336,
+      "declared_fanin": 100,
+      "local_producer_tasks": 100,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.9631999999999998,
+      "median_signaling_us": 1.12,
+      "p95_signaling_us": 1.408,
+      "median_producer_finish_spread_us": 25.984
+    },
+    {
+      "rank": 0,
+      "event_index": 11336,
+      "declared_fanin": 100,
+      "local_producer_tasks": 100,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.9511040000000002,
+      "median_signaling_us": 1.12,
+      "p95_signaling_us": 1.408,
+      "median_producer_finish_spread_us": 27.968
+    },
+    {
+      "rank": 1,
+      "event_index": 11336,
+      "declared_fanin": 100,
+      "local_producer_tasks": 100,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.9372800000000001,
+      "median_signaling_us": 1.088,
+      "p95_signaling_us": 1.408,
+      "median_producer_finish_spread_us": 23.584
+    },
+    {
+      "rank": 0,
+      "event_index": 938,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.349056,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 2.1967999999999956,
+      "median_producer_finish_spread_us": 13.056
+    },
+    {
+      "rank": 2,
+      "event_index": 9986,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.348288,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 2.048,
+      "median_producer_finish_spread_us": 13.6
+    },
+    {
+      "rank": 2,
+      "event_index": 10610,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.3295039999999998,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.952,
+      "median_producer_finish_spread_us": 14.56
+    },
+    {
+      "rank": 0,
+      "event_index": 1383,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.326592,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.8767999999999956,
+      "median_producer_finish_spread_us": 13.664
+    },
+    {
+      "rank": 0,
+      "event_index": 5751,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.3243200000000002,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.8127999999999957,
+      "median_producer_finish_spread_us": 13.28
+    },
+    {
+      "rank": 0,
+      "event_index": 1250,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.3229760000000002,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.728,
+      "median_producer_finish_spread_us": 14.272
+    },
+    {
+      "rank": 3,
+      "event_index": 6242,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.32064,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.7487999999999957,
+      "median_producer_finish_spread_us": 13.856
+    },
+    {
+      "rank": 2,
+      "event_index": 6242,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.314368,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.696,
+      "median_producer_finish_spread_us": 14.848
+    },
+    {
+      "rank": 0,
+      "event_index": 8114,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.310624,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.92,
+      "median_producer_finish_spread_us": 14.368
+    },
+    {
+      "rank": 2,
+      "event_index": 9674,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.3103040000000001,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.92,
+      "median_producer_finish_spread_us": 13.92
+    },
+    {
+      "rank": 2,
+      "event_index": 759,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.309344,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.8447999999999958,
+      "median_producer_finish_spread_us": 13.984
+    },
+    {
+      "rank": 0,
+      "event_index": 759,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.305824,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.7167999999999957,
+      "median_producer_finish_spread_us": 14.56
+    },
+    {
+      "rank": 2,
+      "event_index": 1250,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.305408,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.76,
+      "median_producer_finish_spread_us": 13.632
+    },
+    {
+      "rank": 3,
+      "event_index": 5618,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.3009279999999999,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.568,
+      "median_producer_finish_spread_us": 13.824
+    },
+    {
+      "rank": 3,
+      "event_index": 8247,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2999360000000002,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.664,
+      "median_producer_finish_spread_us": 13.472
+    },
+    {
+      "rank": 1,
+      "event_index": 1383,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2995519999999998,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.664,
+      "median_producer_finish_spread_us": 14.304
+    },
+    {
+      "rank": 1,
+      "event_index": 10119,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.299424,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.792,
+      "median_producer_finish_spread_us": 13.792
+    },
+    {
+      "rank": 3,
+      "event_index": 10119,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.299008,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.728,
+      "median_producer_finish_spread_us": 15.232
+    },
+    {
+      "rank": 0,
+      "event_index": 3879,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.298272,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.664,
+      "median_producer_finish_spread_us": 14.464
+    },
+    {
+      "rank": 2,
+      "event_index": 10298,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.298208,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.7167999999999957,
+      "median_producer_finish_spread_us": 14.048
+    },
+    {
+      "rank": 2,
+      "event_index": 8114,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.29792,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.5887999999999958,
+      "median_producer_finish_spread_us": 12.576
+    },
+    {
+      "rank": 2,
+      "event_index": 1383,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2976320000000001,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.696,
+      "median_producer_finish_spread_us": 13.536
+    },
+    {
+      "rank": 2,
+      "event_index": 3879,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.295776,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.568,
+      "median_producer_finish_spread_us": 13.248
+    },
+    {
+      "rank": 0,
+      "event_index": 6375,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.295488,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.664,
+      "median_producer_finish_spread_us": 11.712
+    },
+    {
+      "rank": 0,
+      "event_index": 4058,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2954560000000002,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.6207999999999956,
+      "median_producer_finish_spread_us": 12.224
+    },
+    {
+      "rank": 2,
+      "event_index": 10119,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.292032,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.696,
+      "median_producer_finish_spread_us": 13.216
+    },
+    {
+      "rank": 3,
+      "event_index": 8426,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2885440000000001,
+      "median_signaling_us": 1.12,
+      "p95_signaling_us": 1.6,
+      "median_producer_finish_spread_us": 14.784
+    },
+    {
+      "rank": 1,
+      "event_index": 4370,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.287552,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.568,
+      "median_producer_finish_spread_us": 14.656
+    },
+    {
+      "rank": 1,
+      "event_index": 5751,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2872000000000001,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.6,
+      "median_producer_finish_spread_us": 14.048
+    },
+    {
+      "rank": 1,
+      "event_index": 1250,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2869760000000001,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.6,
+      "median_producer_finish_spread_us": 14.368
+    },
+    {
+      "rank": 0,
+      "event_index": 3746,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.286688,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.5887999999999958,
+      "median_producer_finish_spread_us": 11.872
+    },
+    {
+      "rank": 3,
+      "event_index": 3879,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.284288,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.5887999999999958,
+      "median_producer_finish_spread_us": 13.728
+    },
+    {
+      "rank": 1,
+      "event_index": 8247,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2822719999999999,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.504,
+      "median_producer_finish_spread_us": 13.504
+    },
+    {
+      "rank": 1,
+      "event_index": 6375,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2820799999999999,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.536,
+      "median_producer_finish_spread_us": 13.248
+    },
+    {
+      "rank": 1,
+      "event_index": 8114,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.281312,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.4607999999999957,
+      "median_producer_finish_spread_us": 13.44
+    },
+    {
+      "rank": 3,
+      "event_index": 10298,
+      "declared_fanin": 64,
+      "local_producer_tasks": 64,
+      "passes": 17,
+      "aggregate_signaling_ms": 1.2810880000000002,
+      "median_signaling_us": 1.152,
+      "p95_signaling_us": 1.4287999999999956,
+      "median_producer_finish_spread_us": 14.784
+    }
+  ],
+  "limits": [
+    "Completion phase includes bookkeeping, counter access and profiler work; these are not measured atomic-only costs.",
+    "Fan-in or overlapping phase ranges alone do not prove contention or a possible latency saving.",
+    "Aggregate phase time divided by 400 workers is accounting, not serial wall time."
+  ]
+}

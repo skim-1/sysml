@@ -1,0 +1,7 @@
+{
+  "planned_untraced_processes": 17,
+  "completed_untraced_processes": 17,
+  "holdout_processes_per_arm": 4,
+  "measured_holdout_invocations": 360,
+  "all_planned_cases_present_and_numerically_valid": true
+}

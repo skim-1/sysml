@@ -17,6 +17,7 @@
 
 #include "mirage/config.h"
 #include <cuda_runtime.h>
+#include "queue_policy.h"
 
 #ifdef USE_NVSHMEM
 #include <nvshmem.h>
@@ -404,8 +405,34 @@ struct RuntimeConfig {
   unsigned long long int *sched_queue_last_ready_event_id;
   unsigned long long int *sched_queue_next_free_event_id;
   EventCounter *all_event_counters;
+#if MPK_QUEUE_POLICY == 3
+  unsigned long long *ready_event_bits;
+  size_t ready_words_per_epoch;
+  unsigned ready_epochs;
+#endif
   int *all_event_num_triggers;
   TaskDesc *all_tasks;
+#ifdef MPK_LOCAL_REDUCE_READY
+  EventId *local_reduce_dependencies;
+#endif
+#ifdef MPK_DYNAMIC_ROLES
+  unsigned long long *dynamic_epoch_ends;
+  unsigned long long *dynamic_worker_read_pos;
+  unsigned long long *dynamic_role_stats;
+  unsigned dynamic_epochs;
+#ifdef MPK_LEND_CHUNK_ROWS
+  unsigned long long *dynamic_chunk_ends;
+  unsigned dynamic_chunks_per_epoch;
+#endif
+#endif
+#ifdef MPK_HIERARCHICAL
+  unsigned long long *hierarchy_arrivals;
+  unsigned long long *hierarchy_release;
+  unsigned long long *hierarchy_stats;
+#endif
+#if MPK_QUEUE_POLICY == 2
+  int *task_priorities;
+#endif
   EventDesc *all_events;
   TaskId **worker_queues;
   EventId **sched_queues;

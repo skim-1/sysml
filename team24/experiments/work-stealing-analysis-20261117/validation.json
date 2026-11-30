@@ -1,0 +1,10 @@
+{
+  "traces": 20,
+  "trials": 5,
+  "independently_rechecked_saved_witnesses": 259,
+  "witness_checks_pass": true,
+  "all_zero_cost_fitting_task_stage_counts": {
+    "mlp_activation": 17119
+  },
+  "note": "Witness checks verify frozen-timing arithmetic, not migration correctness."
+}

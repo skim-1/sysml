@@ -1,0 +1,41 @@
+{
+  "fifo": {
+    "actor_span_ms": 191.240752,
+    "work_bound_ms": 77.93297816666667,
+    "work_bound_gap_ms": 113.30777383333333,
+    "unclassified_gap_ms": 13.160661333333334,
+    "local_unfinished_ms_per_worker": 83.57743166666667,
+    "local_release_uncertainty_ms_per_worker": 3.3411578333333334,
+    "local_confirmed_ready_poll_ms_per_worker": 3.315051,
+    "remote_poll_ms_per_worker": 2.0122635833333335,
+    "consumer_poll_before_selected_producer_execution_ms_per_worker": 42.17620758333333,
+    "consumer_poll_while_selected_local_producer_ready_unstarted_ms_per_worker": 4.405208083333333,
+    "scheduler_processing_ms_per_warp": 10.109457500000001
+  },
+  "static_control": {
+    "actor_span_ms": 193.791672,
+    "work_bound_ms": 77.88724833333333,
+    "work_bound_gap_ms": 115.90442366666667,
+    "unclassified_gap_ms": 13.171541833333333,
+    "local_unfinished_ms_per_worker": 85.40278583333333,
+    "local_release_uncertainty_ms_per_worker": 3.373951083333333,
+    "local_confirmed_ready_poll_ms_per_worker": 3.3014199166666667,
+    "remote_poll_ms_per_worker": 2.675963416666667,
+    "consumer_poll_before_selected_producer_execution_ms_per_worker": 43.82911416666667,
+    "consumer_poll_while_selected_local_producer_ready_unstarted_ms_per_worker": 4.3907290833333334,
+    "scheduler_processing_ms_per_warp": 12.177197333333334
+  },
+  "static_critical": {
+    "actor_span_ms": 288.467168,
+    "work_bound_ms": 75.50639108333333,
+    "work_bound_gap_ms": 212.96077691666667,
+    "unclassified_gap_ms": 12.905955833333337,
+    "local_unfinished_ms_per_worker": 135.88228533333336,
+    "local_release_uncertainty_ms_per_worker": 3.014623916666667,
+    "local_confirmed_ready_poll_ms_per_worker": 3.49557325,
+    "remote_poll_ms_per_worker": 49.77725366666667,
+    "consumer_poll_before_selected_producer_execution_ms_per_worker": 97.59485066666667,
+    "consumer_poll_while_selected_local_producer_ready_unstarted_ms_per_worker": 3.91944525,
+    "scheduler_processing_ms_per_warp": 11.911645333333333
+  }
+}

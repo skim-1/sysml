@@ -1,0 +1,26 @@
+[
+  {
+    "case": "control",
+    "trigger_metadata_mode": 0,
+    "static_stream_mode": 0,
+    "single_store": 0,
+    "library_sha256": "00dff6cbc25221999e39018e9d696bbaf539782fcb55565efb54d21da77c3fb0",
+    "compile_passed": true
+  },
+  {
+    "case": "stable",
+    "trigger_metadata_mode": 0,
+    "static_stream_mode": 1,
+    "single_store": 0,
+    "library_sha256": "a62b9342ce75f19a18b2eb0d873fd78510754fb402b6bc6c48616c5be87dffa5",
+    "compile_passed": true
+  },
+  {
+    "case": "stream",
+    "trigger_metadata_mode": 0,
+    "static_stream_mode": 2,
+    "single_store": 0,
+    "library_sha256": "56ffaa7b6a8e1bd962664bae3a5813a2dca24d2a5c0658e2cfea60bae74c2be3",
+    "compile_passed": true
+  }
+]

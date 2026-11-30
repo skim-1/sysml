@@ -1,0 +1,20 @@
+{
+  "study": 62,
+  "job": 62010907,
+  "status": "Stopped at user request; incomplete experiment",
+  "last_observed_slurm_state": "CANCELLED allocation; job step CANCELLED 0:15; resource teardown was COMPLETING at last successful SSH read",
+  "completed_fresh_processes_observed": 17,
+  "partial_case_observed": "repeat-18-candidate",
+  "full_twelve_pair_protocol_complete": false,
+  "performance_claim_permitted": false,
+  "model_checks_through_screening": 1760,
+  "publication_rounds_passed": 16000,
+  "stop_commands_sent": [
+    "scancel 62010907",
+    "kill postprocess1250380 and finalize1250381"
+  ],
+  "remote_logs_preserved": true,
+  "partial_evidence_downloaded": false,
+  "latest_ssh_status": "Background authentication expired; no new login requested because hill-climbing is stopped",
+  "do_not_resume_without_user_request": true
+}

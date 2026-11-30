@@ -1,0 +1,23 @@
+[
+  {
+    "case": "control",
+    "index_mask": 0,
+    "single_store": 0,
+    "library_sha256": "0c53076ef131d6707be34c14268bcd26c24ea2955a20b2105db25efc677646fe",
+    "compile_passed": true
+  },
+  {
+    "case": "store0",
+    "index_mask": 0,
+    "single_store": 1,
+    "library_sha256": "3fa16e1accab106bf491f4a46cf1321f4755b24bea08b2fa42110279cc862148",
+    "compile_passed": true
+  },
+  {
+    "case": "store3",
+    "index_mask": 3,
+    "single_store": 1,
+    "library_sha256": "600f03f15941b4cb67129d29b893a70d39e1fc4e89c903019e9efb1d9361ab52",
+    "compile_passed": true
+  }
+]

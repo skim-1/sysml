@@ -1,0 +1,35 @@
+{
+  "status": "one_gpu_smoke_and_assigned_profiler_passed_regression_observed",
+  "files": [
+    "include/mirage/persistent_kernel/persistent_kernel.cuh",
+    "include/mirage/persistent_kernel/runtime_header.h",
+    "python/mirage/mpk/persistent_kernel.py",
+    "demo/qwen3/demo.py",
+    "demo/qwen3/assigned_sm_adapter.py",
+    "include/mirage/persistent_kernel/queue_policy.h",
+    "tests/queue_policy_test.cc",
+    "tests/check_queue_policy.py",
+    "tests/run_queue_policy_smoke.sh",
+    "tests/QUEUE_POLICY.md"
+  ],
+  "base": "captured 2026-11-08/09 validated multi-GPU source snapshot plus existing unchanged repository files",
+  "cpu_validation": "validation.json",
+  "gpu_compiled": true,
+  "gpu_executed": true,
+  "speedup_measured": false,
+  "notes": [
+    "Readiness bitmap is a worker-local cache; blocked candidates still require counter checks.",
+    "Priorities count local downstream tasks and omit remote edges.",
+    "Known multi-GPU baseline compatibility fixes restored from captured source, separately recorded in *.baseline-compatibility.patch.",
+    "No previous output evidence or Google documents changed."
+  ],
+  "performance_measured": true,
+  "gpu_result": "gpu-run/gpu-analysis.json",
+  "gpu_correctness": "generated-token agreement only; full numerical validation pending",
+  "remote_run": "/pscratch/sd/r/rb895/team24-mpk/runs/queue-policy-20261116-01",
+  "gpu_jobs": [
+    61425109,
+    61425320
+  ],
+  "combined_latency_increase_pct": 18.148701825677716
+}

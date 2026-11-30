@@ -1,0 +1,157 @@
+{
+  "method": "One timestamp at the midpoint of the common compute overlap of all eight attention producers, for every layer and graph iteration in all ten saved traces. Counts and readiness are from timestamps and validated reconstructed task IDs, not pixels.",
+  "selection_limit": "These are systematic attention-stage snapshots, not a random sample of all elapsed time. Passing every sample does not establish the pattern at every instant or that attention dominates total latency.",
+  "total_snapshots": 4320,
+  "exact_8_64_8_16_samples": 4320,
+  "zero_possible_ready_samples": 4320,
+  "trial_summaries": [
+    {
+      "case": "short",
+      "trial": 1,
+      "iterations": 7,
+      "stages_sampled": 252,
+      "exact_pattern_samples": 252,
+      "zero_possible_ready_samples": 252,
+      "attention_stage_union_wall_ms": 15.162944
+    },
+    {
+      "case": "short",
+      "trial": 2,
+      "iterations": 7,
+      "stages_sampled": 252,
+      "exact_pattern_samples": 252,
+      "zero_possible_ready_samples": 252,
+      "attention_stage_union_wall_ms": 15.127296
+    },
+    {
+      "case": "short",
+      "trial": 3,
+      "iterations": 7,
+      "stages_sampled": 252,
+      "exact_pattern_samples": 252,
+      "zero_possible_ready_samples": 252,
+      "attention_stage_union_wall_ms": 15.173632
+    },
+    {
+      "case": "short",
+      "trial": 4,
+      "iterations": 7,
+      "stages_sampled": 252,
+      "exact_pattern_samples": 252,
+      "zero_possible_ready_samples": 252,
+      "attention_stage_union_wall_ms": 15.172128
+    },
+    {
+      "case": "short",
+      "trial": 5,
+      "iterations": 7,
+      "stages_sampled": 252,
+      "exact_pattern_samples": 252,
+      "zero_possible_ready_samples": 252,
+      "attention_stage_union_wall_ms": 15.162336
+    },
+    {
+      "case": "long",
+      "trial": 1,
+      "iterations": 17,
+      "stages_sampled": 612,
+      "exact_pattern_samples": 612,
+      "zero_possible_ready_samples": 612,
+      "attention_stage_union_wall_ms": 44.13968
+    },
+    {
+      "case": "long",
+      "trial": 2,
+      "iterations": 17,
+      "stages_sampled": 612,
+      "exact_pattern_samples": 612,
+      "zero_possible_ready_samples": 612,
+      "attention_stage_union_wall_ms": 44.208384
+    },
+    {
+      "case": "long",
+      "trial": 3,
+      "iterations": 17,
+      "stages_sampled": 612,
+      "exact_pattern_samples": 612,
+      "zero_possible_ready_samples": 612,
+      "attention_stage_union_wall_ms": 44.23152
+    },
+    {
+      "case": "long",
+      "trial": 4,
+      "iterations": 17,
+      "stages_sampled": 612,
+      "exact_pattern_samples": 612,
+      "zero_possible_ready_samples": 612,
+      "attention_stage_union_wall_ms": 44.196896
+    },
+    {
+      "case": "long",
+      "trial": 5,
+      "iterations": 17,
+      "stages_sampled": 612,
+      "exact_pattern_samples": 612,
+      "zero_possible_ready_samples": 612,
+      "attention_stage_union_wall_ms": 44.204544
+    }
+  ],
+  "contrasting_snapshots": [
+    {
+      "stage": "Embedding",
+      "time_ms": 16.186048,
+      "iteration": 2,
+      "compute_task_types": {
+        "101": 1
+      },
+      "wait_task_types": {
+        "119": 8,
+        "120": 87
+      },
+      "compute": 1,
+      "wait_attention": 0,
+      "wait_projection": 0,
+      "wait_normalization": 0,
+      "wait_other": 95,
+      "other_phase_or_marker_gap": 0,
+      "ready_definite": 0,
+      "ready_possible": 0
+    },
+    {
+      "stage": "Attention output projection",
+      "time_ms": 16.406832,
+      "iteration": 2,
+      "compute_task_types": {
+        "108": 64
+      },
+      "wait_task_types": {
+        "120": 24,
+        "119": 8
+      },
+      "compute": 64,
+      "wait_attention": 0,
+      "wait_projection": 8,
+      "wait_normalization": 24,
+      "wait_other": 0,
+      "other_phase_or_marker_gap": 0,
+      "ready_definite": 0,
+      "ready_possible": 0
+    },
+    {
+      "stage": "All workers computing",
+      "time_ms": 92.6836,
+      "iteration": 6,
+      "compute_task_types": {
+        "120": 96
+      },
+      "compute": 96,
+      "wait_attention": 0,
+      "wait_projection": 0,
+      "wait_normalization": 0,
+      "wait_other": 0,
+      "other_phase_or_marker_gap": 0,
+      "ready_definite": 0,
+      "ready_possible": 0
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "scheduler_ctas": 8,
+    "scheduler_warps": 32,
+    "max_workers_per_warp": 4,
+    "passes": 17,
+    "exact_once": true,
+    "fifo_order": true,
+    "all_workers_end_coverage": true
+  },
+  {
+    "scheduler_ctas": 4,
+    "scheduler_warps": 16,
+    "max_workers_per_warp": 7,
+    "passes": 17,
+    "exact_once": true,
+    "fifo_order": true,
+    "all_workers_end_coverage": true
+  },
+  {
+    "scheduler_ctas": 2,
+    "scheduler_warps": 8,
+    "max_workers_per_warp": 13,
+    "passes": 17,
+    "exact_once": true,
+    "fifo_order": true,
+    "all_workers_end_coverage": true
+  }
+]

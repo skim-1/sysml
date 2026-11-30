@@ -1,0 +1,92 @@
+[
+  {
+    "index": 2792,
+    "context": [
+      "IADD3 R4, P1, R4, c[0x0][0x1a8], RZ ;",
+      "LDG.E R6, [R6.64] ;",
+      "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+      "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+      "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+      "IMAD.WIDE.U32 R6, R3, R6, RZ ;",
+      "IMAD R3, R0, R3, R7 ;",
+      "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+      "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+      "CCTL.IVALL ;"
+    ]
+  },
+  {
+    "index": 2802,
+    "context": [
+      "@P0 BRA 0xaf70 ;",
+      "NANOSLEEP 0xa ;",
+      "ULDC.64 UR4, c[0x0][0x118] ;",
+      "LD.E.64.STRONG.SYS R8, [R4.64] ;",
+      "ISETP.GE.U32.AND P0, PT, R8, R6, PT ;",
+      "CCTL.IVALL ;",
+      "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+      "@!P0 BRA 0xaf00 ;",
+      "BSYNC B6 ;",
+      "LDS.64 R28, [R237+0x20] ;"
+    ]
+  },
+  {
+    "index": 2875,
+    "context": [
+      "LEA R6, P0, R28, c[0x0][0x1a8], 0x3 ;",
+      "LEA.HI.X R7, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;",
+      "ULDC.64 UR4, c[0x0][0x118] ;",
+      "LD.E.64.STRONG.SYS R8, [R6.64] ;",
+      "ISETP.GE.U32.AND P0, PT, R8, R4, PT ;",
+      "CCTL.IVALL ;",
+      "ISETP.GE.U32.AND.EX P0, PT, R9, R3, PT, P0 ;",
+      "NANOSLEEP 0xa ;",
+      "@!P0 BRA 0xb3a0 ;",
+      "WARPSYNC 0xffffffff ;"
+    ]
+  },
+  {
+    "index": 13114,
+    "context": [
+      "IADD3 R4, P1, R4, c[0x0][0x1a8], RZ ;",
+      "LDG.E R6, [R6.64] ;",
+      "IADD3.X R5, R0, c[0x0][0x1ac], RZ, P1, !PT ;",
+      "LD.E.64.STRONG.SYS R4, [R4.64] ;",
+      "SHF.R.S32.HI R0, RZ, 0x1f, R6 ;",
+      "IMAD.WIDE.U32 R8, R3, R6, RZ ;",
+      "IMAD R3, R0, R3, R9 ;",
+      "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+      "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+      "CCTL.IVALL ;"
+    ]
+  },
+  {
+    "index": 13126,
+    "context": [
+      "LEA.HI.X R7, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;",
+      "NANOSLEEP 0xa ;",
+      "ULDC.64 UR4, c[0x0][0x118] ;",
+      "LD.E.64.STRONG.SYS R4, [R6.64] ;",
+      "ISETP.GE.U32.AND P0, PT, R4, R8, PT ;",
+      "CCTL.IVALL ;",
+      "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+      "@!P0 BRA 0x33440 ;",
+      "BSYNC B6 ;",
+      "LDS.64 R28, [R229+0x20] ;"
+    ]
+  },
+  {
+    "index": 13199,
+    "context": [
+      "LEA R8, P0, R28, c[0x0][0x1a8], 0x3 ;",
+      "LEA.HI.X R9, R28, c[0x0][0x1ac], RZ, 0x3, P0 ;",
+      "ULDC.64 UR4, c[0x0][0x118] ;",
+      "LD.E.64.STRONG.SYS R4, [R8.64] ;",
+      "ISETP.GE.U32.AND P0, PT, R4, R6, PT ;",
+      "CCTL.IVALL ;",
+      "ISETP.GE.U32.AND.EX P0, PT, R5, R3, PT, P0 ;",
+      "NANOSLEEP 0xa ;",
+      "@!P0 BRA 0x338e0 ;",
+      "WARPSYNC 0xffffffff ;"
+    ]
+  }
+]

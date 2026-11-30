@@ -1,0 +1,45 @@
+{
+  "scope": "four-rank 96-worker graph; two sequential graph passes, rank-local end-to-next-root edges; 72 ordered allreduces/pass",
+  "checked_sends_by_buffer_count": {
+    "1": 109824,
+    "2": 109056
+  },
+  "sends_without_a_required_consumer_completion_ancestor": {
+    "1": 109824,
+    "2": 0
+  },
+  "witnesses": [
+    {
+      "iteration": 1,
+      "sender_rank": 0,
+      "send_task": 573,
+      "target_rank": 1,
+      "send_phase": 1,
+      "buffers": 1,
+      "previous_consumer_phase": 0,
+      "consumer_completion_is_a_data_ancestor": false
+    },
+    {
+      "iteration": 1,
+      "sender_rank": 1,
+      "send_task": 573,
+      "target_rank": 0,
+      "send_phase": 1,
+      "buffers": 1,
+      "previous_consumer_phase": 0,
+      "consumer_completion_is_a_data_ancestor": false
+    },
+    {
+      "iteration": 1,
+      "sender_rank": 2,
+      "send_task": 573,
+      "target_rank": 0,
+      "send_phase": 1,
+      "buffers": 1,
+      "previous_consumer_phase": 0,
+      "consumer_completion_is_a_data_ancestor": false
+    }
+  ],
+  "two_buffers_pass": true,
+  "limit": "Reachability validates communication-buffer reuse ordering, not all kernel arithmetic or the dynamic implementation."
+}

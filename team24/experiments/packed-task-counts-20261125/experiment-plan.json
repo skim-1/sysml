@@ -1,0 +1,49 @@
+{
+  "scope": "Four-A100 fixed long prompt; immutable event count caching inside existing128-byte prefetched task descriptors. No task math, ordering, mapping or tile changes.",
+  "masks": {
+    "0": "Original descriptor",
+    "1": "Packed dependency count used in worker wait",
+    "2": "Packed trigger count used after original atomic",
+    "3": "Both cached counts"
+  },
+  "host_proof": "All counts0..255 and variant<=65535 validated before conversion; per-task count/variant roundtrip; GPU-local event ownership/index checks. Runtime witness sizeof128,triggeroffset8,maxcount100,maxvariant2 expected.",
+  "selection": "Three processes per distinct preflight code stream;12fresh paired holdout processes, then independent replication required for a new gain.",
+  "confirmation": {
+    "pairs": 12,
+    "order": [
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference",
+      "reference",
+      "candidate",
+      "candidate",
+      "reference"
+    ],
+    "warmups": 10,
+    "measured": 30,
+    "criterion": "Positive lower descriptive95% t interval; fresh second-allocation replication required before goal completion"
+  },
+  "expected_rank_trial_checks": 6168,
+  "prerequisites": [
+    "Prior GPU study released; positive earlier result prioritized for replication",
+    "Full-model CPU CUDA preflight and immutable source audit pass"
+  ],
+  "priority": "After study36 completes, prioritize packed counts over38byref: preflight confirms cached count loads change generated code; byref did not reduce resource use. Any positive36holdout takes priority for replication."
+}

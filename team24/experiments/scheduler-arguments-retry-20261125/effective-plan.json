@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "name": "argreference",
+      "mask": 2
+    },
+    {
+      "name": "gridreference",
+      "mask": 3
+    }
+  ],
+  "screen_order": [
+    {
+      "name": "control",
+      "mask": 0
+    },
+    {
+      "name": "argreference",
+      "mask": 2
+    },
+    {
+      "name": "gridreference",
+      "mask": 3
+    },
+    {
+      "name": "gridreference",
+      "mask": 3
+    },
+    {
+      "name": "argreference",
+      "mask": 2
+    },
+    {
+      "name": "control",
+      "mask": 0
+    }
+  ],
+  "untraced_processes": 35,
+  "expected_rank_trial_checks": 5688,
+  "filter": "Only preflight instruction-stream equivalence used; no timing data used. Rank-zero compilation audit used to prioritize distinct candidates."
+}

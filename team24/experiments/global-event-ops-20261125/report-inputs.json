@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-11-25T12:15:46.670597-05:00",
+  "sha256": {
+    "README.md": "ccc865d86ee47279d5af7038c7bc2ffdb00720fed8045bde1b5085c9e5655dfe",
+    "write-report.py": "9b0fd0e6426d5a30b3c422024458f7e9cbbc49d4545bca4acfa91fec81ebcbe0",
+    "plot-timelines.py": "4d325ff7499f599ad063caa6dabacbac4a4b427621f19e630793c9c044112830",
+    "holdout-summary.json": "aa95f7517ec6eb5d53b2aa61bec55ce605dcf94c728ff4ad59c9b3a87d50c12f",
+    "runtime-config-validation.json": "0de2ead0793be574c4f66dace048c4e1a9072b3d151c40bfd70c0ce58c263720",
+    "source-sha256.json": "2b7fe836af07aed3962ad7519c49ec6c2f37533f57c1b7012662e179b3d24c10",
+    "profile-accounting.json": "53d7152f8a4b21db088e93beffe4d13de27034c996be4d371b7b447c3aaa77d9",
+    "wait-causes-and-global-bounds.json": "6d5030a73d5a08ca47f6a994375406dea220c4784038595b0dc8097e02e0ddee",
+    "profile-ownership-validation.json": "393c7290ef6f148ce6f7bd16d28efc007a74bd70a2c812f6d7be80a387d11950"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "selected": "compile-pad128",
+  "candidates": [
+    {
+      "candidate": "compile-shuffle",
+      "process_medians_ms": [
+        153.85428619384766,
+        153.30062103271484,
+        154.66070556640625
+      ],
+      "mean_process_median_ms": 153.93853759765625
+    },
+    {
+      "candidate": "compile-pad32",
+      "process_medians_ms": [
+        154.20032501220703,
+        154.08042907714844,
+        153.1654281616211
+      ],
+      "mean_process_median_ms": 153.81539408365884
+    },
+    {
+      "candidate": "compile-pad128",
+      "process_medians_ms": [
+        152.87560272216797,
+        152.6232681274414,
+        154.0034408569336
+      ],
+      "mean_process_median_ms": 153.1674372355143
+    }
+  ],
+  "rule": "Smallest mean of three screen process medians, independent confirmation follows"
+}

@@ -1,0 +1,25 @@
+{
+  "tasks_per_rank": 29948,
+  "rank_count": 4,
+  "checked_dependency_edges": 896832,
+  "local_reduction_guards": 18432,
+  "edges_checked_by_chunk_rows": {
+    "4": 896832,
+    "16": 896832,
+    "64": 896832
+  },
+  "graph_sha256": [
+    "c262c194dce7adf69796fe29e03149fd48f2f7555767b9e8ab65e631dae99ce6",
+    "84d7bdd7750c369878e6b663793bd7a4e16c9267992f7edb9fd043ae8bfcebd7",
+    "9189d53b922ee282607045c4b315d48d9c9733b366720f599d238bf52468fc1a",
+    "4cc6a9a7218c4d01f5d76141a517a5734c32726bea0f1f2f918cd3229a18fabc"
+  ],
+  "all_edges_ascending": true,
+  "all_required_producers_in_published_prefix": true,
+  "argument": "All borrowers share the same logical row frontiers. Data/guard producers precede their consumers; FIFO edges within an epoch also ascend task IDs. A chunk contains every earlier task, so no consumer needs a later unpublished prefix. Earlier phases complete before a borrowed worker advances.",
+  "limits": [
+    "Applies to this captured four-rank full-graph launch with 104 workers and no remote scheduler queues.",
+    "The actual emitted graph must match this graph exactly. This is not a CUDA memory-order or arithmetic proof.",
+    "Termination, phase endpoints and asynchronous cursor restoration are checked separately."
+  ]
+}

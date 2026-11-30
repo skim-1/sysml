@@ -1,0 +1,268 @@
+{
+  "source": "/pscratch/sd/r/rb895/team24-mpk/runs/scheduler-arguments-retry-20261125-52/profile-reference",
+  "rows": [
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 0,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 282618
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 0,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 114642
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 8,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 283247
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 8,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 106060
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 16,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 285090
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 16,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 98309
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 24,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 219555
+    },
+    {
+      "rank": 0,
+      "base_offset_within_32B_sector": 24,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1657854,
+      "different_event_same_sector_overlapping_pairs": 100642
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 0,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 277073
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 0,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 112474
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 8,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 278268
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 8,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 104069
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 16,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 280461
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 16,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 96833
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 24,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 215571
+    },
+    {
+      "rank": 1,
+      "base_offset_within_32B_sector": 24,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1416570,
+      "different_event_same_sector_overlapping_pairs": 99329
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 0,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 278683
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 0,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 113571
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 8,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 279705
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 8,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 104982
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 16,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 281628
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 16,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 97551
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 24,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 217006
+    },
+    {
+      "rank": 2,
+      "base_offset_within_32B_sector": 24,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1482297,
+      "different_event_same_sector_overlapping_pairs": 99894
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 0,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 277154
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 0,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 112088
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 8,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 277347
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 8,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 104455
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 16,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 279782
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 16,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 96971
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 24,
+      "layout": "contiguous",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 214205
+    },
+    {
+      "rank": 3,
+      "base_offset_within_32B_sector": 24,
+      "layout": "transpose16x16",
+      "positive_issue_intervals": 274074,
+      "same_event_overlapping_pairs": 1460046,
+      "different_event_same_sector_overlapping_pairs": 98309
+    }
+  ],
+  "limits": [
+    "Recorded timer ranges indicate issue intervals,not proven atomic execution/commit/visibility.",
+    "Sector co-residency plus temporal overlap doesnot prove hardware contention or recoverable latency.",
+    "GPUbaseaddress was not recorded;allfourpossible8byte-aligned offsets within32bytes are evaluated.",
+    "Padding32or128bytes maps distinct logical counters to distinct32byte sectors for anysuchbaseoffset,but cannot remove contention among producers of the SAMEevent.",
+    "Instrumented fixedworkload only;end-to-end benefit needs fresh uninstrumented comparisons."
+  ]
+}

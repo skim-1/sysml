@@ -1,0 +1,105 @@
+{
+  "selected_chunk_rows": 64,
+  "metric": "Per-process median of maximum-rank CUDA-event invocation duration, milliseconds",
+  "screening_samples_excluded": true,
+  "arms": {
+    "reference": {
+      "processes": [
+        "repeat-1-reference",
+        "repeat-6-reference",
+        "repeat-8-reference",
+        "repeat-10-reference"
+      ],
+      "process_medians_ms": [
+        156.78864288330078,
+        156.287841796875,
+        155.27499389648438,
+        155.3759002685547
+      ],
+      "median_process_median_ms": 155.83187103271484,
+      "mean_process_median_ms": 155.9318447113037,
+      "process_median_min_ms": 155.27499389648438,
+      "process_median_max_ms": 156.78864288330078,
+      "measured_invocations": 120
+    },
+    "whole": {
+      "processes": [
+        "repeat-2-whole",
+        "repeat-5-whole",
+        "repeat-7-whole",
+        "repeat-12-whole"
+      ],
+      "process_medians_ms": [
+        173.47046661376953,
+        173.30633544921875,
+        172.4133758544922,
+        173.1927490234375
+      ],
+      "median_process_median_ms": 173.24954223632812,
+      "mean_process_median_ms": 173.0957317352295,
+      "process_median_min_ms": 172.4133758544922,
+      "process_median_max_ms": 173.47046661376953,
+      "measured_invocations": 120
+    },
+    "fast": {
+      "processes": [
+        "repeat-3-fast",
+        "repeat-4-fast",
+        "repeat-9-fast",
+        "repeat-11-fast"
+      ],
+      "process_medians_ms": [
+        172.05467224121094,
+        173.01675415039062,
+        171.83694458007812,
+        171.80944061279297
+      ],
+      "median_process_median_ms": 171.94580841064453,
+      "mean_process_median_ms": 172.17945289611816,
+      "process_median_min_ms": 171.80944061279297,
+      "process_median_max_ms": 173.01675415039062,
+      "measured_invocations": 120
+    }
+  },
+  "balanced_three_process_blocks": [
+    {
+      "block": 1,
+      "reference": 156.78864288330078,
+      "whole": 173.47046661376953,
+      "fast": 172.05467224121094,
+      "reference_minus_chunks_ms": -15.266029357910156,
+      "whole_minus_chunks_ms": 1.4157943725585938
+    },
+    {
+      "block": 2,
+      "fast": 173.01675415039062,
+      "whole": 173.30633544921875,
+      "reference": 156.287841796875,
+      "reference_minus_chunks_ms": -16.728912353515625,
+      "whole_minus_chunks_ms": 0.289581298828125
+    },
+    {
+      "block": 3,
+      "whole": 172.4133758544922,
+      "reference": 155.27499389648438,
+      "fast": 171.83694458007812,
+      "reference_minus_chunks_ms": -16.56195068359375,
+      "whole_minus_chunks_ms": 0.5764312744140625
+    },
+    {
+      "block": 4,
+      "reference": 155.3759002685547,
+      "fast": 171.80944061279297,
+      "whole": 173.1927490234375,
+      "reference_minus_chunks_ms": -16.43354034423828,
+      "whole_minus_chunks_ms": 1.3833084106445312
+    }
+  ],
+  "reference_minus_chunks_ms": -16.113937377929688,
+  "whole_minus_chunks_ms": 1.3037338256835938,
+  "chunks_latency_reduction_percent_vs_reference": -10.340591607570943,
+  "chunks_latency_reduction_percent_vs_whole": 0.7525179050142495,
+  "all_rank_trial_checks": 2732,
+  "exact_graph_comparisons": 80,
+  "limit": "One allocation, one model, batch 1, one prompt, four A100s. Ranks and repeated invocations within a process are not independent process trials. A favorable median alone is not a confirmed general speedup."
+}

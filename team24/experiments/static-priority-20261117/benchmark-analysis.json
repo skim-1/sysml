@@ -1,0 +1,37 @@
+{
+  "fifo": {
+    "mean_ms": 154.6994369506836,
+    "process_means_ms": [
+      154.75384368896485,
+      154.64503021240233
+    ],
+    "min_ms": 154.54173278808594,
+    "max_ms": 155.41958618164062,
+    "measured_invocations": 20
+  },
+  "static_control": {
+    "mean_ms": 155.3117462158203,
+    "process_means_ms": [
+      154.87349700927734,
+      155.74999542236327
+    ],
+    "min_ms": 154.71446228027344,
+    "max_ms": 156.03164672851562,
+    "measured_invocations": 20
+  },
+  "static_critical": {
+    "mean_ms": 218.41096572875978,
+    "process_means_ms": [
+      218.25563354492186,
+      218.56629791259766
+    ],
+    "min_ms": 218.03407287597656,
+    "max_ms": 218.9865264892578,
+    "measured_invocations": 20
+  },
+  "comparison": {
+    "priority_latency_change_vs_fifo_percent": 41.184072827871155,
+    "control_latency_change_vs_fifo_percent": 0.39580574900985876,
+    "priority_latency_change_vs_control_percent": 40.6274612515509
+  }
+}
