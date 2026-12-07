@@ -1680,6 +1680,18 @@ class PersistentKernel:
                 break
         params = [num_q_heads, num_kv_heads, qk_norm, rotary_embed,
                   self.max_seq_length, block_size] + tail[:n]
+        if self.target_cc < 90:
+            # The Ampere generator reads a fixed 10-entry layout:
+            # 6 base fields, q_len_override, tail_offset, group_id,
+            # page_stride_rows. It hard-codes eps 1e-6, full rotary,
+            # no sliding window and no sinks.
+            assert (eps_bits == default_eps_bits
+                    and rotary_dim in (0, head_dim)
+                    and window_size == 0 and not has_sink), (
+                "attention option unsupported by the Ampere generator")
+            params = [num_q_heads, num_kv_heads, qk_norm, rotary_embed,
+                      self.max_seq_length, block_size,
+                      q_len_override, tail_offset, group_id, stride_field]
         if self.target_cc == 100:
             # params[14]: max_tokens_per_request (rows the CTA buffers hold).
             params = [num_q_heads, num_kv_heads, qk_norm, rotary_embed,
