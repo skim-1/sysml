@@ -166,7 +166,7 @@ if __name__ == "__main__":
     parser.add_argument("--queue-policy", choices=["fifo", "ready", "ready_priority", "published_bitmap", "static_control", "static_critical"],
                         default=os.environ.get("MPK_QUEUE_POLICY", "fifo"),
                         help="Experimental worker-buffer or precomputed dispatch ordering policy")
-    parser.add_argument("--runtime-policy", choices=["fifo", "coordinator_fifo", "dynamic", "dynamic_sync", "dynamic_state", "hierarchical"], default="fifo")
+    parser.add_argument("--runtime-policy", choices=["fifo", "coordinator_fifo", "dynamic", "dynamic_sync", "dynamic_state", "hierarchical", "steal", "steal_group", "hierarchical_steal", "steal_targeted"], default="fifo")
     parser.add_argument("--lending-blocks", type=int, default=4)
     parser.add_argument("--communication-buffers", type=int, choices=[1, 2], default=1,
                         help="Separate attention/MLP communication storage to protect receiver buffer lifetimes")
@@ -193,7 +193,7 @@ if __name__ == "__main__":
     minimum_loans=0 if identity_control.startswith("zero_") else 1
     if args.runtime_policy != "fifo" and args.queue_policy != "fifo":
         parser.error("Runtime alternatives require --queue-policy fifo")
-    if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state", "hierarchical") and args.lending_blocks < minimum_loans:
+    if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state", "hierarchical", "hierarchical_steal") and args.lending_blocks < minimum_loans:
         parser.error("Positive lending-blocks required")
     if args.assigned_sm_profiler and (args.profiling or not args.use_mirage):
         parser.error("Assigned profiler requires --use-mirage and excludes --profiling")
@@ -392,7 +392,7 @@ if __name__ == "__main__":
         if num_workers <= 0 or num_schedulers <= 0 or num_schedulers % 4:
             raise ValueError("Positive workers and a positive whole number of scheduler blocks required")
         dynamic = args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state")
-        if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state", "hierarchical") and world_size < 2:
+        if args.runtime_policy in ("dynamic", "dynamic_sync", "dynamic_state", "hierarchical", "hierarchical_steal") and world_size < 2:
             raise ValueError("Runtime experiments require multiple GPUs")
         if dynamic and not (minimum_loans <= args.lending_blocks < num_schedulers // 4):
             raise ValueError("Keep at least one permanent scheduler block")

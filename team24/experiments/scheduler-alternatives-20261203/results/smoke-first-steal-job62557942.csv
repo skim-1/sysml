@@ -1,0 +1,6 @@
+dir,arm,ngpu,n,median_ms,min_ms,mean_ms,tokens,mismatch,stolen,own_skipped,empty_scans
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/smoke-62557942-1620/fifo-g4: NO RESULTS; tail: 
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/smoke-62557942-1620/hierarchical_steal-g4,hierarchical_steal,4,3,185.659,185.550,186.021,151667-198-32313,False,509267,509267,12922732
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/smoke-62557942-1620/steal-g1,steal,1,3,275.231,275.140,275.205,151667-198-32313,False,157012,157012,3143806
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/smoke-62557942-1620/steal-g4,steal,4,3,183.129,183.114,183.235,151667-198-32313,False,462922,462922,13206496
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/smoke-62557942-1620/steal_group-g4,steal_group,4,3,185.341,185.324,185.372,151667-198-32313,False,510509,510509,12961152

@@ -102,6 +102,35 @@ def _unified_lending():
     return enabled
 
 
+def _steal_defines(grouped):
+    window = int(os.environ.get("MPK_STEAL_WINDOW", "4"))
+    if window not in (1, 2, 4, 8, 16, 32):
+        raise ValueError("MPK_STEAL_WINDOW must divide 32")
+    defines = [f"-DMPK_STEAL_WINDOW={window}"]
+    if grouped:
+        group = int(os.environ.get("MPK_STEAL_GROUP", "12"))
+        remote_after = int(os.environ.get("MPK_STEAL_REMOTE_AFTER", "4"))
+        if group < 2 or remote_after < 1:
+            raise ValueError("MPK_STEAL_GROUP must be >= 2 and MPK_STEAL_REMOTE_AFTER >= 1")
+        defines += [f"-DMPK_STEAL_GROUP={group}", f"-DMPK_STEAL_REMOTE_AFTER={remote_after}"]
+    return defines
+
+
+def _targeted_steal_defines():
+    defines = ["-DMPK_STEAL_TARGETED"]
+    for key, macro in (("MPK_STEAL_TYPE_MASK", "MPK_STEAL_TYPE_MASK"),
+                       ("MPK_STEAL_DELAY_CYCLES", "MPK_STEAL_DELAY_CYCLES"),
+                       ("MPK_STEAL_BACKOFF_MIN_CYCLES", "MPK_STEAL_BACKOFF_MIN_CYCLES"),
+                       ("MPK_STEAL_BACKOFF_MAX_CYCLES", "MPK_STEAL_BACKOFF_MAX_CYCLES"),
+                       ("MPK_STEAL_MAX_PER_WAIT", "MPK_STEAL_MAX_PER_WAIT")):
+        value = os.environ.get(key)
+        if value is not None:
+            if int(value, 0) < 0:
+                raise ValueError(f"{key} must be non-negative")
+            defines.append(f"-D{macro}={int(value, 0)}")
+    return defines
+
+
 def _local_reduce_ready_enabled():
     """Dynamic roles require local as well as remote reduction readiness.
 
@@ -300,6 +329,19 @@ static PyObject *experimental_stats_func(PyObject *self, PyObject *args) {
   for (size_t i = 0; i < stats.size(); ++i) PyList_SET_ITEM(values, i, PyLong_FromUnsignedLongLong(stats[i]));
   PyDict_SetItemString(result, "dynamic_worker_role_and_task_counts", values); Py_DECREF(values);
 #endif
+#ifdef MPK_WORK_STEALING
+  {
+    std::vector<unsigned long long> steal(4 * global_runtime_config.num_workers);
+    cudaError_t serr = cudaMemcpy(steal.data(), global_runtime_config.steal_stats,
+                                  steal.size() * sizeof(unsigned long long), cudaMemcpyDeviceToHost);
+    if (serr != cudaSuccess) { Py_DECREF(result); PyErr_SetString(PyExc_RuntimeError, cudaGetErrorString(serr)); return NULL; }
+    unsigned long long totals[4] = {0, 0, 0, 0};
+    for (size_t i = 0; i < steal.size(); ++i) totals[i % 4] += steal[i];
+    PyObject *values = Py_BuildValue("{s:K,s:K,s:K,s:K}", "stolen", totals[0], "own_skipped", totals[1],
+                                     "empty_scans", totals[2], "cross_group_scans", totals[3]);
+    PyDict_SetItemString(result, "work_stealing", values); Py_DECREF(values);
+  }
+#endif
 #ifdef MPK_HIERARCHICAL
   unsigned long long stats[2];
   cudaError_t err = cudaMemcpy(stats, global_runtime_config.hierarchy_stats,
@@ -421,7 +463,15 @@ def get_compile_command(
                        "dynamic": ["-DMPK_DYNAMIC_ROLES", "-DMPK_LENDING_BLOCKS=" + os.environ.get("MPK_LENDING_BLOCKS", "4")],
                        "dynamic_sync": ["-DMPK_DYNAMIC_ROLES", "-DMPK_SYNC_PREPARE", "-DMPK_LENDING_BLOCKS=" + os.environ.get("MPK_LENDING_BLOCKS", "4")],
                        "dynamic_state": ["-DMPK_DYNAMIC_ROLES", "-DMPK_SYNC_PREPARE", "-DMPK_EXPLICIT_WORKER_STATE", "-DMPK_LENDING_BLOCKS=" + os.environ.get("MPK_LENDING_BLOCKS", "4")],
-                       "hierarchical": ["-DMPK_HIERARCHICAL"]}
+                       "hierarchical": ["-DMPK_HIERARCHICAL"],
+                       # Team 24 work stealing: flat, group-first (within one
+                       # GPU), and group-first plus the cross-GPU admission level.
+                       "steal": ["-DMPK_WORK_STEALING", *_steal_defines(False)],
+                       "steal_group": ["-DMPK_WORK_STEALING", *_steal_defines(True)],
+                       "hierarchical_steal": ["-DMPK_HIERARCHICAL", "-DMPK_WORK_STEALING", *_steal_defines(True)],
+                       # Low-overhead targeted stealing: type mask, wait threshold,
+                       # backoff, per-wait cap, register counters.
+                       "steal_targeted": ["-DMPK_WORK_STEALING", *_steal_defines(False), *_targeted_steal_defines()]}
     if runtime_policy not in runtime_defines:
         raise ValueError(f"Invalid MPK_RUNTIME_POLICY: {runtime_policy}")
     if runtime_policy != "fifo" and queue_policy != "fifo":
@@ -879,6 +929,10 @@ class PersistentKernel:
             "fast_empty_signals": _fast_empty_signals(),
             "gpu_local_poll": _gpu_local_poll(),
             "runtime_policy": os.environ.get("MPK_RUNTIME_POLICY", "fifo"),
+            "steal_config": [os.environ.get(k, "") for k in ("MPK_STEAL_WINDOW", "MPK_STEAL_GROUP", "MPK_STEAL_REMOTE_AFTER",
+                                                             "MPK_STEAL_TYPE_MASK", "MPK_STEAL_DELAY_CYCLES",
+                                                             "MPK_STEAL_BACKOFF_MIN_CYCLES", "MPK_STEAL_BACKOFF_MAX_CYCLES",
+                                                             "MPK_STEAL_MAX_PER_WAIT")],
             "communication_buffers": int(os.environ.get("MPK_COMMUNICATION_BUFFERS", "1")),
             "lending_blocks": int(os.environ.get("MPK_LENDING_BLOCKS", "4")) if os.environ.get("MPK_RUNTIME_POLICY") in ("dynamic", "dynamic_sync", "dynamic_state") else 0,
             "num_workers": self.num_workers,

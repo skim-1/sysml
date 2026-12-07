@@ -1,0 +1,70 @@
+[
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-zero_split-g4/trace.rank0.csv",
+  "workers": 100,
+  "span_ms": 177.632896,
+  "work_bound_ms": 66.91308544,
+  "gap_ms": 110.71981055999998,
+  "utilization": 0.3766930954050313,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.6339184,
+   "dependency_poll": 90.382768,
+   "block_barrier": 1.49543712,
+   "completion_signaling": 4.48181504,
+   "compute": 66.91308544,
+   "local_reduce_dependency_poll": 0.9581132800000001
+  },
+  "unclassified_ms": 12.725871999999981
+ },
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-zero_split-g4/trace.rank1.csv",
+  "workers": 100,
+  "span_ms": 177.62752,
+  "work_bound_ms": 65.90187008,
+  "gap_ms": 111.72564992000001,
+  "utilization": 0.371011598202801,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.6649398400000002,
+   "dependency_poll": 91.53356256000001,
+   "block_barrier": 1.49104,
+   "completion_signaling": 4.4993024,
+   "compute": 65.90187008,
+   "local_reduce_dependency_poll": 0.9407631999999999
+  },
+  "unclassified_ms": 12.536805119999997
+ },
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-zero_split-g4/trace.rank2.csv",
+  "workers": 100,
+  "span_ms": 177.632576,
+  "work_bound_ms": 65.99205696,
+  "gap_ms": 111.64051904,
+  "utilization": 0.37150875388982707,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.6561968,
+   "dependency_poll": 91.4358112,
+   "block_barrier": 1.49366464,
+   "completion_signaling": 4.50513664,
+   "compute": 65.99205696,
+   "local_reduce_dependency_poll": 0.94178688
+  },
+  "unclassified_ms": 12.549709759999985
+ },
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-zero_split-g4/trace.rank3.csv",
+  "workers": 100,
+  "span_ms": 177.634752,
+  "work_bound_ms": 66.00521504,
+  "gap_ms": 111.62953696,
+  "utilization": 0.3715782767552151,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.66770688,
+   "dependency_poll": 91.35857152,
+   "block_barrier": 1.499584,
+   "completion_signaling": 4.512859519999999,
+   "compute": 66.00521504,
+   "local_reduce_dependency_poll": 0.94665888
+  },
+  "unclassified_ms": 12.590815039999995
+ }
+]

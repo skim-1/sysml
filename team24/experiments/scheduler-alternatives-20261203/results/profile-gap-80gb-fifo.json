@@ -1,0 +1,70 @@
+[
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-fifo-g4/trace.rank0.csv",
+  "workers": 100,
+  "span_ms": 180.332736,
+  "work_bound_ms": 68.27293152,
+  "gap_ms": 112.05980448000001,
+  "utilization": 0.3785942199645881,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.6356348799999998,
+   "dependency_poll": 91.71602592,
+   "block_barrier": 1.495016,
+   "completion_signaling": 4.46559072,
+   "compute": 68.27293152,
+   "local_reduce_dependency_poll": 0.95841664
+  },
+  "unclassified_ms": 12.74753695999999
+ },
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-fifo-g4/trace.rank1.csv",
+  "workers": 100,
+  "span_ms": 180.332032,
+  "work_bound_ms": 65.88863424,
+  "gap_ms": 114.44339776,
+  "utilization": 0.3653739910167485,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.61660032,
+   "dependency_poll": 94.33336864,
+   "block_barrier": 1.4900220800000001,
+   "completion_signaling": 4.44040192,
+   "compute": 65.88863424,
+   "local_reduce_dependency_poll": 0.94097088
+  },
+  "unclassified_ms": 12.563004799999987
+ },
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-fifo-g4/trace.rank2.csv",
+  "workers": 100,
+  "span_ms": 180.33376,
+  "work_bound_ms": 66.10396832,
+  "gap_ms": 114.22979168,
+  "utilization": 0.3665645762612614,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.62284128,
+   "dependency_poll": 94.09191328,
+   "block_barrier": 1.49289568,
+   "completion_signaling": 4.44283072,
+   "compute": 66.10396832,
+   "local_reduce_dependency_poll": 0.93994784
+  },
+  "unclassified_ms": 12.579310719999995
+ },
+ {
+  "trace": "/pscratch/sd/s/sk2799/team24-mpk/sched-alt/bench-62560345/prof-fifo-g4/trace.rank3.csv",
+  "workers": 100,
+  "span_ms": 180.347424,
+  "work_bound_ms": 65.84586016,
+  "gap_ms": 114.50156383999999,
+  "utilization": 0.3651056316723437,
+  "phases_ms_per_worker": {
+   "queue_wait_and_load": 1.61646272,
+   "dependency_poll": 94.3152,
+   "block_barrier": 1.4978128,
+   "completion_signaling": 4.4537472000000005,
+   "compute": 65.84586016,
+   "local_reduce_dependency_poll": 0.94484928
+  },
+  "unclassified_ms": 12.618341119999968
+ }
+]

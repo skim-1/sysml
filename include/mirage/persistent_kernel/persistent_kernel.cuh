@@ -259,6 +259,16 @@ __global__ void prepare_kernel(RuntimeConfig config,
     config.hierarchy_stats[0] = config.hierarchy_stats[1] = 0;
   }
 #endif
+#ifdef MPK_WORK_STEALING
+  // Iteration numbers restart at 1 in every invocation, so claims must too.
+  for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < config.num_tasks;
+       i += blockDim.x * gridDim.x) config.task_claims[i] = 0;
+  for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < config.num_workers;
+       i += blockDim.x * gridDim.x) {
+    config.steal_head[i] = 0;
+    for (int k = 0; k < 4; ++k) config.steal_stats[4 * i + k] = 0;
+  }
+#endif
   // Send event to scheduler[0]
   if (blockIdx.x == 0 && threadIdx.x == 0) {
     assert(config.all_events[end_of_task_graph_event_pos].event_type ==
@@ -995,6 +1005,9 @@ __device__ __forceinline__ void persistent_checker(RuntimeConfig config) {
   // assert(blockDim.x >= 128);
 }
 
+#ifdef MPK_WORK_STEALING
+#include "work_stealing.cuh"
+#endif
 #ifdef MPK_EXPLICIT_WORKER_STATE
 constexpr int MPK_STATE_SLOTS = std::min(
     (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56) /
@@ -1029,9 +1042,15 @@ void execute_worker(RuntimeConfig config
   // remaining: 3016 B
 
   constexpr int POLICY_SHARED_BYTES = MPK_QUEUE_POLICY == 0 ? 0 : 16;
+#ifdef MPK_WORK_STEALING
+  // One extra descriptor slot for a stolen task, its id and the action word.
+  constexpr int STEAL_SHARED_BYTES = sizeof(TaskDesc) + 32;
+#else
+  constexpr int STEAL_SHARED_BYTES = 0;
+#endif
   constexpr int TASK_DESCS_BUFFER_LENGTH = std::min(
       (mirage::runtime::WORKER_RESERVED_STATIC_SHARED_MEMORY_SIZE - 56 -
-       POLICY_SHARED_BYTES) /
+       POLICY_SHARED_BYTES - STEAL_SHARED_BYTES) /
           (int)(sizeof(TaskDesc) + sizeof(TaskId)),
       16);
 #ifdef MPK_EXPLICIT_WORKER_STATE
@@ -1046,6 +1065,22 @@ void execute_worker(RuntimeConfig config
   static_assert(TASK_DESCS_BUFFER_LENGTH > 0 && TASK_DESCS_BUFFER_LENGTH <= 16);
   __shared__ uint32_t pending_mask, ready_mask;
   __shared__ int selected_slot;
+#endif
+#ifdef MPK_WORK_STEALING
+  static_assert(TASK_DESCS_BUFFER_LENGTH > 0);
+  __shared__ TaskDesc stolen_desc;
+  __shared__ TaskId stolen_tid;
+  __shared__ int steal_action;
+  // Thread 0 only: absolute position of task_descs[0] and its queue.
+  unsigned long long buf_base = 0;
+  int buf_queue = 0;
+  unsigned steal_scan = 0;
+#ifdef MPK_STEAL_TARGETED
+  // Warp-0 registers: steals taken while the current head is blocked, and
+  // counters flushed to global memory once, when the worker terminates.
+  unsigned head_steals = 0;
+  unsigned long long n_stolen = 0, n_skipped = 0, n_scans = 0, n_remote = 0;
+#endif
 #endif
 #ifdef MPK_EXPLICIT_WORKER_STATE
   auto &worker_queues = worker_state.queues;
@@ -1186,6 +1221,10 @@ void execute_worker(RuntimeConfig config
                   .trigger_event);
         }
 #endif
+#ifdef MPK_WORK_STEALING
+        buf_base = next_task_pos[queue_idx];
+        buf_queue = queue_idx;
+#endif
         next_task_pos[queue_idx] += num_loaded_tasks;
       }
       // Load task descs
@@ -1289,10 +1328,144 @@ void execute_worker(RuntimeConfig config
     SM_W_END(7);
 #endif
     TaskDesc *task_desc = task_descs + queue_pos;
+    TaskId cur_tid = task_ids[queue_pos];
+#ifdef MPK_WORK_STEALING
+    // Warp 0 decides whether to run the own head, skip it (already stolen)
+    // or run a task stolen from another worker while the head is blocked.
+    SM_W_START(19); // steal decision (slot 19 = unused FIND_NGRAM_PARTIAL)
+    if (threadIdx.x < 32) {
+      int lane = threadIdx.x;
+      bool own_stealable = team24_steal::stealable(*task_desc, config);
+      size_t own_idx = get_task_position_index(cur_tid);
+      unsigned long long own_iter = get_task_iteration_num(cur_tid);
+      if (lane == 0 && buf_queue == 0)
+        st_relaxed_gpu_u64(&config.steal_head[worker_id], buf_base + queue_pos);
+      int action = -1;
+      unsigned failed_local = 0;
+#ifdef MPK_STEAL_TARGETED
+      // Scan only after the head has been blocked for MPK_STEAL_DELAY_CYCLES,
+      // then back off exponentially between empty scans.
+      long long next_scan = 0;
+      long long backoff = MPK_STEAL_BACKOFF_MIN_CYCLES;
+      if (lane == 0) next_scan = clock64() + MPK_STEAL_DELAY_CYCLES;
+#endif
+      while (action < 0) {
+        int ready = 0;
+        if (lane == 0) {
+          if (own_stealable &&
+              ld_relaxed_gpu_u64(&config.task_claims[own_idx]) >= own_iter) {
+            action = team24_steal::ACTION_SKIP_OWN;
+          } else if (team24_steal::own_ready(config, *task_desc, cur_tid)) {
+            ready = 1;
+          }
+        }
+        action = __shfl_sync(0xffffffffu, action, 0);
+        ready = __shfl_sync(0xffffffffu, ready, 0);
+        if (action >= 0) break;
+        if (ready) {
+          if (lane == 0) {
+            if (own_stealable &&
+                atomicMax(&config.task_claims[own_idx], own_iter) >= own_iter)
+              action = team24_steal::ACTION_SKIP_OWN;
+            else
+              action = team24_steal::ACTION_RUN_OWN;
+          }
+          action = __shfl_sync(0xffffffffu, action, 0);
+          break;
+        }
+        bool remote = false;
+#if MPK_STEAL_GROUP > 0
+        remote = failed_local >= MPK_STEAL_REMOTE_AFTER;
+#endif
+#ifdef MPK_STEAL_TARGETED
+        int scan_now = 0;
+        long long now = 0;
+        if (lane == 0) {
+          now = clock64();
+          scan_now = head_steals < MPK_STEAL_MAX_PER_WAIT && now >= next_scan;
+        }
+        scan_now = __shfl_sync(0xffffffffu, scan_now, 0);
+        if (!scan_now) {
+          __nanosleep(10);
+          continue;
+        }
+#endif
+        TaskId got = team24_steal::try_steal(config, worker_id, steal_scan++,
+                                             remote);
+        if (got != 0) {
+          if (lane == 0) stolen_tid = got;
+          action = team24_steal::ACTION_RUN_STOLEN;
+          break;
+        }
+#ifdef MPK_STEAL_TARGETED
+        if (lane == 0) {
+          n_scans += 1;
+          if (remote) n_remote += 1;
+          next_scan = now + backoff;
+          backoff = backoff * 2 < MPK_STEAL_BACKOFF_MAX_CYCLES
+                        ? backoff * 2
+                        : MPK_STEAL_BACKOFF_MAX_CYCLES;
+        }
+#else
+        if (lane == 0) {
+          config.steal_stats[4 * worker_id + 2] += 1;
+          if (remote) config.steal_stats[4 * worker_id + 3] += 1;
+        }
+#endif
+        failed_local = remote ? 0 : failed_local + 1;
+        __nanosleep(10);
+      }
+#ifdef MPK_STEAL_TARGETED
+      head_steals = action == team24_steal::ACTION_RUN_STOLEN ? head_steals + 1 : 0;
+      if (lane == 0) {
+        steal_action = action;
+        if (action == team24_steal::ACTION_SKIP_OWN) n_skipped += 1;
+        else if (action == team24_steal::ACTION_RUN_STOLEN) n_stolen += 1;
+        if (action == team24_steal::ACTION_RUN_OWN &&
+            task_desc->task_type == TASK_TERMINATE) {
+          config.steal_stats[4 * worker_id + 0] = n_stolen;
+          config.steal_stats[4 * worker_id + 1] = n_skipped;
+          config.steal_stats[4 * worker_id + 2] = n_scans;
+          config.steal_stats[4 * worker_id + 3] = n_remote;
+        }
+      }
+#else
+      if (lane == 0) {
+        steal_action = action;
+        if (action == team24_steal::ACTION_SKIP_OWN)
+          config.steal_stats[4 * worker_id + 1] += 1;
+        else if (action == team24_steal::ACTION_RUN_STOLEN)
+          config.steal_stats[4 * worker_id + 0] += 1;
+      }
+#endif
+    }
+    __syncthreads();
+    SM_W_END(19);
+    int const my_steal_action = steal_action;
+    if (my_steal_action == team24_steal::ACTION_SKIP_OWN) {
+      queue_pos += 1;
+      continue;
+    }
+    if (my_steal_action == team24_steal::ACTION_RUN_STOLEN) {
+      cur_tid = stolen_tid;
+      constexpr int STOLEN_TASK_SIZE = sizeof(TaskDesc) / 16;
+      for (int i = threadIdx.x; i < STOLEN_TASK_SIZE; i += blockDim.x) {
+        ::kernel::load_smem(reinterpret_cast<char *>(&stolen_desc) + i * 16,
+                            reinterpret_cast<char *>(
+                                config.all_tasks +
+                                get_task_position_index(cur_tid)) +
+                                i * 16);
+      }
+      ::kernel::cp_async_fence();
+      ::kernel::cp_async_wait<0>();
+      __syncthreads();
+      task_desc = &stolen_desc;
+    }
+#endif
 #ifdef MPK_ENABLE_PROFILING
     if (task_desc->task_type != TASK_TERMINATE) {
-      PROFILER_TASK_METADATA(490, get_task_position_index(task_ids[queue_pos]));
-      PROFILER_TASK_METADATA(491, get_task_iteration_num(task_ids[queue_pos]));
+      PROFILER_TASK_METADATA(490, get_task_position_index(cur_tid));
+      PROFILER_TASK_METADATA(491, get_task_iteration_num(cur_tid));
       PROFILER_TASK_METADATA(492, get_event_position_index(task_desc->dependent_event));
       // Includes polling and the following block barrier, even if already ready.
       PROFILER_EVENT_START(205, task_counter);
@@ -1310,12 +1483,12 @@ void execute_worker(RuntimeConfig config
         SM_W_START(7);
 #endif
         EventId local_event = config.local_reduce_dependencies[
-            get_task_position_index(task_ids[queue_pos])];
+            get_task_position_index(cur_tid)];
         assert(local_event != EVENT_INVALID_ID);
         size_t local_index = get_event_position_index(local_event);
         EventCounter needed = static_cast<EventCounter>(
             config.all_event_num_triggers[local_index]) *
-            get_task_iteration_num(task_ids[queue_pos]);
+            get_task_iteration_num(cur_tid);
         while (ld_acquire_sys_u64(&config.all_event_counters[local_index]) < needed)
           __nanosleep(10);
 #if MPK_QUEUE_POLICY == 0
@@ -1331,7 +1504,7 @@ void execute_worker(RuntimeConfig config
         EventCounter needed_counts =
             static_cast<EventCounter>(
                 config.all_event_num_triggers[event_index]) *
-            get_task_iteration_num(task_ids[queue_pos]);
+            get_task_iteration_num(cur_tid);
         EventCounter actual_counts = 0;
         if (is_nvshmem_event(event_id)) {
 #if defined(USE_NVSHMEM)
@@ -1439,8 +1612,8 @@ void execute_worker(RuntimeConfig config
                "event_type(local) count(%llu)\n",
                config.my_gpu_id,
                worker_id,
-               get_task_iteration_num(task_ids[queue_pos]),
-               get_task_position_index(task_ids[queue_pos]),
+               get_task_iteration_num(cur_tid),
+               get_task_position_index(cur_tid),
                event_id,
                count);
 #endif
@@ -1448,15 +1621,15 @@ void execute_worker(RuntimeConfig config
         //     printf("[splitk_ev] event_index=%lu count=%llu num_triggers=%d
         //     iter=%llu\n",
         //           event_index, count, num_triggers,
-        //           get_task_iteration_num(task_ids[queue_pos]));
+        //           get_task_iteration_num(cur_tid));
         // }
 
         if ((count + 1) == static_cast<EventCounter>(num_triggers) *
-                               get_task_iteration_num(task_ids[queue_pos])) {
+                               get_task_iteration_num(cur_tid)) {
 #if MPK_QUEUE_POLICY == 3
           // Only the final local producer publishes readiness. The original
           // acquire-counter wait remains before execution for data visibility.
-          unsigned epoch = get_task_iteration_num(task_ids[queue_pos]);
+          unsigned epoch = get_task_iteration_num(cur_tid);
           if (epoch >= config.ready_epochs) __trap();
           size_t word = mirage::queue_policy::ready_word_index(
               event_index, epoch, config.ready_words_per_epoch);
@@ -1530,7 +1703,7 @@ void execute_worker(RuntimeConfig config
                "event_type(remote)\n",
                config.my_gpu_id,
                worker_id,
-               get_task_position_index(task_ids[queue_pos]),
+               get_task_position_index(cur_tid),
                event_id);
 #endif
       }
@@ -1543,6 +1716,10 @@ void execute_worker(RuntimeConfig config
     }
     __syncthreads();
 #else
+#ifdef MPK_WORK_STEALING
+    // A stolen task leaves the own head pending; retry it next.
+    if (my_steal_action != team24_steal::ACTION_RUN_STOLEN)
+#endif
     queue_pos += 1;
 #endif
   }
@@ -2325,6 +2502,20 @@ extern "C" void
   global_runtime_config.hierarchy_release = gpu_malloc<unsigned long long>(sizeof(unsigned long long));
   global_runtime_config.hierarchy_stats = gpu_malloc<unsigned long long>(2 * sizeof(unsigned long long));
 #endif
+#ifdef MPK_WORK_STEALING
+#if MPK_QUEUE_POLICY != 0 || defined(MPK_DYNAMIC_ROLES) || !defined(MODE_OFFLINE)
+#error "Work stealing requires offline FIFO worker queues without lending"
+#endif
+  if (num_remote_schedulers != 0)
+    throw std::invalid_argument("work stealing supports local schedulers only");
+  global_runtime_config.num_tasks = static_cast<int>(all_fulltasks.size());
+  global_runtime_config.task_claims = gpu_malloc<unsigned long long>(
+      all_fulltasks.size() * sizeof(unsigned long long));
+  global_runtime_config.steal_head = gpu_malloc<unsigned long long>(
+      num_workers * sizeof(unsigned long long));
+  global_runtime_config.steal_stats = gpu_malloc<unsigned long long>(
+      4 * num_workers * sizeof(unsigned long long));
+#endif
 #if MPK_QUEUE_POLICY == 2
   std::vector<mirage::queue_policy::Dependency> priority_deps;
   priority_deps.reserve(all_fulltasks.size());
@@ -2713,6 +2904,11 @@ extern "C" void finalize_persistent_kernel() {
   gpu_free(global_runtime_config.hierarchy_arrivals);
   gpu_free(global_runtime_config.hierarchy_release);
   gpu_free(global_runtime_config.hierarchy_stats);
+#endif
+#ifdef MPK_WORK_STEALING
+  gpu_free(global_runtime_config.task_claims);
+  gpu_free(global_runtime_config.steal_head);
+  gpu_free(global_runtime_config.steal_stats);
 #endif
 #if MPK_QUEUE_POLICY == 2
   gpu_free(global_runtime_config.task_priorities);

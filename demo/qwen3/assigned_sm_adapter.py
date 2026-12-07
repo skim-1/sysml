@@ -7,6 +7,8 @@ NAMES={0:'worker_lifetime',1:'worker_queue_wait_and_load',2:'worker_dependency_p
 NAMES[31]='communication_task'
 TASKS=['EMBEDDING','RMS_NORM_LINEAR','ATTENTION_1','ATTENTION_2','SILU_MUL_LINEAR','ALLREDUCE','REDUCE','LINEAR_WITH_RESIDUAL','ARGMAX','ARGMAX_PARTIAL','ARGMAX_REDUCE','FIND_NGRAM_PARTIAL','FIND_NGRAM_GLOBAL','TARGET_VERIFY_GREEDY','SINGLE_BATCH_EXTEND_ATTENTION','PAGED_ATTENTION_1','PAGED_ATTENTION_2','SILU_MUL','RMS_NORM','LINEAR','IDENTITY']
 NAMES.update({8+i:'compute_'+name for i,name in enumerate(TASKS)})
+# Slot 19 (FIND_NGRAM_PARTIAL) is unused by dense Qwen3; work stealing records its decision loop there.
+NAMES[19]='worker_steal_decision'
 def create_profiles(workers,scheduler_blocks,combined=False,physical_workers=None,scheduler_offset=None):
     worker=SmProfiler(physical_workers if physical_workers is not None else workers,1,65536)
     physical_schedulers = (scheduler_offset+ scheduler_blocks) if scheduler_offset is not None else (scheduler_blocks+(workers if combined else 0))

@@ -1,0 +1,17 @@
+dir,arm,ngpu,n,median_ms,min_ms,mean_ms,tokens,mismatch,stolen,own_skipped,empty_scans
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p1-b0-g1,fifo,1,30,247.643,247.571,247.636,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p1-b0-g4,fifo,4,30,155.997,155.914,156.053,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p1-b131072-g4,fifo,4,30,152.786,152.689,152.829,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p1-b524288-g1,fifo,1,30,279.592,279.405,279.564,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p1-b524288-g4: NO RESULTS; tail: rs=2, snapshot_dir=None, diagnose_output=False, sync_before_reset=False, scheduler_blocks=8, worker_blocks=100, lm_head_partitions=100, load_compiled=None) | world_size(4) rank(0) | KV page: 4.00 MiB x 36 slot(s) = 144.00 MiB per page id  (anchor 'attention') |   group 0 'attention': block 4096 tokens (4096 entries, tile 128 device default) | -------------------------------------------------------------------------- | prterun noticed that process rank 1 with PID 1499917 on node nid002164 exited on | signal 11 (Segmentation fault). | -------------------------------------------------------------------------- | 
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p2-b0-g1,fifo,1,30,247.645,247.562,247.645,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p2-b0-g4,fifo,4,30,155.667,155.602,155.688,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p2-b131072-g4,fifo,4,30,154.228,154.112,154.304,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p2-b524288-g1,fifo,1,30,279.541,279.407,279.538,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p2-b524288-g4,fifo,4,30,160.998,160.889,161.020,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p3-b0-g4,fifo,4,30,154.702,154.641,154.744,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p3-b131072-g4,fifo,4,30,155.281,155.132,156.053,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p3-b524288-g4,fifo,4,30,162.634,162.555,162.656,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p4-b0-g4,fifo,4,30,154.714,154.642,154.718,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p4-b131072-g4,fifo,4,30,153.413,153.321,153.427,151667-198-32313,False,,,
+/pscratch/sd/s/sk2799/team24-mpk/sched-alt/prefetch-62575690/p4-b524288-g4,fifo,4,30,160.584,160.502,160.595,151667-198-32313,False,,,

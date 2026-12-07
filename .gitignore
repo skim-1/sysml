@@ -104,17 +104,49 @@ benchmark/microbench/tma_bandwidth
 benchmark/microbench/.build_flags
 benchmark/microbench/*.json
 
-# Team 24 generated runs and local credentials
+# ---------------------------------------------------------------------------
+# Team 24: MPK scheduler-overhead study
+# Track: scheduler/runtime source, tests, team24/ docs, findings, curated
+# experiment summaries (json/csv/md), analysis scripts, and figures.
+# Ignore: build outputs, raw per-run artifacts, large traces and tensors.
+# ---------------------------------------------------------------------------
+
+# Local credentials and editor leftovers
 .env
 .env.*
 *.orig
-*.nsys-rep
-*.sqlite
+*.rej
+
+# Headers that setup.py copies into the Python package at build time
+/python/mirage/include/
+
+# Raw per-run outputs that demo/qwen3/demo.py writes into the working
+# directory (copy what matters into team24/experiments/<study>/ instead)
+/outputs/
+/demo/**/outputs/
+/rank*.trials.json
+/demo/**/rank*.trials.json
+/mirage_*.csv
+/demo/**/mirage_*.csv
+/*.trial-*.json
+/demo/**/*.trial-*.json
+
+# Large raw data: tensor snapshots, arrays, checkpoints, profiler databases
+*.bin
 *.npz
+*.npy
 *.pt
+*.safetensors
+*.ncu-rep
+*.qdrep
+*.qdstrm
+
+# Slurm job output
+slurm-*.out
 /runs/
 /team24/generated/
+/team24/**/slurm-*.out
+/team24/**/raw/
 
-!/team24/figures/*.png
-
-!/team24/docs/history-images/*.png
+# Study plots and timelines are deliverables: keep them despite *.png above
+!/team24/**/*.png

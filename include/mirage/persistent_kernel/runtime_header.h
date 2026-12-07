@@ -430,6 +430,16 @@ struct RuntimeConfig {
   unsigned long long *hierarchy_release;
   unsigned long long *hierarchy_stats;
 #endif
+#ifdef MPK_WORK_STEALING
+  // Per-task claim word: highest iteration that has claimed the task.
+  unsigned long long *task_claims;
+  // Per-worker queue-0 position of the task its owner is currently on.
+  unsigned long long *steal_head;
+  // Per-worker counters: [stolen tasks executed, own tasks lost, scans,
+  // cross-group scans].
+  unsigned long long *steal_stats;
+  int num_tasks;
+#endif
 #if MPK_QUEUE_POLICY == 2
   int *task_priorities;
 #endif
